@@ -214,7 +214,8 @@ function paintReminder(){$('remindBtn').textContent=reminderOn()?'🔔 التذ�
 $('remindBtn').onclick=async()=>{
   if(reminderOn()){localStorage.setItem('becoming-reminder','0');paintReminder();toast('التذكير اتقفل');return}
   if(!('Notification' in window)){toast('متصفحك مش بيدعم الإشعارات');return}
-  const p=await Notification.requestPermission();
+  let p=await Notification.requestPermission();
+  if(Notification.permission==='granted')p='granted';else if(Notification.permission==='default')p='default';
   if(p==='denied'){toast('الإشعارات مقفولة من إعدادات المتصفح — فعّليها من هناك وجرّبي تاني');return}
   if(p!=='granted'){toast('لسه ما اخترتيش "سماح" للإشعارات — اضغطي الزرار تاني واختاري سماح');return}
   localStorage.setItem('becoming-reminder','1');paintReminder();toast('هنذكّرك بمهمة كل يوم لما تفتحي التطبيق ✓');
