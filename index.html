@@ -46,7 +46,8 @@
     .book{background:var(--paper);border:1px solid var(--line);border-radius:24px;overflow:hidden}.book section{padding:22px 26px;border-top:1px solid var(--line)}.book h3{font-size:16px;font-weight:500;margin:0 0 10px;color:var(--gold)}.book p{font-size:14px;line-height:2}.book blockquote{margin:10px 0;padding:6px 16px;border-right:3px solid var(--gold);background:var(--tint);border-radius:10px}.book blockquote p{margin:0;white-space:pre-wrap}.book cite{display:block;font-size:11px;color:var(--muted);font-style:normal;margin-top:2px}.book-cover{background:var(--green);color:#F2EEE5;text-align:center;padding:46px 24px}.book-cover h1{font-weight:400;font-size:26px;margin:18px 0 4px}.book-cover p{color:#D7CCBA;margin:0}.book-cover small{letter-spacing:2px;color:#D7CCBA;direction:ltr;display:block;margin-top:14px}.book-week small{color:var(--muted)}.book-end{text-align:center;margin-top:20px!important}
     @media print{body *{visibility:hidden}#bookBox,#bookBox *{visibility:visible}#bookBox{position:absolute;inset:0}#bookPrint{display:none}.book{border:0}}
     @media(max-width:760px){.shell{padding:15px}.daily-wrap{grid-template-columns:1fr}.hero{padding:27px 23px;min-height:270px}.grid{grid-template-columns:1fr}.paths{grid-template-columns:1fr}.mission-list{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr);gap:7px}.badges{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}.sbs-row{grid-template-columns:1fr}.cd-num{font-size:36px;min-width:64px}.stat{padding:12px}.stat b{font-size:21px}.top{padding-bottom:18px}.card{padding:17px}.hero h1{font-size:34px}}
-  </style>
+  .notice.err{color:#8a3b3b;background:#efe0da}.made{text-align:center;color:var(--gold);font-size:11px;letter-spacing:.5px;line-height:1.7;padding:28px 12px 34px;direction:ltr;opacity:.9}
+</style>
 </head>
 <body>
 <div class="shell">
@@ -96,22 +97,22 @@
       <button data-view="admin" id="adminNav" class="admin-tab hidden">لوحة المراجعة</button>
     </nav>
     <div id="missions" class="view active">
-      <div class="day-nav"><button id="prevDay" class="pill">اليوم السابق</button><div style="text-align:center"><strong id="dayHeading">اليوم 1 من 55</strong><div class="day-progress" id="dayDate"></div></div><button id="nextDay" class="pill">اليوم التالي</button></div>
+      <div class="day-nav"><button id="prevDay" class="pill">اليوم السابق</button><div style="text-align:center"><strong id="dayHeading">اليوم 1 من 55</strong><div class="day-progress" id="dayDate"></div></div><button id="nextDay" class="pill">اليوم التالي</button></div><div class="sub" id="dayHint" style="text-align:center;font-size:11px;margin-top:8px"></div>
       <div id="dailyJourney"></div>
     </div>
     <div id="journal" class="view"><div class="section-head"><div><h2>مساحة خاصة ليك</h2><div class="sub">اكتب لنفسك — يومياتك مش بتظهر للناس</div></div></div><div class="card"><label class="field"><span>إيه اللي حصل؟ أو إيه اللي اكتشفته النهارده؟</span><textarea id="journalText" rows="4" placeholder="اكتب براحتك..."></textarea></label><button id="saveJournal" class="btn">احفظ التأمل</button></div><div id="journalEntries" class="journal-list" style="margin-top:14px"></div></div>
     <div id="community" class="view">
       <div class="section-head"><div><h2>إحنا بنكبر سوا</h2><div class="sub">شارك خطوة أو فكرة تشجع غيرك — من غير تفاصيل خاصة</div></div></div>
       <div id="featuredBox" style="margin-bottom:14px"></div>
-      <div class="card" style="margin-bottom:14px"><h3>كلمة تشجيع لحد مجهول</h3><div class="sub">اكتب كلمة طيبة، وهتوصل لعضو عشوائي من المجتمع من غير ما يعرف مين بعتها. بتتراجع الأول.</div><label class="field"><textarea id="encText" rows="2" maxlength="240" placeholder="كلمة بسيطة ممكن تفرق في يوم حد..."></textarea></label><button id="encSend" class="btn ghost">أرسل التشجيع</button><h4 class="mini-h">وصلك</h4><div id="encInbox"></div></div>
+      <div class="card" style="margin-bottom:14px"><h3>كلمة تشجيع لحد مجهول</h3><div class="sub">اكتب كلمة طيبة، وهتوصل لعضو عشوائي من المجتمع من غير ما يعرف مين بعتها.</div><label class="field"><textarea id="encText" rows="2" maxlength="240" placeholder="كلمة بسيطة ممكن تفرق في يوم حد..."></textarea></label><button id="encSend" class="btn ghost">أرسل التشجيع</button><h4 class="mini-h">وصلك</h4><div id="encInbox"></div></div>
       <div class="q-card" id="weekQuestionBox" style="margin-bottom:14px"></div>
-      <div class="card"><label class="field"><span>تحب تشارك إيه؟</span><textarea id="communityText" rows="3" maxlength="400" placeholder="خطوة صغيرة عملتها أو فكرة اتعلمتها..."></textarea></label><button id="sharePost" class="btn">إرسال للمراجعة</button><div class="notice">المشاركات لا تظهر فورًا؛ لازم تتراجع وتتوافق عليها قبل النشر.</div></div>
+      <div class="card"><label class="field"><span>تحب تشارك إيه؟</span><textarea id="communityText" rows="3" maxlength="400" placeholder="خطوة صغيرة عملتها أو فكرة اتعلمتها..."></textarea></label><button id="sharePost" class="btn">انشر</button><div class="notice">مشاركتك بتظهر للمجتمع فورًا. من غير أسماء أو تفاصيل خاصة.</div></div>
       <div id="communityEntries" class="community-list" style="margin-top:14px"></div>
     </div>
     <div id="wall" class="view">
       <div class="section-head"><div><h2>حائط التغييرات الصغيرة</h2><div class="sub" id="wallCount"></div></div></div>
       <div class="card"><div class="sub" style="margin-bottom:10px">كل مربع تغيير صغير واحد بيحاول حد يعيشه. مفيش أسماء. اضغط على مربع تقرا اللي جواه.</div><div id="wallMosaic" class="mosaic"></div><div id="tileText" class="notice hidden" style="margin-top:12px"></div></div>
-      <div class="card" style="margin-top:14px"><div id="wallForm"><h3>تغييرك الصغير</h3><label class="field"><span>حاجة صغيرة بتحاول تعيشها (من غير أسماء أو تفاصيل خاصة)</span><textarea id="wallText" rows="2" maxlength="200" placeholder="مثلًا: بحاول أسمع للآخر من غير ما أقاطع"></textarea></label><button class="btn" id="wallSend">أرسل للحائط</button><div class="notice">بتتراجع قبل ما تظهر كمربع جديد.</div></div><div id="wallMine"></div></div>
+      <div class="card" style="margin-top:14px"><div id="wallForm"><h3>تغييرك الصغير</h3><label class="field"><span>حاجة صغيرة بتحاول تعيشها (من غير أسماء أو تفاصيل خاصة)</span><textarea id="wallText" rows="2" maxlength="200" placeholder="مثلًا: بحاول أسمع للآخر من غير ما أقاطع"></textarea></label><button class="btn" id="wallSend">انشر على الحائط</button><div class="notice">تغييرك بيظهر على الحائط كمربع جديد فورًا.</div></div><div id="wallMine"></div></div>
     </div>
     <div id="topics" class="view">
       <div class="section-head"><div><h2>إيه اللي شاغلك؟</h2><div class="sub">اختار موضوع واقعد مع آيات وقصة وتأمل صغير</div></div></div>
@@ -135,7 +136,7 @@
         <div class="card"><h3>ملخص أسبوعك</h3><div id="weeklySummary"></div></div>
         <div class="card"><h3>رفيق الرحلة</h3><div id="buddyBox"></div></div>
       </div>
-      <div class="card" style="margin-top:14px"><div id="growthOnb" style="margin-bottom:16px"></div><h3>نقطة البداية</h3><p id="goalSummary" class="sub">لسه ما حددتش أهدافك.</p><div class="progress"><i id="growthBar"></i></div><h3>رسالة لنفسك في نهاية الرحلة</h3><label class="field"><textarea id="futureNote" rows="3" placeholder="إيه الحاجة اللي نفسك تفتكرها في نهاية الصوم؟"></textarea></label><button id="saveGoal" class="btn ghost">احفظ أهدافي ورسالتك</button><div id="certBox" style="margin-top:16px"></div><div class="notice">تقرير نهاية الرحلة هيجمع المهام والتأملات والأهداف اللي اخترتها. الأرقام بتقيس المشاركة فقط، مش الإيمان أو قيمة الشخص.</div></div>
+      <div class="card" style="margin-top:14px"><div id="growthOnb" style="margin-bottom:16px"></div><h3>نقطة البداية</h3><p id="goalSummary" class="sub">لسه ما حددتش أهدافك.</p><label class="field"><span>هدفي مع ربنا</span><input id="goalFaith" class="ans-input" maxlength="120" placeholder="مثلًا: أقعد معاه ١٠ دقايق كل يوم"></label><label class="field"><span>هدفي مع نفسي</span><input id="goalSelf" class="ans-input" maxlength="120" placeholder="مثلًا: أنام بدري وأنظّم وقتي"></label><label class="field"><span>هدفي مع الناس</span><input id="goalOthers" class="ans-input" maxlength="120" placeholder="مثلًا: أسمع من غير ما أقاطع"></label><div class="progress"><i id="growthBar"></i></div><h3>رسالة لنفسك في نهاية الرحلة</h3><label class="field"><textarea id="futureNote" rows="3" placeholder="إيه الحاجة اللي نفسك تفتكرها في نهاية الصوم؟"></textarea></label><button id="saveGoal" class="btn ghost">احفظ أهدافي ورسالتك</button><div id="certBox" style="margin-top:16px"></div><div class="notice">تقرير نهاية الرحلة هيجمع المهام والتأملات والأهداف اللي اخترتها. الأرقام بتقيس المشاركة فقط، مش الإيمان أو قيمة الشخص.</div></div>
     </div>
     <div id="admin" class="view">
       <div class="section-head"><div><h2>لوحة المراجعة</h2><div class="sub">المشاركات بتظهر فورًا، وتقدر تخفي أي مشاركة من هنا</div></div></div>
@@ -157,10 +158,13 @@
   <footer class="footer"><span class="en">BECOMING · A journey, not a season.</span><span class="en">Become who you were created to be.</span></footer>
 </div>
 
+<footer class="made">Made with love by<br>Mariam Emad</footer>
 <div id="authModal" class="modal-wrap hidden"><div class="modal"><h2 id="modalTitle">ابدأ رحلتك</h2><p id="modalDesc">اعمل حساب علشان تحفظ تقدمك وتأملاتك.</p>
   <form id="authForm"><label class="field"><span>الاسم</span><input id="nameInput" autocomplete="name" placeholder="اسمك" required></label><label class="field"><span>البريد الإلكتروني</span><input id="emailInput" type="email" autocomplete="email" placeholder="name@example.com" required></label><label class="field"><span>كلمة المرور</span><input id="passwordInput" type="password" minlength="8" autocomplete="new-password" placeholder="8 أحرف على الأقل" required></label><button class="btn full" type="submit" id="submitAuth">إنشاء حساب</button></form>
-  <div class="switch" id="switchAuth">عندك حساب بالفعل؟ سجّل دخول</div><div class="notice">حسابك خاص. لا تشارك كلمة المرور مع أي شخص.</div><div class="switch" id="closeModal">إغلاق</div>
+  <div class="switch hidden" id="forgotPw">نسيت الباسورد؟</div><div class="switch" id="switchAuth">عندك حساب بالفعل؟ سجّل دخول</div><div class="notice">حسابك خاص. لا تشارك كلمة المرور مع أي شخص.</div><div class="switch" id="closeModal">إغلاق</div>
 </div></div>
+<div id="accountModal" class="modal-wrap hidden"><div class="modal"><h2>حسابي</h2><p class="sub" id="accEmail" style="direction:ltr;text-align:right"></p><label class="field"><span>الاسم</span><input id="accName" maxlength="40" autocomplete="name"></label><button class="btn full" id="accSave">احفظ الاسم</button><button class="btn ghost full" id="accLogout" style="margin-top:10px">تسجيل الخروج</button><button class="btn ghost full" id="accDelete" style="margin-top:10px;color:#8a3b3b;border-color:#c9a9a0">امسح حسابي وبياناتي</button><div class="notice">المسح نهائي ومفيش رجوع فيه.</div><div class="switch" id="accClose">إغلاق</div></div></div>
+<div id="resetModal" class="modal-wrap hidden"><div class="modal"><h2>باسورد جديد</h2><label class="field"><span>كلمة المرور الجديدة</span><input id="resetPw" type="password" minlength="8" autocomplete="new-password" placeholder="8 أحرف على الأقل"></label><button class="btn full" id="resetSave">احفظ الباسورد</button><div class="switch" id="resetClose">إغلاق</div></div></div>
 <div id="readerModal" class="modal-wrap hidden"><div class="modal wide"><div class="reader-top"><h2 id="readerTitle"></h2><div class="reader-tools"><button class="pill" onclick="bumpReader(-2)">أ-</button><button class="pill" onclick="bumpReader(2)">أ+</button><button class="pill" onclick="closeReader()">إغلاق</button></div></div><div class="reader-scroll" id="readerBody"></div><button class="btn full" style="margin-top:12px" onclick="readerDone()">خلصت القراءة ✓</button></div></div>
 <div id="shareModal" class="modal-wrap hidden"><div class="modal" style="text-align:center"><h2>شارك يومك</h2><p>صورة جاهزة للستوري</p><img id="shareImg" alt="" style="width:100%;max-width:260px;border-radius:16px;border:1px solid var(--line)"><div class="two-col" style="margin-top:14px"><button class="btn" id="shareDl">⬇ حمّل الصورة</button><button class="btn ghost" id="shareNative">مشاركة</button></div><div class="switch" onclick="document.getElementById('shareModal').classList.add('hidden')">إغلاق</div></div></div>
 <div id="toast" class="toast hidden"></div>
@@ -211,7 +215,8 @@ $('remindBtn').onclick=async()=>{
   if(reminderOn()){localStorage.setItem('becoming-reminder','0');paintReminder();toast('التذكير اتقفل');return}
   if(!('Notification' in window)){toast('متصفحك مش بيدعم الإشعارات');return}
   const p=await Notification.requestPermission();
-  if(p!=='granted'){toast('الإشعارات مرفوضة من المتصفح — فعّليها من الإعدادات');return}
+  if(p==='denied'){toast('الإشعارات مقفولة من إعدادات المتصفح — فعّليها من هناك وجرّبي تاني');return}
+  if(p!=='granted'){toast('لسه ما اخترتيش "سماح" للإشعارات — اضغطي الزرار تاني واختاري سماح');return}
   localStorage.setItem('becoming-reminder','1');paintReminder();toast('هنذكّرك بمهمة كل يوم لما تفتحي التطبيق ✓');
 };
 function maybeNotify(){
@@ -224,7 +229,7 @@ function maybeNotify(){
 }
 
 /* ===== auth & data ===== */
-function initSupabase(){ if(SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase){sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);sb.auth.getSession().then(({data})=>{if(data.session) loadUser(data.session.user)});sb.auth.onAuthStateChange((_e,session)=>{if(session)loadUser(session.user);else clearUser()})}}
+function initSupabase(){ if(SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase){sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);sb.auth.getSession().then(({data})=>{if(data.session) loadUser(data.session.user)});sb.auth.onAuthStateChange((_e,session)=>{if(_e==='PASSWORD_RECOVERY')$('resetModal').classList.remove('hidden');if(session)loadUser(session.user);else clearUser()})}}
 async function loadUser(u){
   user=u;
   let {data}=await sb.from('profiles').select('*').eq('id',u.id).maybeSingle();
@@ -245,7 +250,7 @@ function showDashboard(){
   $('journeyTitle').textContent='رحلة الـ'+J.days.length+' يوم';
   paintReminder();
   loadCheckins();loadJournal();loadCommunity();loadBuddy();loadOnboarding().then(()=>{renderDayOnb();renderGrowthOnb()});renderCountdown();renderTopics();renderStories();renderCompanion();loadWall();loadInbox();
-  $('goalSummary').textContent=Object.values(profile.goals||{}).filter(Boolean).join(' · ')||'لسه ما حددتش أهدافك.';
+  renderGoals();
   $('futureNote').value=profile.future_note||'';
   if(isAdmin){loadAdmin();loadAdminExtra()}
 }
@@ -265,6 +270,7 @@ function renderDay(){
   $('dayHeading').textContent=`اليوم ${selectedDay} من ${J.days.length}`;
   $('dayDate').textContent=dateForDay(selectedDay);
   $('prevDay').disabled=selectedDay===1;$('nextDay').disabled=selectedDay>=getCurrentDay();
+  {const h=$('dayHint');if(h){h.textContent=selectedDay===1?(selectedDay>=getCurrentDay()?'ده أول يوم في الرحلة. الأيام الجاية بتفتح يوم بيوم.':'ده أول يوم في الرحلة.'):(selectedDay>=getCurrentDay()?'الأيام الجاية بتفتح في معادها، يوم بيوم.':'')}}
   $('dailyJourney').innerHTML=`<div class="daily-wrap">
     <article class="daily-card span2 hidden onb-box" id="dayOnb"></article>
     <article class="daily-card"><span class="tag">مهمة اليوم · ${d.label}</span><h3>${d.title}</h3><p>${d.desc}</p><div class="daily-checks"><label class="check-row"><input type="checkbox" id="taskDone" ${c.task_done?'checked':''}> خلّصت المهمة العملية</label></div></article>
@@ -338,7 +344,7 @@ async function loadCommunity(){
     const rs=replies.filter(r=>r.parent_id===x.id);
     return `<div class="entry"><small>مشارك · ${new Date(x.created_at).toLocaleDateString('ar-EG')}</small><p>${escapeHtml(x.body)}</p>
       <div class="post-actions"><button class="react-btn ${on?'on':''}" data-react="${x.id}">${on?'❤':'🤍'}</button><button class="reply-btn" data-replyform="${x.id}">↩ رد</button></div>
-      <div id="rf-${x.id}" class="reply-form hidden"><input class="ans-input" id="ri-${x.id}" maxlength="200" placeholder="اكتب رد مشجع..."><button class="btn ghost small" data-reply="${x.id}">إرسال الرد للمراجعة</button></div>
+      <div id="rf-${x.id}" class="reply-form hidden"><input class="ans-input" id="ri-${x.id}" maxlength="200" placeholder="اكتب رد مشجع..."><button class="btn ghost small" data-reply="${x.id}">ابعت الرد</button></div>
       ${rs.length?`<div class="replies">${rs.map(r=>`<div class="reply"><small>مشارك</small><p style="margin:2px 0 0">${escapeHtml(r.body)}</p></div>`).join('')}</div>`:''}
     </div>`;
   }).join('')||'<div class="empty">لسه مفيش مشاركات منشورة. ممكن تكون أول حد يشارك.</div>';
@@ -368,7 +374,7 @@ async function loadWeekQuestion(){
   if(!data){$('weekQuestionBox').classList.add('hidden');return}
   $('weekQuestionBox').classList.remove('hidden');
   $('weekQuestionBox').innerHTML=`<span class="tag">سؤال الأسبوع ${w}</span><h3>${escapeHtml(data.question)}</h3>
-    <div class="reply-form" style="margin-top:12px"><input class="ans-input" id="wqAnswer" maxlength="300" placeholder="شارك إجابتك مع المجتمع..."><button class="btn gold small" id="wqSend">إرسال الإجابة للمراجعة</button></div>`;
+    <div class="reply-form" style="margin-top:12px"><input class="ans-input" id="wqAnswer" maxlength="300" placeholder="شارك إجابتك مع المجتمع..."><button class="btn gold small" id="wqSend">انشر إجابتك</button></div>`;
   $('wqSend').onclick=async()=>{
     const body=$('wqAnswer').value.trim();if(!body)return toast('اكتب إجابتك الأول');
     const {error}=await sb.from('community_posts').insert({user_id:user.id,body,status:'approved',kind:'answer',week_number:w});
@@ -407,14 +413,15 @@ async function loadBuddy(){
   $('buddyUnlink').onclick=async()=>{await sb.from('buddy_pairs').delete().eq('id',pair.id);toast('اتفك الارتباط');loadBuddy()};
 }
 async function linkBuddy(){
+  const err=m=>{toast(m);let e=$('buddyErr');if(!e){e=document.createElement('div');e.id='buddyErr';e.className='notice err';$('buddyInput').parentElement.after(e)}e.textContent=m};
   const code=$('buddyInput').value.trim().toUpperCase();
-  if(code.length!==6)return toast('الكود ٦ حروف');
-  if(code===profile.buddy_code)return toast('ده كودك إنت 😄');
+  if(code.length!==6)return err('الكود ٦ حروف، اتأكدي منه');
+  if(code===profile.buddy_code)return err('ده كودك إنتِ 😄 اكتبي كود صاحبك');
   const {data,error}=await sb.rpc('find_buddy',{code});
-  if(error||!data||!data.length)return toast('الكود ده مش موجود — اتأكد منه');
+  if(error||!data||!data.length)return err('الكود ده مش موجود، اتأكدي منه وجرّبي تاني');
   const buddy=data[0];
   const {error:ie}=await sb.from('buddy_pairs').insert({user_a:user.id,user_b:buddy.id});
-  if(ie)toast('تعذر الربط — ممكن تكونوا مرتبطين بالفعل');else{toast('اتربطتوا ✓ رحلة أحلى مع بعض');loadBuddy()}
+  if(ie)err('تعذر الربط. ممكن تكونوا مرتبطين بالفعل');else{toast('اتربطتوا ✓ رحلة أحلى مع بعض');loadBuddy()}
 }
 
 /* ===== end-of-journey certificate ===== */
@@ -557,7 +564,7 @@ async function loadWall(){
   $('wallMosaic').querySelectorAll('[data-tile]').forEach(b=>b.onclick=()=>{ const x=approved.find(a=>a.id===+b.dataset.tile); $('tileText').innerHTML=`<small>تغيير صغير${x.user_id===user.id?' · ده بتاعك':''}</small><p>${escapeHtml(x.body)}</p>`; $('tileText').classList.remove('hidden'); });
   if(mine){
     $('wallForm').classList.add('hidden');
-    $('wallMine').innerHTML = mine.status==='approved' ? `<div class="notice">تغييرك الصغير على الحائط: «${escapeHtml(mine.body)}»</div>` : `<div class="notice">تغييرك الصغير وصل للمراجعة. لما يتوافق عليه هيظهر كمربع جديد في الحائط.</div>`;
+    $('wallMine').innerHTML = mine.status==='approved' ? `<div class="notice">تغييرك الصغير على الحائط: «${escapeHtml(mine.body)}»</div>` : `<div class="notice">تغييرك الصغير اتنشر على الحائط.</div>`;
   } else {
     $('wallForm').classList.remove('hidden');
     $('wallMine').innerHTML = rejected ? '<div class="notice">المشاركة السابقة ما اتنشرتش. تقدر تجرب صياغة تانية.</div>' : '';
@@ -594,7 +601,7 @@ function showTopic(id){
   const t=BD.TOPICS.find(x=>x.id===id); if(!t) return;
   document.querySelectorAll('#topicChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.topic===id));
   $('topicBody').innerHTML = `<div class="card"><h3>${t.emoji} ${t.name}</h3><p class="sub" style="font-size:13px">${t.intro}</p>
-    <h4 class="mini-h">آيات تقف عندها</h4>${t.verses.map(v=>`<div class="verse-line"><p>«${escapeHtml(v.text)}»</p><small>${v.ref}</small></div>`).join('')}
+    <h4 class="mini-h">آيات تقف عندها</h4>${t.verses.map(v=>`<div class="verse-line"><p>«${escapeHtml(String(v.text).replace(/^[«»\s]+|[«»\s]+$/g,''))}»</p><small>${v.ref}</small></div>`).join('')}
     <h4 class="mini-h">قصة تقعد معاها</h4>${t.stories.map(s=>`<div class="entry"><b>${s.title}</b> <small>${s.ref}</small><p>${s.note}</p><details><summary>اقرأ النص</summary><p class="reader-text sm">${s.passage.map(v=>`<span class="vs"><sup>${AR_NUM(v[0])}</sup> ${escapeHtml(v[1])} </span>`).join('')}</p></details></div>`).join('')}
     <h4 class="mini-h">تأمل موجّه</h4>${t.questions.map((q,i)=>`<p class="q-line">${i+1}. ${q}</p><textarea class="ans-input" rows="2" data-tq="${i}" placeholder="اكتب براحتك..."></textarea>`).join('')}
     <button class="btn full" id="topicSave" style="margin-top:12px">احفظ في يومياتي</button></div>`;
@@ -636,7 +643,7 @@ function renderCompanion(){
     const crisis=CRISIS.test(comp.story)?`<div class="notice" style="border:1px solid var(--gold)">لو بتفكر تأذي نفسك، كلّم حد قريب منك أو خط مساعدة في بلدك دلوقتي. إنت أهم من أي رحلة.</div>`:'';
     el.innerHTML=bar+crisis+`<div class="mirror"><small>سمعتك</small><p>إنت حاسس إنك <b>${comp.feeling}</b>، وده مرتبط بـ«${escapeHtml(snippet)}». وتحت ده شكله إنك <b>${un.n}</b>.</p></div>
       <div class="mirror"><small>فكرة هادية</small><p>${t.intro}</p></div>
-      <div class="verse-line"><p>«${escapeHtml(v.text)}»</p><small>${v.ref}</small></div>
+      <div class="verse-line"><p>«${escapeHtml(String(v.text).replace(/^[«»\s]+|[«»\s]+$/g,''))}»</p><small>${v.ref}</small></div>
       <div class="mirror"><small>سؤال تقعد معاه</small><p>${q}</p></div>
       <div class="two-col" style="margin-top:12px"><button class="btn ghost" id="compBack">رجوع</button><button class="btn" id="compNext">كمّل</button></div>`;
     $('compBack').onclick=()=>{comp.step=2;renderCompanion()};
@@ -815,13 +822,21 @@ async function editQuestion(id,q){
 }
 
 /* ===== auth wiring ===== */
-$('authBtn').onclick=()=>user?toast('إنت مسجل دخول بالفعل'):openAuth();
+$('authBtn').onclick=()=>{if(!user)return openAuth();$('accName').value=profile.display_name||'';$('accEmail').textContent=user.email||'';$('accountModal').classList.remove('hidden')};
+$('accClose').onclick=()=>$('accountModal').classList.add('hidden');
+$('accSave').onclick=async()=>{const n=$('accName').value.trim();if(!n)return toast('اكتبي اسمك');const {error}=await sb.from('profiles').update({display_name:n}).eq('id',user.id);if(error)return toast('تعذر الحفظ، جرّبي تاني');profile.display_name=n;$('userLabel').textContent='أهلًا '+n;$('hello').textContent='أهلًا '+n;toast('الاسم اتحفظ ✓')};
+$('accLogout').onclick=async()=>{$('accountModal').classList.add('hidden');await sb.auth.signOut();toast('تم تسجيل الخروج')};
+$('accDelete').onclick=async()=>{if(!confirm('هتمسحي حسابك وكل بياناتك (التقدم والتأملات والمشاركات) نهائيًا. مفيش رجوع. تكملي؟'))return;const {error}=await sb.rpc('delete_my_account');if(error)return toast('تعذر مسح الحساب، جرّبي تاني');$('accountModal').classList.add('hidden');try{await sb.auth.signOut()}catch(e){}toast('اتمسح حسابك وكل بياناتك')};
 $('heroStart').onclick=()=>user?$('dashboard').scrollIntoView({behavior:'smooth'}):openAuth();
 $('closeModal').onclick=closeAuth;
-$('switchAuth').onclick=()=>{loginMode=!loginMode;$('nameInput').parentElement.classList.toggle('hidden',loginMode);$('nameInput').required=!loginMode;$('modalTitle').textContent=loginMode?'سجّل دخولك':'ابدأ رحلتك';$('modalDesc').textContent=loginMode?'أهلاً بعودتك.':'اعمل حساب علشان تحفظ تقدمك وتأملاتك.';$('submitAuth').textContent=loginMode?'دخول':'إنشاء حساب';$('switchAuth').textContent=loginMode?'محتاج تعمل حساب؟ أنشئ حساب جديد':'عندك حساب بالفعل؟ سجّل دخول'};
+$('switchAuth').onclick=()=>{loginMode=!loginMode;$('nameInput').parentElement.classList.toggle('hidden',loginMode);$('nameInput').required=!loginMode;$('modalTitle').textContent=loginMode?'سجّل دخولك':'ابدأ رحلتك';$('modalDesc').textContent=loginMode?'أهلاً بعودتك.':'اعمل حساب علشان تحفظ تقدمك وتأملاتك.';$('submitAuth').textContent=loginMode?'دخول':'إنشاء حساب';$('forgotPw').classList.toggle('hidden',!loginMode);$('passwordInput').autocomplete=loginMode?'current-password':'new-password';$('switchAuth').textContent=loginMode?'محتاج تعمل حساب؟ أنشئ حساب جديد':'عندك حساب بالفعل؟ سجّل دخول'};
 $('authForm').onsubmit=async e=>{e.preventDefault();if(!sb)initSupabase();if(!sb){toast('مش قادرين نتصل دلوقتي، حدّثي الصفحة وجرّبي تاني');return}let email=$('emailInput').value,password=$('passwordInput').value,name=$('nameInput').value;if(loginMode){let {error}=await sb.auth.signInWithPassword({email,password});if(error)toast(error.message);else closeAuth()}else{let {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:name}}});if(error)toast(error.message);else{toast('اتعمل حسابك ✓ أهلًا بيك في الرحلة');closeAuth()}}};
+$('forgotPw').onclick=async()=>{if(!sb)initSupabase();const email=$('emailInput').value.trim();if(!email)return toast('اكتبي بريدك الأول وبعدين اضغطي نسيت الباسورد');const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)toast('تعذر الإرسال، جرّبي بعد شوية');else toast('لو البريد مسجل هيوصلك لينك تغيير الباسورد ✓')};
+$('resetSave').onclick=async()=>{const p=$('resetPw').value;if(p.length<8)return toast('الباسورد ٨ أحرف على الأقل');const {error}=await sb.auth.updateUser({password:p});if(error)return toast('تعذر تغيير الباسورد، اطلبي لينك جديد');$('resetModal').classList.add('hidden');$('resetPw').value='';toast('الباسورد اتغير ✓')};
+$('resetClose').onclick=()=>$('resetModal').classList.add('hidden');
 $('logoutBtn').onclick=async()=>{await sb.auth.signOut();toast('تم تسجيل الخروج')};
-$('saveGoal').onclick=async()=>{let note=$('futureNote').value.trim();let {error}=await sb.from('profiles').update({future_note:note}).eq('id',user.id);if(!error){profile.future_note=note;toast('رسالتك اتحفظت')}};
+function renderGoals(){const g=profile.goals||{};$('goalFaith').value=g.faith||'';$('goalSelf').value=g.self||'';$('goalOthers').value=g.others||'';$('goalSummary').textContent=[g.faith,g.self,g.others].filter(Boolean).join(' · ')||'لسه ما حددتش أهدافك. اكتبيها هنا واحفظي.'}
+$('saveGoal').onclick=async()=>{let note=$('futureNote').value.trim();const goals={...(profile.goals||{}),faith:$('goalFaith').value.trim(),self:$('goalSelf').value.trim(),others:$('goalOthers').value.trim()};let {error}=await sb.from('profiles').update({future_note:note,goals}).eq('id',user.id);if(error)return toast('تعذر الحفظ، جرّبي تاني');profile.future_note=note;profile.goals=goals;renderGoals();toast('أهدافك ورسالتك اتحفظوا ✓')};
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));
   document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
