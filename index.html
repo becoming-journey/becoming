@@ -166,6 +166,26 @@ body #hlpFab{left:14px;bottom:88px;width:36px;height:36px;font-size:16px;border-
 
 @media(max-width:520px){#installBtn{font-size:0!important;width:42px;padding:0!important;flex:0 0 42px!important}#installBtn:before{content:"";width:20px;height:20px;background:var(--green2);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 11l5 5 5-5M5 20h14'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 11l5 5 5-5M5 20h14'/%3E%3C/svg%3E") center/contain no-repeat}}
 
+
+/* language switcher (additive) */
+.lang-bar{display:flex;justify-content:center;padding:6px 0 0}
+.lang-switch{display:inline-flex;align-items:center;gap:2px;background:rgba(255,255,255,.55);border:1px solid rgba(31,74,58,.18);border-radius:999px;padding:3px}
+.lang-switch .lang-globe{width:18px;height:18px;margin:0 6px;color:#1F4A3A;display:inline-flex}
+.lang-switch .lang-globe svg{width:100%;height:100%}
+.lang-switch button{border:0;background:transparent;color:#1F4A3A;font:inherit;font-size:12px;font-weight:600;letter-spacing:.04em;padding:5px 12px;border-radius:999px;cursor:pointer;min-height:28px}
+.lang-switch button.on{background:#1F4A3A;color:#fff}
+html.lang-en body,html.lang-fr body{direction:ltr;text-align:left}
+.lang-switch{direction:ltr}
+@media(max-width:760px){html.lang-en .top,html.lang-fr .top{flex-wrap:wrap!important;gap:8px!important}html.lang-en .top-actions,html.lang-fr .top-actions{width:100%!important;justify-content:flex-end;gap:8px}html.lang-en .top-actions .pill,html.lang-fr .top-actions .pill{white-space:nowrap}}
+html.lang-en .eyebrow,html.lang-fr .eyebrow{text-align:left}
+html.lang-en .hero h1,html.lang-fr .hero h1{line-height:1.2}
+html.lang-en .reader-text,html.lang-fr .reader-text,html.lang-en .story-card,html.lang-fr .story-card,html.lang-en .chip.quiz-opt,html.lang-fr .chip.quiz-opt,html.lang-en .more-sheet button,html.lang-fr .more-sheet button{text-align:left}
+html.lang-en .verse-line,html.lang-fr .verse-line,html.lang-en .story-card.scene,html.lang-fr .story-card.scene,html.lang-en .book blockquote,html.lang-fr .book blockquote{border-right:0;border-left:3px solid var(--gold)}
+html.lang-en .miss,html.lang-fr .miss,html.lang-en .timeline,html.lang-fr .timeline{padding-right:0;padding-left:20px}
+html.lang-en .reader-text sup,html.lang-fr .reader-text sup{margin-left:0;margin-right:2px}
+html.lang-en .sub,html.lang-fr .sub{text-align:left}
+
+html.lang-en .story-card,html.lang-fr .story-card{text-align:left}
 </style>
 </head>
 <body>
@@ -295,6 +315,7 @@ body #hlpFab{left:14px;bottom:88px;width:36px;height:36px;font-size:16px;border-
 
 <script src="becoming-data.js"></script>
 <script src="nativity-data.js"></script>
+<script src="i18n.js"></script>
 <script>
 const SUPABASE_URL = "https://phcppzknqeanbobztrcr.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_WdAQKebufAf8Ftr6-GgFfg_pJKrgVmr";
