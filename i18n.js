@@ -149,5 +149,11 @@
         if(!bun){bun=loadBun(3);bun.catch(function(){bun=null})}
         return bun.then(function(b){if(!b[code])throw new Error('bible');return new Response(JSON.stringify(b[code]),{status:200,headers:{'Content-Type':'application/json'}})})}}
     return of.call(this,u,o)}}catch(e){}
+
+  /* chapter lookups: the app maps Arabic book names to files; add the EN/FR names so translated day data still opens its chapter */
+  (function(){var map={'Luke':'L','Luc':'L','Romans':'R','Romains':'R','Genesis':'gen','Genèse':'gen','Exodus':'exo','Exode':'exo','Numbers':'num','Nombres':'num','1 Samuel':'1sa','2 Samuel':'2sa','Psalm':'psa','Psalms':'psa','Psaume':'psa','Psaumes':'psa','Isaiah':'isa','Ésaïe':'isa','Esaïe':'isa','Isaïe':'isa','Micah':'mic','Michée':'mic','Zephaniah':'zep','Sophonie':'zep','Zechariah':'zec','Zacharie':'zec','Malachi':'mal','Malachie':'mal','Matthew':'mat','Matthieu':'mat','John':'jhn','Jean':'jhn','Galatians':'gal','Galates':'gal','Ephesians':'eph','Éphésiens':'eph','Philippians':'php','Philippiens':'php','Colossians':'col','Colossiens':'col','Titus':'tit','Tite':'tit','Hebrews':'heb','Hébreux':'heb','1 John':'1jn','1 Jean':'1jn'};
+    function add(){try{if(typeof BOOKMAP!=='undefined'){for(var k in map)if(!(k in BOOKMAP))BOOKMAP[k]=map[k]}}catch(e){}}
+    add();document.addEventListener('DOMContentLoaded',add);window.addEventListener('load',add);
+  })();
   window.BLANG_TR=tr;
 })();
