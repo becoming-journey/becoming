@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f6f2" id="themeMeta">
+  <title>BECOMING — رحلتك تبدأ هنا</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root{--bg:#f6f6f2;--paper:#fff;--ink:#202923;--muted:#788078;--green:#263b30;--green2:#40594a;--line:#e7e9e3;--gold:#c5a875;--soft:#edf1eb;--tint:#fafbf8;--missionbg:#e9eee7;--radius:22px;--shadow:0 12px 40px rgba(32,41,35,.06)}
+    [data-theme="dark"]{--bg:#141917;--paper:#1d2420;--ink:#e6ebe6;--muted:#95a098;--green:#dfe9df;--green2:#b9cabb;--line:#2c362f;--gold:#c5a875;--soft:#232b25;--tint:#1a211c;--missionbg:#232b25;--shadow:0 12px 40px rgba(0,0,0,.3)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Alexandria',sans-serif;font-size:14px;line-height:1.8;transition:background .25s,color .25s}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
+    .shell{max-width:1180px;margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;padding:12px 0 26px}.brand{font-size:21px;font-weight:700;letter-spacing:2px;direction:ltr;color:var(--ink)}.brand span{color:#8b9a8b}.top-actions{display:flex;gap:10px;align-items:center}.pill{background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:9px 16px;color:var(--ink);font-size:12px}.hero{background:var(--green);color:#fff;border-radius:30px;padding:42px;position:relative;overflow:hidden;min-height:290px;display:flex;align-items:center}[data-theme="dark"] .hero{background:#243028}.hero:after{content:"";position:absolute;width:340px;height:340px;border:1px solid #ffffff20;border-radius:50%;left:-70px;top:-95px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06}.hero-copy{max-width:650px;position:relative;z-index:1}.eyebrow{font-size:11px;letter-spacing:2px;color:#c8d3c8}.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.35;margin:12px 0;font-weight:500}.hero p{color:#d7dfd7;max-width:520px;margin:0 0 22px}.btn{background:var(--green);color:var(--bg);border-radius:13px;padding:12px 20px;font-weight:500;transition:.2s}.btn:hover{transform:translateY(-1px);opacity:.92}.btn.light{background:#fff;color:#263b30}.btn.ghost{background:var(--soft);color:var(--ink)}.btn.full{width:100%}.btn.small{padding:8px 14px;font-size:11px}.btn.gold{background:var(--gold);color:#263b30}.section{margin-top:30px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:14px;gap:10px;flex-wrap:wrap}.section h2{font-size:20px;margin:0;font-weight:600}.sub{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}.mission{background:var(--missionbg);min-height:210px;display:flex;flex-direction:column;justify-content:space-between}.tag{font-size:10px;color:var(--green2);background:var(--soft);padding:5px 10px;border-radius:99px;display:inline-block}.mission h3{font-size:22px;font-weight:500;margin:14px 0 6px}.mission p{color:var(--muted);margin:0 0 18px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{padding:16px;background:var(--tint);border:1px solid var(--line);border-radius:16px}.stat b{display:block;font-size:25px;font-weight:500;color:var(--ink)}.stat span{font-size:11px;color:var(--muted)}.stat.streak b{color:var(--gold)}.progress{height:7px;background:var(--soft);border-radius:99px;overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;background:var(--green2);border-radius:99px;width:0}.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.path{padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--paper)}.path .symbol{width:36px;height:36px;border-radius:12px;background:var(--soft);display:grid;place-items:center;color:var(--green2);font-size:18px}.path h3{font-size:14px;margin:12px 0 4px}.path p{font-size:11px;color:var(--muted);margin:0}.hidden{display:none!important}.modal-wrap{position:fixed;inset:0;background:#18231dcc;z-index:10;display:grid;place-items:center;padding:18px;overflow:auto}.modal{width:min(470px,100%);background:var(--paper);border:1px solid var(--line);border-radius:25px;padding:26px;box-shadow:0 30px 90px #0003}.modal h2{margin:0 0 5px;font-size:22px}.modal p{color:var(--muted);font-size:12px;margin:0 0 18px}.field{display:block;margin:12px 0}.field span{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}.field input,.field textarea,.field select,.ans-input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--tint);color:var(--ink);outline:none}.field input:focus,.field textarea:focus,.ans-input:focus{border-color:#819582}.switch{color:var(--green2);font-size:12px;text-align:center;margin-top:14px;cursor:pointer}.notice{font-size:11px;color:var(--muted);background:var(--soft);border-radius:12px;padding:11px;margin-top:12px}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.nav button{background:transparent;color:var(--muted);padding:9px 14px;border-radius:99px;font-size:12px}.nav button.active{background:var(--soft);color:var(--ink)}.nav button.admin-tab{border:1px dashed var(--gold);color:var(--gold)}.view{display:none}.view.active{display:block}.mission-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.mission-item{border:1px solid var(--line);padding:17px;border-radius:17px;background:var(--paper)}.mission-item h3{font-size:14px;margin:8px 0}.mission-item p{font-size:11px;color:var(--muted);margin:0 0 14px}.journal-list,.community-list{display:grid;gap:10px}.daily-wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px}.daily-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px}.daily-card h3{font-size:17px;margin:8px 0}.daily-card p{font-size:12px;color:var(--muted);margin:0}.daily-card.verse{background:#263b30;color:#fff;border:0}.daily-card.verse p{color:#e2e9e1;font-size:15px;line-height:2}.daily-card.verse small{color:#c8d3c8}.daily-card.reading{background:var(--soft)}.daily-checks{display:grid;gap:10px;margin-top:15px}.check-row{display:flex;align-items:center;gap:10px;padding:11px 13px;background:var(--tint);border:1px solid var(--line);border-radius:13px;font-size:12px}.daily-card.verse .check-row{background:#ffffff12;border-color:#ffffff22;color:#e2e9e1}.check-row input{width:18px;height:18px;accent-color:#40594a}.day-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.day-nav strong{font-size:14px}.day-nav button:disabled{opacity:.35;cursor:not-allowed}.day-progress{font-size:11px;color:var(--muted)}.entry{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:15px}.entry small{color:var(--muted)}.entry p{margin:6px 0 0;white-space:pre-wrap}.empty{padding:28px;text-align:center;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:18px}.footer{text-align:center;color:var(--muted);font-size:10px;padding:34px 0 12px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#263b30;color:white;padding:12px 18px;border-radius:99px;z-index:20;font-size:12px;box-shadow:var(--shadow)}
+    /* badges */
+    .badges{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}.badge{text-align:center;padding:14px 8px;border:1px solid var(--line);border-radius:16px;background:var(--tint);opacity:.45;transition:.3s}.badge .b-ico{font-size:22px;display:block;filter:grayscale(1)}.badge b{display:block;font-size:11px;font-weight:500;margin-top:6px}.badge span{font-size:9px;color:var(--muted)}.badge.won{opacity:1;border-color:var(--gold);background:linear-gradient(180deg,#c5a87514,#c5a87506)}.badge.won .b-ico{filter:none}
+    /* community */
+    .post-actions{display:flex;gap:8px;margin-top:10px;align-items:center}.react-btn{background:var(--soft);border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:5px 13px;font-size:11px;transition:.2s}.react-btn.on{background:#c5a87522;border-color:var(--gold);color:var(--ink)}.reply-btn{background:transparent;color:var(--muted);font-size:11px;padding:5px 8px}.replies{margin:10px 18px 0;display:grid;gap:8px}.reply{background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-size:12px}.reply small{color:var(--muted)}.reply-form{margin-top:10px;display:grid;gap:8px}.featured{background:linear-gradient(160deg,#263b30,#40594a);color:#fff;border:0;position:relative;overflow:hidden}.featured:after{content:"❞";position:absolute;left:14px;top:-16px;font-size:80px;color:#ffffff14}.featured small{color:#c5a875;letter-spacing:1px}.featured p{color:#e2e9e1;font-size:14px}.q-card{background:var(--paper);border:1px solid var(--gold);border-radius:var(--radius);padding:20px}.q-card h3{margin:6px 0 4px;font-size:16px}
+    /* admin */
+    .admin-item{display:flex;justify-content:space-between;gap:12px;align-items:start;border:1px solid var(--line);border-radius:14px;padding:13px 15px;background:var(--tint)}.admin-item p{margin:0;font-size:12px;white-space:pre-wrap}.admin-actions{display:flex;gap:6px;flex-shrink:0}.mini{border-radius:99px;padding:6px 13px;font-size:11px}.mini.ok{background:#263b30;color:#fff}.mini.no{background:#7d2e2e;color:#fff}.mini.star{background:var(--gold);color:#263b30}.mini.dim{background:var(--soft);color:var(--muted)}
+    /* buddy / misc */
+    .buddy-code{font-size:22px;letter-spacing:6px;font-weight:600;color:var(--gold);direction:ltr;text-align:center;background:var(--soft);border-radius:12px;padding:10px;margin:10px 0}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}.q-block{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}.q-block small{color:var(--muted);font-size:10px;letter-spacing:1px}.q-line{font-size:12px;color:var(--ink)!important;margin:10px 0 4px!important}.ans-input{font-size:12px;padding:9px 12px}.img-actions{margin-top:14px}.journey-chip{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:11px;color:var(--muted);margin-bottom:12px}
+    @media(max-width:760px){.shell{padding:15px}.daily-wrap{grid-template-columns:1fr}.hero{padding:27px 23px;min-height:270px}.grid{grid-template-columns:1fr}.paths{grid-template-columns:1fr}.mission-list{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr);gap:7px}.badges{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}.stat{padding:12px}.stat b{font-size:21px}.top{padding-bottom:18px}.card{padding:17px}.hero h1{font-size:34px}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="brand">BECOMING<span>.</span></div>
+    <div class="top-actions">
+      <span id="userLabel" class="sub">رحلة تبدأ بخطوة</span>
+      <button id="installBtn" class="pill hidden">نزّل التطبيق</button>
+      <button id="themeBtn" class="pill" title="الوضع الليلي">🌙</button>
+      <button id="authBtn" class="pill">دخول / إنشاء حساب</button>
+    </div>
+  </header>
+  <section class="hero"><div class="hero-copy"><div class="eyebrow">رحلة الصوم · FAITH / SELF / OTHERS</div><h1>مش بنعدّ الأيام،<br>بنخليها تفرق.</h1><p>مساحة تساعدك تقرّب من ربنا، تفهم نفسك، وتحب الناس بشكل عملي — خطوة صغيرة كل يوم.</p><button id="heroStart" class="btn light">ابدأ رحلتك</button></div></section>
+
+  <section id="dashboard" class="section hidden">
+    <div class="section-head">
+      <div><h2 id="hello">أهلًا بيك في رحلتك</h2><div class="sub">كل خطوة صغيرة ليها معنى</div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button id="remindBtn" class="pill">🔔 ذكّرني كل يوم</button>
+        <button id="logoutBtn" class="pill">تسجيل الخروج</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="journey-chip" id="journeyChip">رحلة الصوم الكبير ٢٠٢٧</div>
+      <div class="section-head"><div><h2 id="journeyTitle">رحلة الـ55 يوم</h2><div class="sub">مهمة واحدة · آية واحدة · إصحاح واحد كل يوم</div></div><span class="sub" id="progressLabel">0%</span></div>
+      <div class="progress"><i id="progressBar"></i></div>
+      <div class="stats">
+        <div class="stat streak"><b id="streakCount">0</b><span>🔥 أيام متتالية</span></div>
+        <div class="stat"><b id="faithCount">0</b><span>Faith</span></div>
+        <div class="stat"><b id="selfCount">0</b><span>Self</span></div>
+        <div class="stat"><b id="othersCount">0</b><span>Others</span></div>
+      </div>
+      <div class="badges" id="badgesRow"></div>
+      <div class="notice">التقدم بيقيس التزامك بالرحلة، مش إيمانك أو قيمتك. لو فاتك يوم، تقدر ترجع تكمله براحتك.</div>
+    </div>
+    <nav class="nav">
+      <button class="active" data-view="missions">رحلة الـ55 يوم</button>
+      <button data-view="journal">يومياتي</button>
+      <button data-view="community">المجتمع</button>
+      <button data-view="growth">رحلتي</button>
+      <button data-view="admin" id="adminNav" class="admin-tab hidden">لوحة المراجعة</button>
+    </nav>
+    <div id="missions" class="view active">
+      <div class="day-nav"><button id="prevDay" class="pill">اليوم السابق</button><div style="text-align:center"><strong id="dayHeading">اليوم 1 من 55</strong><div class="day-progress" id="dayDate"></div></div><button id="nextDay" class="pill">اليوم التالي</button></div>
+      <div id="dailyJourney"></div>
+    </div>
+    <div id="journal" class="view"><div class="section-head"><div><h2>مساحة خاصة ليك</h2><div class="sub">اكتب لنفسك — يومياتك مش بتظهر للناس</div></div></div><div class="card"><label class="field"><span>إيه اللي حصل؟ أو إيه اللي اكتشفته النهارده؟</span><textarea id="journalText" rows="4" placeholder="اكتب براحتك..."></textarea></label><button id="saveJournal" class="btn">احفظ التأمل</button></div><div id="journalEntries" class="journal-list" style="margin-top:14px"></div></div>
+    <div id="community" class="view">
+      <div class="section-head"><div><h2>إحنا بنكبر سوا</h2><div class="sub">شارك خطوة أو فكرة تشجع غيرك — من غير تفاصيل خاصة</div></div></div>
+      <div id="featuredBox" style="margin-bottom:14px"></div>
+      <div class="q-card" id="weekQuestionBox" style="margin-bottom:14px"></div>
+      <div class="card"><label class="field"><span>تحب تشارك إيه؟</span><textarea id="communityText" rows="3" maxlength="400" placeholder="خطوة صغيرة عملتها أو فكرة اتعلمتها..."></textarea></label><button id="sharePost" class="btn">إرسال للمراجعة</button><div class="notice">المشاركات لا تظهر فورًا؛ لازم تتراجع وتتوافق عليها قبل النشر.</div></div>
+      <div id="communityEntries" class="community-list" style="margin-top:14px"></div>
+    </div>
+    <div id="growth" class="view">
+      <div class="section-head"><div><h2>بص على اللي اتغير</h2><div class="sub">مراجعة رحلتك من غير أحكام أو مقارنة</div></div></div>
+      <div class="two-col">
+        <div class="card"><h3>ملخص أسبوعك</h3><div id="weeklySummary"></div></div>
+        <div class="card"><h3>رفيق الرحلة</h3><div id="buddyBox"></div></div>
+      </div>
+      <div class="card" style="margin-top:14px"><h3>نقطة البداية</h3><p id="goalSummary" class="sub">لسه ما حددتش أهدافك.</p><div class="progress"><i id="growthBar"></i></div><h3>رسالة لنفسك في نهاية الرحلة</h3><label class="field"><textarea id="futureNote" rows="3" placeholder="إيه الحاجة اللي نفسك تفتكرها في نهاية الصوم؟"></textarea></label><button id="saveGoal" class="btn ghost">احفظ أهدافي ورسالتك</button><div id="certBox" style="margin-top:16px"></div><div class="notice">تقرير نهاية الرحلة هيجمع المهام والتأملات والأهداف اللي اخترتها. الأرقام بتقيس المشاركة فقط، مش الإيمان أو قيمة الشخص.</div></div>
+    </div>
+    <div id="admin" class="view">
+      <div class="section-head"><div><h2>لوحة المراجعة</h2><div class="sub">المشاركات بتظهر للناس بعد موافقتك بس</div></div></div>
+      <div class="card"><h3>في انتظار المراجعة <span class="sub" id="pendingCount"></span></h3><div id="pendingList" class="community-list" style="margin-top:10px"></div></div>
+      <div class="card" style="margin-top:14px"><h3>منشور حاليًا</h3><div id="approvedList" class="community-list" style="margin-top:10px"></div></div>
+      <div class="card" style="margin-top:14px"><h3>أسئلة الأسبوع</h3><div class="sub">سؤال واحد بيتعرض لكل أسبوع من الرحلة — تقدري تعدلي أي سؤال</div><div id="questionsList" class="community-list" style="margin-top:10px"></div></div>
+    </div>
+  </section>
+
+  <section id="intro" class="section">
+    <div class="section-head"><div><h2>رحلتك فيها 3 مسارات</h2><div class="sub">تغيير متوازن يبدأ من جوا ويبان في حياتك</div></div></div>
+    <div class="paths">
+      <div class="path"><div class="symbol">✧</div><h3>علاقتك بربنا</h3><p>صلاة، كلمة، فهم أعمق، ووقت حقيقي معاه.</p></div>
+      <div class="path"><div class="symbol">◌</div><h3>علاقتك بنفسك</h3><p>وعي بعاداتك، أفكارك، وردود أفعالك.</p></div>
+      <div class="path"><div class="symbol">♡</div><h3>علاقتك بالناس</h3><p>محبة عملية، إنصات، تسامح، وخدمة.</p></div>
+    </div>
+  </section>
+  <footer class="footer">BECOMING · خطوة صغيرة كل يوم · رحلتك مستمرة</footer>
+</div>
+
+<div id="authModal" class="modal-wrap hidden"><div class="modal"><h2 id="modalTitle">ابدأ رحلتك</h2><p id="modalDesc">اعمل حساب علشان تحفظ تقدمك وتأملاتك.</p>
+  <form id="authForm"><label class="field"><span>الاسم</span><input id="nameInput" autocomplete="name" placeholder="اسمك" required></label><label class="field"><span>البريد الإلكتروني</span><input id="emailInput" type="email" autocomplete="email" placeholder="name@example.com" required></label><label class="field"><span>كلمة المرور</span><input id="passwordInput" type="password" minlength="8" autocomplete="new-password" placeholder="8 أحرف على الأقل" required></label><button class="btn full" type="submit" id="submitAuth">إنشاء حساب</button></form>
+  <div class="switch" id="switchAuth">عندك حساب بالفعل؟ سجّل دخول</div><div class="notice">حسابك خاص. لا تشارك كلمة المرور مع أي شخص.</div><div class="switch" id="closeModal">إغلاق</div>
+</div></div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+const SUPABASE_URL = "https://phcppzknqeanbobztrcr.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_WdAQKebufAf8Ftr6-GgFfg_pJKrgVmr";
+let sb = null, user = null, profile = null, loginMode = false, isAdmin = false;
+const $ = id => document.getElementById(id);
+const lentDays = [{"day":1,"cat":"faith","label":"FAITH","title":"ابدأ من القرب","desc":"اقعد 10 دقايق في هدوء مع ربنا. احكيله بصراحة إنت داخل الصوم بإيه، من غير كلام محفوظ.","chapter":"لوقا 1","verseRef":"لوقا 1:37","verseText":"لأنه ليس شيء غير ممكن لدى الله.","q":["الملاك بشّر زكريا ومريم بإيه؟","إيه كان رد فعل مريم لما سمعت البشارة؟"]},{"day":2,"cat":"self","label":"SELF","title":"لاحظ نقطة البداية","desc":"اكتب عادة واحدة نفسك تتغير خلال الرحلة، وليه التغيير ده مهم بالنسبالك.","chapter":"لوقا 2","verseRef":"لوقا 2:19","verseText":"وأما مريم فكانت تحفظ جميع هذا الكلام متفكرة به في قلبها.","q":["فين اتولد المسيح وليه بالظبط هناك؟","مين اللي تعرفوا على الطفل يسوع في الهيكل؟"]},{"day":3,"cat":"others","label":"OTHERS","title":"اسمع من غير مقاطعة","desc":"اختار شخص واتكلم معاه النهارده، واديه فرصة يكمّل كلامه من غير ما تقاطعه أو تستعجل الحل.","chapter":"لوقا 3","verseRef":"لوقا 3:8","verseText":"فاصنعوا أثمارًا تليق بالتوبة.","q":["إيه كانت الرسالة الأساسية ليوحنا المعمدان؟","إيه اللي حصل لما يسوع اتعمد؟"]},{"day":4,"cat":"faith","label":"FAITH","title":"صلاة قصيرة طول اليوم","desc":"كل ما تفتكر النهارده، قول صلاة قصيرة من قلبك بدل ما تستنى وقت الصلاة المعتاد.","chapter":"لوقا 4","verseRef":"لوقا 4:18","verseText":"روح الرب عليّ، لأنه مسحني لأبشر المساكين.","q":["إيه التجارب اللي اتجرب بيها المسيح في البرية؟","إزاي كان يسوع بيرد على كل تجربة؟"]},{"day":5,"cat":"self","label":"SELF","title":"راجع دوافعك","desc":"قبل ما تبدأ حاجة مهمة، اسأل نفسك: أنا بعملها علشان إيه؟ واكتب إجابة صريحة.","chapter":"لوقا 5","verseRef":"لوقا 5:32","verseText":"لم آت لأدعو أبرارًا بل خطاة إلى التوبة.","q":["إيه اللي خلى بطرس يسيب كل حاجة ويتبع يسوع؟","يسوع قال إنه جه ينادي مين؟"]},{"day":6,"cat":"others","label":"OTHERS","title":"خدمة من غير إعلان","desc":"اعمل مساعدة بسيطة لحد من غير ما تحكي لحد عنها أو تستنى شكر.","chapter":"لوقا 6","verseRef":"لوقا 6:36","verseText":"فكونوا رحماء كما أن أباكم أيضًا رحيم.","q":["إيه أهم تعاليم العظة على الجبل؟","إيه الفرق بين اللي بيبني على الصخر واللي بيبني على الرمل؟"]},{"day":7,"cat":"faith","label":"FAITH","title":"اقرأ بتركيز","desc":"اقرأ إصحاح النهارده ببطء، واختار جملة واحدة توقف عندها بدل ما تستعجل تخلص.","chapter":"لوقا 7","verseRef":"لوقا 7:50","verseText":"إيمانك قد خلصك. اذهبي بسلام.","q":["إيه اللي أعجب يسوع في إيمان قائد المئة؟","إيه اللي عملته المرأة الخاطئة في بيت سمعان الفريسي؟"]},{"day":8,"cat":"self","label":"SELF","title":"مساحة من الهدوء","desc":"خصص 15 دقيقة من غير موبايل، ولاحظ الأفكار اللي بتظهر لما الدنيا تهدى.","chapter":"لوقا 8","verseRef":"لوقا 8:15","verseText":"الذين يسمعون الكلمة فيحفظونها في قلب جيد صالح.","q":["إيه معنى الزرع والأرض في المثل؟","إزاي أسكت يسوع العاصفة؟"]},{"day":9,"cat":"others","label":"OTHERS","title":"كلمة تقدير محددة","desc":"اشكر شخص على تصرف محدد عمله، وقوله إيه تأثيره عليك.","chapter":"لوقا 9","verseRef":"لوقا 9:23","verseText":"إن أراد أحد أن يأتي ورائي فلينكر نفسه ويحمل صليبه كل يوم ويتبعني.","q":["إيه السؤال اللي سأله يسوع لتلاميذه عن شخصه؟","إيه معنى إن الواحد يحمل صليبه كل يوم؟"]},{"day":10,"cat":"faith","label":"FAITH","title":"حوّل القراءة لصلاة","desc":"بعد الإصحاح، اختار فكرة منه وحوّلها لكلام تقوله لربنا بطريقتك.","chapter":"لوقا 10","verseRef":"لوقا 10:27","verseText":"تحب الرب إلهك من كل قلبك... وقريبك كنفسك.","q":["مين هو قريبي حسب مثل السامري الصالح؟","إيه \"النصيب الصالح\" اللي اختارته مريم؟"]},{"day":11,"cat":"self","label":"SELF","title":"اعرف محفزاتك","desc":"لاحظ موقف اتوترت فيه، واكتب إيه اللي سبقه وإيه اللي كنت محتاجه وقتها.","chapter":"لوقا 11","verseRef":"لوقا 11:9","verseText":"اسألوا تعطوا. اطلبوا تجدوا. اقرعوا يفتح لكم.","q":["إيه أول طلبة في الصلاة الربانية؟","إيه الوعد اللي قاله يسوع عن السؤال والطلب والقرع؟"]},{"day":12,"cat":"others","label":"OTHERS","title":"اتصالح مع الاختلاف","desc":"اتكلم باحترام مع شخص رأيه مختلف عنك، وحاول تفهم وجهة نظره قبل ما ترد.","chapter":"لوقا 12","verseRef":"لوقا 12:34","verseText":"لأنه حيث يكون كنزكم هناك يكون قلبكم أيضًا.","q":["إيه المقصود بـ\"خميرة الفريسيين\"؟","إيه الدرس من مثل الغني الغبي؟"]},{"day":13,"cat":"faith","label":"FAITH","title":"راجع أولوياتك","desc":"راجع يومك واسأل: إيه اللي واخد أكبر مساحة من وقتي وتفكيري؟ وهل ربنا له مساحة حقيقية؟","chapter":"لوقا 13","verseRef":"لوقا 13:24","verseText":"اجتهدوا أن تدخلوا من الباب الضيق.","q":["إيه معنى مثل التينة غير المثمرة؟","ليه وصف يسوع الباب إنه ضيق؟"]},{"day":14,"cat":"self","label":"SELF","title":"وعد صغير لنفسك","desc":"اختار خطوة صغيرة تقدر تلتزم بيها النهارده ونفذها من غير مبالغة.","chapter":"لوقا 14","verseRef":"لوقا 14:11","verseText":"لأن كل من يرفع نفسه يتضع، ومن يضع نفسه يرتفع.","q":["إيه المقصود بـ\"حساب النفقة\" قبل اتباع المسيح؟","مين اللي اتدعوا للعشاء بعد ما المعذورين رفضوا؟"]},{"day":15,"cat":"others","label":"OTHERS","title":"افتكر شخص لوحده","desc":"ابعت رسالة تشجيع أو اقعد مع شخص ممكن يكون محتاج يحس إن حد فاكره.","chapter":"لوقا 15","verseRef":"لوقا 15:20","verseText":"وإذ كان لم يزل بعيدًا رآه أبوه فتحنن.","q":["إيه القاسم المشترك بين أمثلة الخروف الضال والدرهم والابن الضال؟","إيه كان رد فعل الأب لما ابنه رجع؟"]},{"day":16,"cat":"faith","label":"FAITH","title":"اشكر على التفاصيل","desc":"اكتب 5 حاجات صغيرة تشكر ربنا عليها، حتى لو يومك مش مثالي.","chapter":"لوقا 16","verseRef":"لوقا 16:10","verseText":"الأمين في القليل أمين أيضًا في الكثير.","q":["إيه الدرس المقصود من مثل وكيل الظلم؟","إيه اللي فرق بين الغني ولعازر بعد الموت؟"]},{"day":17,"cat":"self","label":"SELF","title":"بدّل النقد بالفضول","desc":"لما تنتقد نفسك النهارده، استبدل الحكم بسؤال: إيه اللي أقدر أتعلمه من الموقف؟","chapter":"لوقا 17","verseRef":"لوقا 17:21","verseText":"ها ملكوت الله داخلكم.","q":["كام واحد من العشرة رجع يشكر يسوع؟","فين قال يسوع إن ملكوت الله موجود؟"]},{"day":18,"cat":"others","label":"OTHERS","title":"سامح في موقف صغير","desc":"اختار موقف بسيط مضايقك، وابدأ خطوة داخلية ناحية ترك العتاب، من غير ما تتجاهل حدودك.","chapter":"لوقا 18","verseRef":"لوقا 18:27","verseText":"غير المستطاع عند الناس مستطاع عند الله.","q":["إيه درس مثل القاضي الظالم والأرملة؟","إيه الفرق بين صلاة الفريسي وصلاة العشار؟"]},{"day":19,"cat":"faith","label":"FAITH","title":"اطلب حكمة","desc":"قبل قرار أو رد مهم، خُد دقيقة صلاة واطلب من ربنا حكمة وهدوء.","chapter":"لوقا 19","verseRef":"لوقا 19:10","verseText":"لأن ابن الإنسان قد جاء لكي يطلب ويخلص ما قد هلك.","q":["إيه اللي عمله زكا لما قابل يسوع؟","إيه الدرس من مثل الأمناء والوزنات؟"]},{"day":20,"cat":"self","label":"SELF","title":"نظّم حاجة واحدة","desc":"رتّب مساحة صغيرة حواليك أو مهمة مؤجلة؛ خليك مركز على بداية بسيطة مش الكمال.","chapter":"لوقا 20","verseRef":"لوقا 20:38","verseText":"ليس هو إله أموات بل إله أحياء.","q":["إيه معنى \"أعطوا ما لقيصر لقيصر وما لله لله\"؟","ليه قال يسوع إن الله إله أحياء مش أموات؟"]},{"day":21,"cat":"others","label":"OTHERS","title":"خلي وجودك مريح","desc":"في حوار النهارده، اسأل سؤال باهتمام حقيقي واسمع الإجابة للآخر.","chapter":"لوقا 21","verseRef":"لوقا 21:19","verseText":"بصبركم اقتنوا أنفسكم.","q":["إيه اللي مدحه يسوع في عطية الأرملة الفقيرة؟","إيه النصيحة اللي قالها يسوع عن الأيام الأخيرة؟"]},{"day":22,"cat":"faith","label":"FAITH","title":"تأمل في شخصية المسيح","desc":"من قراءة النهارده، اختار تصرف للمسيح وتأمل إيه اللي يكشفه عن محبته.","chapter":"لوقا 22","verseRef":"لوقا 22:27","verseText":"أنا بينكم كالذي يخدم.","q":["إيه معنى كسر الخبز في العشاء الأخير؟","إيه كانت صلاة المسيح في بستان جثسيماني؟"]},{"day":23,"cat":"self","label":"SELF","title":"لاحظ المقارنة","desc":"لو قارنت نفسك بحد، اكتب حاجة واحدة في رحلتك تستحق التقدير وحاجة واحدة عايز تنميها.","chapter":"لوقا 23","verseRef":"لوقا 23:34","verseText":"يا أبتاه، اغفر لهم، لأنهم لا يعلمون ماذا يفعلون.","q":["إيه طلب اللص التائب من يسوع على الصليب؟","إيه كانت من أهم كلمات المسيح على الصليب؟"]},{"day":24,"cat":"others","label":"OTHERS","title":"شارك وقتك","desc":"خصص وقت حقيقي لشخص من غير ما تعمل حاجات تانية في نفس الوقت.","chapter":"لوقا 24","verseRef":"لوقا 24:32","verseText":"ألم يكن قلبنا ملتهبًا فينا إذ كان يكلمنا في الطريق؟","q":["ليه قلب التلميذين كان ملتهب في طريق عمواس؟","إيه أول سلام قاله المسيح القائم لتلاميذه؟"]},{"day":25,"cat":"faith","label":"FAITH","title":"راجع نيتك","desc":"قبل أي عمل كويس، اسأل نفسك هل بدور على المحبة ولا على التقدير؟","chapter":"أعمال الرسل 1","verseRef":"أعمال الرسل 1:8","verseText":"وتكونون لي شهودًا في أورشليم... وإلى أقصى الأرض.","q":["إيه الوعد اللي استناه التلاميذ في أورشليم؟","مين اللي اتختار مكان يهوذا؟"]},{"day":26,"cat":"self","label":"SELF","title":"قول الحقيقة لنفسك","desc":"اكتب حاجة بتتهرب من مواجهتها، وبعدها اكتب أصغر خطوة آمنة تقدر تبدأ بيها.","chapter":"أعمال الرسل 2","verseRef":"أعمال الرسل 2:21","verseText":"كل من يدعو باسم الرب يخلص.","q":["إيه اللي حصل يوم الخمسين؟","إيه كانت صفات حياة الكنيسة الأولى؟"]},{"day":27,"cat":"others","label":"OTHERS","title":"اختار اللطف","desc":"في موقف مستفز، جرّب ترد بهدوء واحترام بدل الرد التلقائي.","chapter":"أعمال الرسل 3","verseRef":"أعمال الرسل 3:19","verseText":"توبوا وارجعوا لتمحى خطاياكم.","q":["إيه اللي عمله بطرس للرجل الأعرج عند باب الهيكل؟","باسم مين تمت الشفاء؟"]},{"day":28,"cat":"faith","label":"FAITH","title":"صلّي من أجل شخص","desc":"اختار شخص محدد وصلي له بالاسم، واطلب له خير حقيقي.","chapter":"أعمال الرسل 4","verseRef":"أعمال الرسل 4:12","verseText":"ليس بأحد غيره الخلاص.","q":["ليه اتقبض على بطرس ويوحنا؟","إيه كانت إجابتهم لما اتمنعوا يتكلموا عن يسوع؟"]},{"day":29,"cat":"self","label":"SELF","title":"استقبل حدودك","desc":"حدد حاجة مش هتقدر تعملها النهارده، واتعلم تقول لأ بأدب بدل ما تحمل نفسك فوق طاقتها.","chapter":"أعمال الرسل 5","verseRef":"أعمال الرسل 5:29","verseText":"ينبغي أن يطاع الله أكثر من الناس.","q":["إيه كانت خطية حنانيا وسفيرة؟","إيه كانت نصيحة جملائيل للمجمع؟"]},{"day":30,"cat":"others","label":"OTHERS","title":"ابني جسر","desc":"ابدأ محادثة أو خطوة تقرّبك من شخص بقالك فترة بعيد عنه، لو ده مناسب وآمن.","chapter":"أعمال الرسل 6","verseRef":"أعمال الرسل 6:3","verseText":"مملوئين من الروح القدس وحكمة.","q":["ليه اتعيّن الشمامسة السبعة؟","إيه كانت التهمة الموجهة لاستفانوس؟"]},{"day":31,"cat":"faith","label":"FAITH","title":"راجع علاقتك بالكلمة","desc":"اختار آية من إصحاح النهارده واكتب إزاي ممكن توجه قرار واحد عندك.","chapter":"أعمال الرسل 7","verseRef":"أعمال الرسل 7:55","verseText":"وأما هو فشخص إلى السماء وهو ممتلئ من الروح القدس.","q":["إيه كانت النقطة الأساسية في دفاع استفانوس؟","إيه كانت آخر كلمات استفانوس؟"]},{"day":32,"cat":"self","label":"SELF","title":"تعلم من غلطة","desc":"افتكر غلطة حصلت، واكتب الدرس اللي خرجت بيه من غير جلد ذات.","chapter":"أعمال الرسل 8","verseRef":"أعمال الرسل 8:39","verseText":"ومضى في طريقه فرحًا.","q":["إيه سؤال الخصي الحبشي لفيلبس؟","إيه اللي حصل لما الخصي آمن؟"]},{"day":33,"cat":"others","label":"OTHERS","title":"ساعد في حاجة مملة","desc":"اعمل مسؤولية صغيرة محدش متحمس لها في البيت أو الدراسة أو الخدمة.","chapter":"أعمال الرسل 9","verseRef":"أعمال الرسل 9:6","verseText":"يا رب، ماذا تريد أن أفعل؟","q":["إيه اللي حصل لشاول في طريق دمشق؟","مين اللي راح لشاول وصلى له؟"]},{"day":34,"cat":"faith","label":"FAITH","title":"اتكلم مع ربنا بصدق","desc":"قول لربنا إيه اللي مش فاهمه أو صعب عليك، من غير ما تحاول تظهر بصورة مثالية.","chapter":"أعمال الرسل 10","verseRef":"أعمال الرسل 10:34","verseText":"بالحق أنا أجد أن الله لا يقبل الوجوه.","q":["إيه كانت رؤيا كرنيليوس؟","إيه اللي اتعلمه بطرس من رؤيا الأواني؟"]},{"day":35,"cat":"self","label":"SELF","title":"راجع استهلاكك","desc":"لاحظ إيه المحتوى أو النشاط اللي بيسحب انتباهك، وخد قرار واعي بخصوص وقتك النهارده.","chapter":"أعمال الرسل 11","verseRef":"أعمال الرسل 11:23","verseText":"فرح ونصح الجميع أن يثبتوا في الرب بعزم القلب.","q":["فين اتسمى التلاميذ \"مسيحيين\" أول مرة؟","إيه اللي كان بيميز كنيسة أنطاكية؟"]},{"day":36,"cat":"others","label":"OTHERS","title":"احترم الغائب","desc":"لما الكلام يتحول لانتقاد شخص مش موجود، اختار ما تشاركش في الكلام ووجّه الحوار بلطف.","chapter":"أعمال الرسل 12","verseRef":"أعمال الرسل 12:5","verseText":"وكانت الكنيسة تصلي إلى الله من أجله بلجاجة.","q":["إزاي اتحرر بطرس من السجن؟","إيه كانت الكنيسة بتعمله وقت سجن بطرس؟"]},{"day":37,"cat":"faith","label":"FAITH","title":"عيش كلمة واحدة","desc":"اختار كلمة من قراءة النهارده وخليها هدف عملي واضح طول اليوم.","chapter":"أعمال الرسل 13","verseRef":"أعمال الرسل 13:2","verseText":"أفرزوا لي برنابا وشاول للعمل الذي دعوتهما إليه.","q":["مين اللي اترسلوا في أول رحلة تبشيرية؟","إيه كان دور الروح القدس في اختيارهم؟"]},{"day":38,"cat":"self","label":"SELF","title":"اسأل عن احتياجك","desc":"اسأل نفسك: هل محتاج راحة، مساعدة، تنظيم، ولا تشجيع؟ وخد خطوة مناسبة.","chapter":"أعمال الرسل 14","verseRef":"أعمال الرسل 14:22","verseText":"أنه بضيقات كثيرة ينبغي أن ندخل ملكوت الله.","q":["إيه رد فعل أهل لسترة لما شافوا المعجزة؟","إيه اللي شجع بيه الرسل الكنائس في رجعتهم؟"]},{"day":39,"cat":"others","label":"OTHERS","title":"بادر بالاعتذار","desc":"لو غلطت في حق حد، اعتذر بوضوح ومن غير تبرير أو نقل اللوم.","chapter":"أعمال الرسل 15","verseRef":"أعمال الرسل 15:11","verseText":"لكن بنعمة الرب يسوع المسيح نؤمن أن نخلص.","q":["إيه كان موضوع مجمع أورشليم؟","إيه كان قرار المجمع؟"]},{"day":40,"cat":"faith","label":"FAITH","title":"راجع عطاياك","desc":"فكر في موهبة أو فرصة عندك، واكتب طريقة تستخدمها بمحبة لخدمة غيرك.","chapter":"أعمال الرسل 16","verseRef":"أعمال الرسل 16:31","verseText":"آمن بالرب يسوع المسيح فتخلص أنت وأهل بيتك.","q":["إيه كانت رؤيا بولس في ترواس؟","إيه اللي حصل لسجان فيلبي وبيته؟"]},{"day":41,"cat":"self","label":"SELF","title":"اتدرّب على الصبر","desc":"في حاجة مستعجلة النهارده، ادي نفسك لحظة تفكير قبل ما تتصرف.","chapter":"أعمال الرسل 17","verseRef":"أعمال الرسل 17:27","verseText":"لكي يطلبوا الله لعلهم يتلمسونه فيجدوه.","q":["إيه اللي ميّز أهل بيرية عن غيرهم؟","إيه كانت رسالة بولس عن الإله المجهول في أثينا؟"]},{"day":42,"cat":"others","label":"OTHERS","title":"افرح لنجاح غيرك","desc":"هنّي شخص على نجاحه بصدق، من غير مقارنة بين رحلته ورحلتك.","chapter":"أعمال الرسل 18","verseRef":"أعمال الرسل 18:9","verseText":"لا تخف، بل تكلم ولا تسكت.","q":["إيه تشجيع الرب لبولس في الرؤيا في كورنثوس؟","مين اللي استضافوا بولس في كورنثوس؟"]},{"day":43,"cat":"faith","label":"FAITH","title":"خلي الشكر عادة","desc":"قبل النوم، افتكر موقف واحد شفت فيه نعمة ربنا خلال اليوم واشكره عليه.","chapter":"أعمال الرسل 19","verseRef":"أعمال الرسل 19:20","verseText":"هكذا كانت كلمة الرب تنمو وتقوى بشدة.","q":["إيه اللي حصل في أفسس مع التلاميذ اللي مش سمعوا عن الروح القدس؟","إيه كان سبب شغب أفسس؟"]},{"day":44,"cat":"self","label":"SELF","title":"راجع التغيير","desc":"ارجع للي كتبته في بداية الرحلة: إيه اللي اتحرك ولو بنسبة صغيرة؟ وإيه اللي لسه محتاج وقت؟","chapter":"أعمال الرسل 20","verseRef":"أعمال الرسل 20:35","verseText":"مغبوط هو العطاء أكثر من الأخذ.","q":["إيه أهم وصية في كلام بولس الوداعي لشيوخ أفسس؟","إيه معنى \"مغبوط هو العطاء أكثر من الأخذ\"؟"]},{"day":45,"cat":"others","label":"OTHERS","title":"خدمة باهتمام","desc":"اعمل حاجة عملية تسهّل يوم شخص قريب منك، واسأله إيه اللي محتاجه فعلًا.","chapter":"أعمال الرسل 21","verseRef":"أعمال الرسل 21:13","verseText":"لأني مستعد ليس أن أربط فقط بل أن أموت أيضًا.","q":["إيه اللي حذر بيه أغابوس بولس؟","إيه كان رد بولس على التحذير؟"]},{"day":46,"cat":"faith","label":"FAITH","title":"اثبت وقت التعب","desc":"لو يومك تقيل، خُد وقت قصير في الصلاة والقراءة بدل ما تعتبر إن اليوم ضاع.","chapter":"أعمال الرسل 22","verseRef":"أعمال الرسل 22:14","verseText":"لتعرف مشيئته وتبصر البار وتسمع صوتًا من فمه.","q":["إيه اللي حكاه بولس في دفاعه قدام الجمع؟","ليه خاف القائد لما عرف إن بولس روماني؟"]},{"day":47,"cat":"self","label":"SELF","title":"خفف التوقعات المثالية","desc":"اختار مهمة واحدة مهمة وأنجزها بهدوء، من غير ما تشترط إن كل حاجة تبقى كاملة.","chapter":"أعمال الرسل 23","verseRef":"أعمال الرسل 23:11","verseText":"ثق! لأنك كما شهدت بما لي في أورشليم هكذا ينبغي أن تشهد في رومية أيضًا.","q":["إيه كانت المؤامرة ضد بولس؟","إزاي أنقذ الرب بولس منها؟"]},{"day":48,"cat":"others","label":"OTHERS","title":"افتح مساحة للمصالحة","desc":"فكر في علاقة محتاجة خطوة إصلاح، وحدد خطوة محترمة تحافظ على كرامتك وحدود الطرف التاني.","chapter":"أعمال الرسل 24","verseRef":"أعمال الرسل 24:16","verseText":"لذلك أنا أيضًا أدرب نفسي ليكون لي دائمًا ضمير بلا عثرة.","q":["قدام مين وقف بولس في قيصرية؟","إيه المواضيع اللي اتكلم فيها مع فيلكس؟"]},{"day":49,"cat":"faith","label":"FAITH","title":"تأمل في الصليب","desc":"اقرأ بتأمل عن محبة المسيح الباذلة، واكتب معنى المحبة العملية في حياتك.","chapter":"أعمال الرسل 25","verseRef":"أعمال الرسل 25:11","verseText":"إن كنت قد ظلمت شيئًا أو صنعت شيئًا يستحق الموت فلست أستعفي من الموت.","q":["ليه بولس رفع قضيته لقيصر؟","مين الملك اللي سمع دفاع بولس؟"]},{"day":50,"cat":"self","label":"SELF","title":"اكتب اللي اتعلمته","desc":"اكتب 3 حاجات اكتشفتها عن نفسك خلال الرحلة، من غير أحكام قاسية.","chapter":"أعمال الرسل 26","verseRef":"أعمال الرسل 26:18","verseText":"لتفتح عيونهم كي يرجعوا من ظلمات إلى نور.","q":["إيه ملخص شهادة بولس قدام الملك أغريباس؟","إيه كان رد فعل أغريباس على كلام بولس؟"]},{"day":51,"cat":"others","label":"OTHERS","title":"خلي المحبة فعل","desc":"اختار احتياج واضح لشخص أو مجموعة وساهم في تلبيته بطريقة مناسبة.","chapter":"أعمال الرسل 27","verseRef":"أعمال الرسل 27:25","verseText":"لذلك سروا أيها الرجال، لأني أؤمن بالله أنه يكون هكذا.","q":["إيه اللي حصل في العاصفة البحرية؟","إزاي اطمأن بولس وطمن اللي معاه؟"]},{"day":52,"cat":"faith","label":"FAITH","title":"استقبل الرجاء","desc":"اكتب حاجة واحدة محتاج تسلّمها لربنا، وحاجة واحدة تقدر تعملها بإيمان ومسؤولية.","chapter":"أعمال الرسل 28","verseRef":"أعمال الرسل 28:31","verseText":"كارزًا بملكوت الله ومعلّمًا بأمر الرب يسوع المسيح بكل مجاهرة.","q":["إيه اللي حصل في جزيرة مالطة؟","إيه كان شغل بولس وهو في روما؟"]},{"day":53,"cat":"self","label":"SELF","title":"خطوة بعد الصوم","desc":"اختار عادة واحدة من الرحلة هتكمل عليها بعد الصوم، وحدد وقت بسيط لها.","chapter":"رومية 1","verseRef":"رومية 1:16","verseText":"لأني لست أستحي بإنجيل المسيح.","q":["ليه بولس مش بيستحي بإنجيل المسيح؟","إيه اللي بيتعلن في الإنجيل؟"]},{"day":54,"cat":"others","label":"OTHERS","title":"قول شكرًا","desc":"اشكر شخص ساعدك أو شجعك في الفترة دي، وعبّر له عن أثره.","chapter":"رومية 2","verseRef":"رومية 2:4","verseText":"لطف الله إنما يقتادك إلى التوبة.","q":["إيه الفرق بين سامعي الناموس وعامليه؟","إيه علامة اليهودي الحقيقي حسب بولس؟"]},{"day":55,"cat":"faith","label":"FAITH","title":"كمّل الطريق","desc":"صلّي وراجع رحلتك: مش نهاية تحدي، دي بداية علاقة أعمق وخطوات مستمرة.","chapter":"رومية 3","verseRef":"رومية 3:23","verseText":"إذ الجميع أخطأوا وأعوزهم مجد الله.","q":["إيه حكم بولس على البشر كلهم؟","إزاي بيتبرر الإنسان قدام الله؟"]}];
+/* ===== Journeys: the site is structured so new journeys can run after Lent.
+   A journey = id + name + start date + ordered day content. Progress is stored
+   per (user, journey, day), so adding a future journey never touches old data. ===== */
+const JOURNEYS = [
+  { id:'lent2027', name:'رحلة الصوم الكبير ٢٠٢٧', subtitle:'مهمة واحدة · آية واحدة · إصحاح واحد كل يوم', startDate:'2027-03-08', days:lentDays, more:'رحلات جديدة بعد الصوم — استعدي، لسه بنجهزها' }
+];
+let J = JOURNEYS[0];
+const BADGES = [
+  {at:7,  ico:'🌱', name:'أسبوع كامل', hint:'٧ أيام من الالتزام'},
+  {at:21, ico:'🌿', name:'٢١ يوم', hint:'عادة بدأت تتكون'},
+  {at:28, ico:'🌳', name:'نص الرحلة', hint:'وصلت للمنتصف'},
+  {at:55, ico:'👑', name:'نهاية الرحلة', hint:'كمّلت الطريق كله'}
+];
+
+function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2600)}
+function openAuth(){ $('authModal').classList.remove('hidden'); }
+function closeAuth(){ $('authModal').classList.add('hidden'); }
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function todayStr(){const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')}
+
+/* ===== theme (dark mode) ===== */
+function applyTheme(t){document.documentElement.dataset.theme=t;$('themeBtn').textContent=t==='dark'?'☀️':'🌙';$('themeMeta').setAttribute('content',t==='dark'?'#141917':'#f6f6f2');localStorage.setItem('becoming-theme',t)}
+$('themeBtn').onclick=()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+applyTheme(localStorage.getItem('becoming-theme')||'light');
+
+/* ===== PWA install + service worker ===== */
+let deferredInstall=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('installBtn').classList.remove('hidden')});
+$('installBtn').onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('installBtn').classList.add('hidden')};
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+/* ===== daily reminder (closest feasible version on a static stack):
+   opt-in browser notifications, checked whenever the app is opened. ===== */
+function reminderOn(){return localStorage.getItem('becoming-reminder')==='1'}
+function paintReminder(){$('remindBtn').textContent=reminderOn()?'🔔 التذكير شغال':'🔔 ذكّرني كل يوم';$('remindBtn').style.borderColor=reminderOn()?'var(--gold)':''}
+$('remindBtn').onclick=async()=>{
+  if(reminderOn()){localStorage.setItem('becoming-reminder','0');paintReminder();toast('التذكير اتقفل');return}
+  if(!('Notification' in window)){toast('متصفحك مش بيدعم الإشعارات');return}
+  const p=await Notification.requestPermission();
+  if(p!=='granted'){toast('الإشعارات مرفوضة من المتصفح — فعّليها من الإعدادات');return}
+  localStorage.setItem('becoming-reminder','1');paintReminder();toast('هنذكّرك بمهمة كل يوم لما تفتحي التطبيق ✓');
+};
+function maybeNotify(){
+  if(!reminderOn()||!('Notification' in window)||Notification.permission!=='granted')return;
+  if(localStorage.getItem('becoming-notified')===todayStr())return;
+  const c=checkins[getCurrentDay()];
+  if(c&&c.task_done&&c.verse_done&&c.chapter_done)return;
+  localStorage.setItem('becoming-notified',todayStr());
+  try{new Notification('BECOMING · مهمة النهارده',{body:'مهمة وآية وإصحاح اليوم '+getCurrentDay()+' مستنيينك ✨'})}catch(e){}
+}
+
+/* ===== auth & data ===== */
+function initSupabase(){ if(SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase){sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);sb.auth.getSession().then(({data})=>{if(data.session) loadUser(data.session.user)});sb.auth.onAuthStateChange((_e,session)=>{if(session)loadUser(session.user);else clearUser()})}}
+async function loadUser(u){
+  user=u;
+  let {data}=await sb.from('profiles').select('*').eq('id',u.id).maybeSingle();
+  if(!data){let name=u.user_metadata?.full_name||u.email.split('@')[0];await sb.from('profiles').upsert({id:u.id,display_name:name});data={display_name:name,goals:{}}}
+  profile=data;
+  if(!profile.buddy_code){profile.buddy_code=makeBuddyCode();await sb.from('profiles').update({buddy_code:profile.buddy_code}).eq('id',u.id)}
+  const {data:adm}=await sb.from('admin_users').select('user_id').eq('user_id',u.id).maybeSingle();
+  isAdmin=!!adm;
+  showDashboard();
+}
+function makeBuddyCode(){const chars='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<6;i++)s+=chars[Math.floor(Math.random()*chars.length)];return s}
+function clearUser(){user=null;profile=null;isAdmin=false;$('dashboard').classList.add('hidden');$('intro').classList.remove('hidden');$('authBtn').textContent='دخول / إنشاء حساب';$('userLabel').textContent='رحلة تبدأ بخطوة';$('adminNav').classList.add('hidden')}
+function showDashboard(){
+  $('dashboard').classList.remove('hidden');$('intro').classList.add('hidden');
+  $('authBtn').textContent='حسابي';$('userLabel').textContent='أهلًا '+(profile.display_name||'بيك');$('hello').textContent='أهلًا '+(profile.display_name||'بيك');
+  $('adminNav').classList.toggle('hidden',!isAdmin);
+  $('journeyChip').textContent=J.name;
+  $('journeyTitle').textContent='رحلة الـ'+J.days.length+' يوم';
+  paintReminder();
+  loadCheckins();loadJournal();loadCommunity();loadBuddy();
+  $('goalSummary').textContent=Object.values(profile.goals||{}).filter(Boolean).join(' · ')||'لسه ما حددتش أهدافك.';
+  $('futureNote').value=profile.future_note||'';
+  if(isAdmin)loadAdmin();
+}
+
+/* ===== days & progress ===== */
+let selectedDay = 1, checkins = {};
+function rawDayNumber(){const start=new Date(J.startDate+'T00:00:00');const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());return Math.floor((today-start)/86400000)+1}
+function getCurrentDay(){return Math.max(1,Math.min(J.days.length,rawDayNumber()))}
+function journeyEnded(){return rawDayNumber()>J.days.length}
+function dateForDay(day){const d=new Date(new Date(J.startDate+'T00:00:00').getTime()+(day-1)*86400000);return d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})}
+function isComplete(c){return c&&c.task_done&&c.verse_done&&c.chapter_done}
+function completedCount(){return Object.values(checkins).filter(isComplete).length}
+function currentStreak(){let s=0;let d=getCurrentDay();if(!isComplete(checkins[d]))d--;while(d>=1&&isComplete(checkins[d])){s++;d--}return s}
+
+function renderDay(){
+  const d=J.days[selectedDay-1], c=checkins[selectedDay]||{}, a=c.answers||{};
+  $('dayHeading').textContent=`اليوم ${selectedDay} من ${J.days.length}`;
+  $('dayDate').textContent=dateForDay(selectedDay);
+  $('prevDay').disabled=selectedDay===1;$('nextDay').disabled=selectedDay>=getCurrentDay();
+  $('dailyJourney').innerHTML=`<div class="daily-wrap">
+    <article class="daily-card"><span class="tag">مهمة اليوم · ${d.label}</span><h3>${d.title}</h3><p>${d.desc}</p><div class="daily-checks"><label class="check-row"><input type="checkbox" id="taskDone" ${c.task_done?'checked':''}> خلّصت المهمة العملية</label></div></article>
+    <article class="daily-card verse"><small>آية اليوم</small><h3>${d.verseRef}</h3><p>«${d.verseText}»</p><div class="daily-checks"><label class="check-row"><input type="checkbox" id="verseDone" ${c.verse_done?'checked':''}> قرأت الآية وتأملت فيها</label></div><div class="img-actions"><button id="verseImg" class="btn gold small">⬇ حمّل الآية كصورة</button></div></article>
+    <article class="daily-card reading"><small>قراءة الكتاب المقدس</small><h3>${d.chapter}</h3><p>اقرأ الإصحاح كاملًا بهدوء، وحاول تلاحظ فكرة أو كلمة لمستك.</p>
+      <div class="q-block"><small>سؤالين بعد القراءة</small>
+        <p class="q-line">١. ${escapeHtml(d.q[0])}</p><input id="ans1" class="ans-input" placeholder="إجابتك باختصار" value="${escapeHtml(a.q1||'')}">
+        <p class="q-line">٢. ${escapeHtml(d.q[1])}</p><input id="ans2" class="ans-input" placeholder="إجابتك باختصار" value="${escapeHtml(a.q2||'')}">
+      </div>
+      <div class="daily-checks"><label class="check-row"><input type="checkbox" id="chapterDone" ${c.chapter_done?'checked':''}> قرأت الإصحاح كاملًا</label></div></article>
+    <article class="daily-card"><small>وقفة صغيرة</small><h3>إيه اللي هتاخده معاك من النهارده؟</h3><p>مش مطلوب إجابة مثالية. خليك صريح مع نفسك ومع ربنا.</p><label class="field"><textarea id="dayNote" rows="3" placeholder="اكتب فكرة أو صلاة قصيرة...">${escapeHtml(c.note||'')}</textarea></label><button id="saveDay" class="btn full">حفظ يومي</button><div class="notice" id="daySaveState">${isComplete(c)?'اليوم مكتمل ✓':'علّم على كل خطوة لما تخلصها'}</div></article>
+  </div>`;
+  ['taskDone','verseDone','chapterDone'].forEach(id=>$(id).onchange=saveDayCheckin);
+  $('saveDay').onclick=saveDayCheckin;
+  $('verseImg').onclick=()=>downloadVerseImage(d);
+}
+async function saveDayCheckin(){
+  if(!user||!sb)return;
+  const row={user_id:user.id,journey_id:J.id,day_number:selectedDay,task_done:$('taskDone').checked,verse_done:$('verseDone').checked,chapter_done:$('chapterDone').checked,note:$('dayNote').value.trim(),answers:{q1:$('ans1').value.trim(),q2:$('ans2').value.trim()}};
+  const {error}=await sb.from('daily_checkins').upsert(row,{onConflict:'user_id,journey_id,day_number'});
+  if(error){toast('حصلت مشكلة في الحفظ');return}
+  checkins[selectedDay]=row;
+  $('daySaveState').textContent=isComplete(row)?'اليوم مكتمل ✓':'اتحفظ تقدمك لليوم';
+  toast('اتحفظ تقدمك ✓');updateStats();renderCertificate();
+}
+async function loadCheckins(){
+  const {data,error}=await sb.from('daily_checkins').select('*').eq('user_id',user.id).eq('journey_id',J.id);
+  if(error){toast('شغّلي تحديث قاعدة البيانات الموجود في schema.sql');return}
+  checkins={};(data||[]).forEach(x=>checkins[x.day_number]=x);
+  selectedDay=getCurrentDay();renderDay();updateStats();renderWeeklySummary();renderCertificate();maybeNotify();
+}
+function updateStats(){
+  if(!user)return;
+  const counts={faith:0,self:0,others:0};
+  J.days.forEach(d=>{const c=checkins[d.day];if(isComplete(c))counts[d.cat]++});
+  const completed=completedCount(), pct=Math.round(completed/J.days.length*100);
+  $('faithCount').textContent=counts.faith;$('selfCount').textContent=counts.self;$('othersCount').textContent=counts.others;
+  $('streakCount').textContent=currentStreak();
+  $('progressLabel').textContent=`${completed} / ${J.days.length} يوم · ${pct}%`;
+  $('progressBar').style.width=pct+'%';$('growthBar').style.width=pct+'%';
+  renderBadges(completed);
+}
+function renderBadges(completed){
+  $('badgesRow').innerHTML=BADGES.map(b=>`<div class="badge ${completed>=b.at?'won':''}"><span class="b-ico">${b.ico}</span><b>${b.name}</b><span>${b.hint}</span></div>`).join('');
+}
+$('prevDay').onclick=()=>{if(selectedDay>1){selectedDay--;renderDay()}};
+$('nextDay').onclick=()=>{if(selectedDay<getCurrentDay()){selectedDay++;renderDay()}};
+
+/* ===== journal ===== */
+async function loadJournal(){let {data}=await sb.from('reflections').select('*').eq('user_id',user.id).order('created_at',{ascending:false});$('journalEntries').innerHTML=(data||[]).map(x=>`<div class="entry"><small>${new Date(x.created_at).toLocaleDateString('ar-EG')}</small><p>${escapeHtml(x.body)}</p></div>`).join('')||'<div class="empty">لسه مفيش تأملات. ابدأ بأول واحدة.</div>'}
+$('saveJournal').onclick=async()=>{let body=$('journalText').value.trim();if(!body)return toast('اكتب تأملك الأول');let {error}=await sb.from('reflections').insert({user_id:user.id,body});if(error)toast('تعذر الحفظ');else{$('journalText').value='';toast('اتحفظ في يومياتك الخاصة');loadJournal()}};
+
+/* ===== community: posts, featured reflection, weekly question, reactions, replies ===== */
+function currentWeek(){return Math.max(1,Math.min(8,Math.ceil(getCurrentDay()/7)))}
+async function loadCommunity(){
+  loadFeatured();loadWeekQuestion();
+  let {data}=await sb.from('community_posts').select('id,body,created_at,kind,parent_id').eq('status','approved').order('created_at',{ascending:false}).limit(80);
+  const posts=(data||[]).filter(x=>x.kind!=='reply'&&!x.parent_id).slice(0,40);
+  const replies=(data||[]).filter(x=>x.kind==='reply'||x.parent_id);
+  let reactions=[];
+  if(posts.length){const {data:r}=await sb.from('post_reactions').select('post_id,user_id').in('post_id',posts.map(p=>p.id));reactions=r||[]}
+  $('communityEntries').innerHTML=posts.map(x=>{
+    const mine=reactions.filter(r=>r.post_id===x.id);
+    const on=mine.some(r=>r.user_id===user.id);
+    const rs=replies.filter(r=>r.parent_id===x.id);
+    return `<div class="entry"><small>مشارك · ${new Date(x.created_at).toLocaleDateString('ar-EG')}</small><p>${escapeHtml(x.body)}</p>
+      <div class="post-actions"><button class="react-btn ${on?'on':''}" data-react="${x.id}">${on?'❤':'🤍'} ${mine.length?mine.length:''}</button><button class="reply-btn" data-replyform="${x.id}">↩ رد</button></div>
+      <div id="rf-${x.id}" class="reply-form hidden"><input class="ans-input" id="ri-${x.id}" maxlength="200" placeholder="اكتب رد مشجع..."><button class="btn ghost small" data-reply="${x.id}">إرسال الرد للمراجعة</button></div>
+      ${rs.length?`<div class="replies">${rs.map(r=>`<div class="reply"><small>مشارك</small><p style="margin:2px 0 0">${escapeHtml(r.body)}</p></div>`).join('')}</div>`:''}
+    </div>`;
+  }).join('')||'<div class="empty">لسه مفيش مشاركات منشورة. ممكن تكون أول حد يشارك.</div>';
+  document.querySelectorAll('[data-react]').forEach(b=>b.onclick=()=>toggleReaction(+b.dataset.react));
+  document.querySelectorAll('[data-replyform]').forEach(b=>b.onclick=()=>$('rf-'+b.dataset.replyform).classList.toggle('hidden'));
+  document.querySelectorAll('[data-reply]').forEach(b=>b.onclick=()=>sendReply(+b.dataset.reply));
+}
+async function toggleReaction(postId){
+  const {data:ex}=await sb.from('post_reactions').select('id').eq('post_id',postId).eq('user_id',user.id).maybeSingle();
+  if(ex)await sb.from('post_reactions').delete().eq('id',ex.id);
+  else await sb.from('post_reactions').insert({post_id:postId,user_id:user.id});
+  loadCommunity();
+}
+async function sendReply(postId){
+  const body=$('ri-'+postId).value.trim();if(!body)return toast('اكتب الرد الأول');
+  const {error}=await sb.from('community_posts').insert({user_id:user.id,body,status:'pending',kind:'reply',parent_id:postId});
+  if(error)toast('تعذر إرسال الرد');else toast('ردك وصل للمراجعة، شكرًا');
+}
+async function loadFeatured(){
+  const {data}=await sb.from('community_posts').select('body,featured_date').eq('status','approved').not('featured_date','is',null).order('featured_date',{ascending:false}).limit(1);
+  if(data&&data.length){$('featuredBox').innerHTML=`<div class="card featured"><small>تأمل اليوم المشترك · ${new Date(data[0].featured_date+'T00:00:00').toLocaleDateString('ar-EG')}</small><p>«${escapeHtml(data[0].body)}»</p></div>`}
+  else $('featuredBox').innerHTML='';
+}
+async function loadWeekQuestion(){
+  const w=currentWeek();
+  const {data}=await sb.from('weekly_questions').select('question').eq('week_number',w).maybeSingle();
+  if(!data){$('weekQuestionBox').classList.add('hidden');return}
+  $('weekQuestionBox').classList.remove('hidden');
+  $('weekQuestionBox').innerHTML=`<span class="tag">سؤال الأسبوع ${w}</span><h3>${escapeHtml(data.question)}</h3>
+    <div class="reply-form" style="margin-top:12px"><input class="ans-input" id="wqAnswer" maxlength="300" placeholder="شارك إجابتك مع المجتمع..."><button class="btn gold small" id="wqSend">إرسال الإجابة للمراجعة</button></div>`;
+  $('wqSend').onclick=async()=>{
+    const body=$('wqAnswer').value.trim();if(!body)return toast('اكتب إجابتك الأول');
+    const {error}=await sb.from('community_posts').insert({user_id:user.id,body,status:'pending',kind:'answer',week_number:w});
+    if(error)toast('تعذر إرسال الإجابة');else toast('إجابتك وصلت للمراجعة ✓');
+  };
+}
+$('sharePost').onclick=async()=>{let body=$('communityText').value.trim();if(!body)return toast('اكتب المشاركة الأول');let {error}=await sb.from('community_posts').insert({user_id:user.id,body,status:'pending',kind:'post'});if(error)toast('تعذر إرسال المشاركة');else{$('communityText').value='';toast('وصلت للمراجعة، شكرًا لمشاركتك');}};
+
+/* ===== weekly summary ===== */
+function renderWeeklySummary(){
+  const w=currentWeek(), from=(w-1)*7+1, to=Math.min(w*7,J.days.length);
+  const done=[];let best='';
+  for(let d=from;d<=to;d++){const c=checkins[d];if(isComplete(c)){done.push(d);if((c.note||'').length>best.length)best=c.note}}
+  $('weeklySummary').innerHTML=`<div class="stats" style="grid-template-columns:1fr 1fr"><div class="stat"><b>${done.length} / ${to-from+1}</b><span>أيام الأسبوع ${w}</span></div><div class="stat"><b>${completedCount()}</b><span>إجمالي الأيام</span></div></div>
+  ${best?`<div class="entry" style="margin-top:12px"><small>أطول تأمل كتبته الأسبوع ده</small><p>${escapeHtml(best.length>220?best.slice(0,220)+'…':best)}</p></div>`:'<div class="notice">كمّل أيام الأسبوع وهتلاقي أقوى تأملاتك هنا.</div>'}`;
+}
+
+/* ===== journey buddy ===== */
+async function loadBuddy(){
+  const {data:pairs}=await sb.from('buddy_pairs').select('*').or(`user_a.eq.${user.id},user_b.eq.${user.id}`);
+  const pair=(pairs||[])[0];
+  if(!pair){
+    $('buddyBox').innerHTML=`<div class="sub">شارك كودك مع صاحبك، أو اكتب كوده هنا، وهتشوفوا تقدم بعض وتشجعوا بعض.</div>
+      <div class="buddy-code">${profile.buddy_code}</div>
+      <div class="reply-form"><input class="ans-input" id="buddyInput" maxlength="6" placeholder="كود صاحبك (٦ حروف)" style="text-align:center;letter-spacing:4px;direction:ltr"><button class="btn full" id="buddyLink">اربط صاحبي</button></div>`;
+    $('buddyLink').onclick=linkBuddy;return;
+  }
+  const buddyId=pair.user_a===user.id?pair.user_b:pair.user_a;
+  const {data:bp}=await sb.from('profiles').select('display_name').eq('id',buddyId).maybeSingle();
+  const {data:bc}=await sb.from('daily_checkins').select('day_number,task_done,verse_done,chapter_done').eq('user_id',buddyId).eq('journey_id',J.id);
+  const bdone=(bc||[]).filter(isComplete).length;
+  $('buddyBox').innerHTML=`<div class="sub">رفيق رحلتك</div><h3 style="margin:6px 0">${escapeHtml(bp?.display_name||'صاحبك')}</h3>
+    <div class="stats" style="grid-template-columns:1fr 1fr;margin:10px 0"><div class="stat"><b>${bdone}</b><span>يوم كمّل</span></div><div class="stat"><b>${Math.round(bdone/J.days.length*100)}%</b><span>من الرحلة</span></div></div>
+    <div class="notice">شجّعوا بعض كل يوم. لو فاته يوم، ابعته رسالة تشجيع برا التطبيق.</div>
+    <button class="btn ghost small" id="buddyUnlink" style="margin-top:10px">فك الارتباط</button>`;
+  $('buddyUnlink').onclick=async()=>{await sb.from('buddy_pairs').delete().eq('id',pair.id);toast('اتفك الارتباط');loadBuddy()};
+}
+async function linkBuddy(){
+  const code=$('buddyInput').value.trim().toUpperCase();
+  if(code.length!==6)return toast('الكود ٦ حروف');
+  if(code===profile.buddy_code)return toast('ده كودك إنت 😄');
+  const {data,error}=await sb.rpc('find_buddy',{code});
+  if(error||!data||!data.length)return toast('الكود ده مش موجود — اتأكد منه');
+  const buddy=data[0];
+  const {error:ie}=await sb.from('buddy_pairs').insert({user_a:user.id,user_b:buddy.id});
+  if(ie)toast('تعذر الربط — ممكن تكونوا مرتبطين بالفعل');else{toast('اتربطتوا ✓ رحلة أحلى مع بعض');loadBuddy()}
+}
+
+/* ===== end-of-journey certificate ===== */
+function renderCertificate(){
+  const completed=completedCount();
+  const eligible=completed>=J.days.length;
+  if(!eligible){
+    $('certBox').innerHTML=journeyEnded()?`<div class="notice">الرحلة خلصت أيامها. ${escapeHtml(J.more||'')} — ولو لسه ناقصك أيام، تقدري ترجعي تكمليها من رحلة الـ55 يوم.</div>`:'';
+    return;
+  }
+  $('certBox').innerHTML=`<div class="card featured" style="text-align:center"><small>وصلت لليوم الأخير</small><h3 style="color:#fff;margin:10px 0">شهادة نهاية الرحلة جاهزة 👑</h3><p style="color:#e2e9e1">حمّليها وشاركيها — فيها اسمك وأيامك وشاراتك.</p><button class="btn gold" id="certBtn">⬇ حمّل الشهادة</button></div>`;
+  $('certBtn').onclick=downloadCertificate;
+}
+function baseCanvas(w,h){const cv=document.createElement('canvas');cv.width=w;cv.height=h;const ctx=cv.getContext('2d');ctx.direction='rtl';return[cv,ctx]}
+function downloadVerseImage(d){
+  const [cv,ctx]=baseCanvas(1080,1080);
+  ctx.fillStyle='#263b30';ctx.fillRect(0,0,1080,1080);
+  ctx.strokeStyle='#c5a875';ctx.lineWidth=3;ctx.strokeRect(48,48,984,984);
+  ctx.strokeStyle='#ffffff22';ctx.lineWidth=1;ctx.strokeRect(64,64,952,952);
+  ctx.fillStyle='#c5a875';ctx.font='500 34px Alexandria, sans-serif';ctx.textAlign='center';
+  ctx.fillText('آية اليوم · '+J.name,540,170);
+  ctx.fillStyle='#e2e9e1';ctx.font='400 52px Alexandria, sans-serif';
+  wrapText(ctx,'«'+d.verseText+'»',540,430,860,86);
+  ctx.fillStyle='#c5a875';ctx.font='600 44px Alexandria, sans-serif';
+  ctx.fillText(d.verseRef,540,880);
+  ctx.fillStyle='#8b9a8b';ctx.font='300 30px Alexandria, sans-serif';
+  ctx.fillText('BECOMING · خطوة صغيرة كل يوم',540,990);
+  saveCanvas(cv,'becoming-verse-day-'+d.day+'.png');
+}
+function downloadCertificate(){
+  const completed=completedCount(), badges=BADGES.filter(b=>completed>=b.at).length;
+  const [cv,ctx]=baseCanvas(1200,900);
+  ctx.fillStyle='#f6f6f2';ctx.fillRect(0,0,1200,900);
+  ctx.strokeStyle='#263b30';ctx.lineWidth=6;ctx.strokeRect(40,40,1120,820);
+  ctx.strokeStyle='#c5a875';ctx.lineWidth=2;ctx.strokeRect(58,58,1084,784);
+  ctx.fillStyle='#263b30';ctx.textAlign='center';
+  ctx.font='700 58px Alexandria, sans-serif';ctx.fillText('شهادة إتمام الرحلة',600,170);
+  ctx.font='300 30px Alexandria, sans-serif';ctx.fillStyle='#788078';ctx.fillText(J.name,600,220);
+  ctx.font='500 76px Alexandria, sans-serif';ctx.fillStyle='#263b30';ctx.fillText(profile.display_name||'',600,360);
+  ctx.strokeStyle='#c5a875';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(350,400);ctx.lineTo(850,400);ctx.stroke();
+  ctx.font='400 34px Alexandria, sans-serif';ctx.fillStyle='#40594a';
+  ctx.fillText('أتمّ '+completed+' يوم من '+J.days.length+' يوم · '+currentStreak()+' يوم متتالي · '+badges+' شارات',600,480);
+  ctx.font='400 30px Alexandria, sans-serif';ctx.fillStyle='#788078';
+  wrapText(ctx,'«'+J.days[J.days.length-1].verseText+'» — '+J.days[J.days.length-1].verseRef,600,570,900,48);
+  ctx.font='600 30px Alexandria, sans-serif';ctx.fillStyle='#c5a875';
+  ctx.fillText('BECOMING · مش بنعدّ الأيام، بنخليها تفرق',600,800);
+  saveCanvas(cv,'becoming-certificate.png');
+}
+function wrapText(ctx,text,x,y,maxW,lineH){const words=text.split(' ');let line='',lines=[];for(const w of words){const t=line?line+' '+w:w;if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=w}else line=t}if(line)lines.push(line);lines.forEach((l,i)=>ctx.fillText(l,x,y+i*lineH));return lines.length}
+function saveCanvas(cv,name){const a=document.createElement('a');a.download=name;a.href=cv.toDataURL('image/png');a.click()}
+
+/* ===== admin ===== */
+async function loadAdmin(){
+  const {data:pend}=await sb.from('community_posts').select('*').eq('status','pending').order('created_at',{ascending:true});
+  const {data:appr}=await sb.from('community_posts').select('*').eq('status','approved').order('created_at',{ascending:false}).limit(60);
+  const {data:qs}=await sb.from('weekly_questions').select('*').order('week_number');
+  const label=p=>p.kind==='reply'?'رد':p.kind==='answer'?`إجابة سؤال الأسبوع ${p.week_number}`:'مشاركة';
+  $('pendingCount').textContent=(pend||[]).length?`(${(pend||[]).length})`:'';
+  $('pendingList').innerHTML=(pend||[]).map(p=>`<div class="admin-item"><div><span class="tag">${label(p)}</span><p>${escapeHtml(p.body)}</p><small class="sub">${new Date(p.created_at).toLocaleString('ar-EG')}</small></div><div class="admin-actions"><button class="mini ok" data-approve="${p.id}">موافقة</button><button class="mini no" data-reject="${p.id}">رفض</button></div></div>`).join('')||'<div class="empty">مفيش حاجة مستنية مراجعة 🎉</div>';
+  const tops=(appr||[]).filter(p=>p.kind!=='reply'&&!p.parent_id);
+  $('approvedList').innerHTML=tops.map(p=>`<div class="admin-item"><div>${p.featured_date?`<span class="tag">⭐ تأمل ${new Date(p.featured_date+'T00:00:00').toLocaleDateString('ar-EG')}</span>`:''}<p>${escapeHtml(p.body)}</p></div><div class="admin-actions"><button class="mini star" data-feature="${p.id}">ثبّت كتأمل اليوم</button><button class="mini dim" data-unpost="${p.id}">إخفاء</button></div></div>`).join('')||'<div class="empty">لسه مفيش منشورات.</div>';
+  $('questionsList').innerHTML=(qs||[]).map(q=>`<div class="admin-item"><div><span class="tag">الأسبوع ${q.week_number}</span><p>${escapeHtml(q.question)}</p></div><div class="admin-actions"><button class="mini dim" data-editq="${q.id}">تعديل</button></div></div>`).join('');
+  document.querySelectorAll('[data-approve]').forEach(b=>b.onclick=()=>setStatus(+b.dataset.approve,'approved'));
+  document.querySelectorAll('[data-reject]').forEach(b=>b.onclick=()=>setStatus(+b.dataset.reject,'rejected'));
+  document.querySelectorAll('[data-feature]').forEach(b=>b.onclick=()=>featurePost(+b.dataset.feature));
+  document.querySelectorAll('[data-unpost]').forEach(b=>b.onclick=()=>setStatus(+b.dataset.unpost,'rejected'));
+  document.querySelectorAll('[data-editq]').forEach(b=>b.onclick=()=>editQuestion(+b.dataset.editq,(qs||[]).find(q=>q.id===+b.dataset.editq)));
+}
+async function setStatus(id,status){const {error}=await sb.from('community_posts').update({status}).eq('id',id);if(error)toast('حصلت مشكلة');else{toast(status==='approved'?'اتنشرت ✓':'اترفضت');loadAdmin();loadCommunity()}}
+async function featurePost(id){const {error}=await sb.from('community_posts').update({featured_date:todayStr()}).eq('id',id);if(error)toast('حصلت مشكلة');else{toast('اتثبت كتأمل اليوم ⭐');loadAdmin();loadCommunity()}}
+async function editQuestion(id,q){
+  if(!q)return;
+  const next=prompt('سؤال الأسبوع '+q.week_number+':',q.question);
+  if(!next||!next.trim())return;
+  const {error}=await sb.from('weekly_questions').update({question:next.trim()}).eq('id',id);
+  if(error)toast('حصلت مشكلة في الحفظ');else{toast('السؤال اتحدّث ✓');loadAdmin()}
+}
+
+/* ===== auth wiring ===== */
+$('authBtn').onclick=()=>user?toast('إنت مسجل دخول بالفعل'):openAuth();
+$('heroStart').onclick=()=>user?$('dashboard').scrollIntoView({behavior:'smooth'}):openAuth();
+$('closeModal').onclick=closeAuth;
+$('switchAuth').onclick=()=>{loginMode=!loginMode;$('nameInput').parentElement.classList.toggle('hidden',loginMode);$('nameInput').required=!loginMode;$('modalTitle').textContent=loginMode?'سجّل دخولك':'ابدأ رحلتك';$('modalDesc').textContent=loginMode?'أهلاً بعودتك.':'اعمل حساب علشان تحفظ تقدمك وتأملاتك.';$('submitAuth').textContent=loginMode?'دخول':'إنشاء حساب';$('switchAuth').textContent=loginMode?'محتاج تعمل حساب؟ أنشئ حساب جديد':'عندك حساب بالفعل؟ سجّل دخول'};
+$('authForm').onsubmit=async e=>{e.preventDefault();if(!sb){toast('لازم نربط قاعدة البيانات الأول — شوفي ملف SETUP');return}let email=$('emailInput').value,password=$('passwordInput').value,name=$('nameInput').value;if(loginMode){let {error}=await sb.auth.signInWithPassword({email,password});if(error)toast(error.message);else closeAuth()}else{let {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:name}}});if(error)toast(error.message);else{toast('اتعمل حسابك ✓ أهلًا بيك في الرحلة');closeAuth()}}};
+$('logoutBtn').onclick=async()=>{await sb.auth.signOut();toast('تم تسجيل الخروج')};
+$('saveGoal').onclick=async()=>{let note=$('futureNote').value.trim();let {error}=await sb.from('profiles').update({future_note:note}).eq('id',user.id);if(!error){profile.future_note=note;toast('رسالتك اتحفظت')}};
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');$(b.dataset.view).classList.add('active');
+  if(b.dataset.view==='community')loadCommunity();
+  if(b.dataset.view==='admin'&&isAdmin)loadAdmin();
+  if(b.dataset.view==='growth'){renderWeeklySummary();loadBuddy();renderCertificate()}
+});
+$('intro').classList.remove('hidden');initSupabase();
+</script>
+</body></html>
