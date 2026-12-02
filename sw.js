@@ -4,7 +4,16 @@ self.addEventListener('install', e => {
 e.waitUntil(caches.open(CACHE).then(c => Promise.all(ASSETS.map(a => c.add(new Request(a, {cache: 'reload'})).catch(() => {})))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+e.waitUntil((async () => {
+const keys = await caches.keys();
+const hadOld = keys.some(k => k !== CACHE);
+await Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)));
+await self.clients.claim();
+if (hadOld) {
+const cs = await self.clients.matchAll({type: 'window'});
+cs.forEach(c => { try { c.navigate(c.url); } catch (err) {} });
+}
+})());
 });
 self.addEventListener('fetch', e => {
 if (e.request.method !== 'GET') return;
