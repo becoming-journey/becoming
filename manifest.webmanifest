@@ -1,14 +1,14 @@
 {
-  "name": "BECOMING — رحلتك تبدأ هنا",
+  "name": "BECOMING · A journey, not a season.",
   "short_name": "BECOMING",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f6f6f2",
-  "theme_color": "#263b30",
-  "description": "خطوة صغيرة كل يوم: مهمة واحدة، آية واحدة، إصحاح واحد.",
+  "background_color": "#F2EEE5",
+  "theme_color": "#343A35",
+  "description": "Become who you were created to be.",
   "icons": [
     {"src": "./icon-192.png", "sizes": "192x192", "type": "image/png"},
     {"src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
