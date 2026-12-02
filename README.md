@@ -1,1 +1,1 @@
-BECOMING - Lent journey site. Live at https://mariam-emad20.github.io/becoming/
+BECOMING - Lent journey site. Live at https://becoming-journey.github.io/becoming/
