@@ -186,7 +186,8 @@ async function subscribePush(){
   var sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uToBytes(VAPID_PUBLIC)});
   var j=sub.toJSON();
   var row={endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,user_id:(typeof user!=='undefined'&&user)?user.id:null};
-  var r=await sb.from('push_subscriptions').upsert(row,{onConflict:'endpoint'});
+  await sb.from('push_subscriptions').delete().eq('endpoint',j.endpoint);
+  var r=await sb.from('push_subscriptions').insert(row);
   if(r.error){toast('التذكير شغال محليًا، بس حفظ الإشعارات على السيرفر ما كملش');return false}
   return true;
  }catch(e){return false}
