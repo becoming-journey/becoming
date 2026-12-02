@@ -156,6 +156,16 @@ body #hlpFab{left:14px;bottom:88px;width:36px;height:36px;font-size:16px;border-
 
 @media(max-width:400px){.brand{letter-spacing:1px!important}#authBtn{padding:0 11px}}
 
+/* contrast fix: reflection questions on the green verse card */
+.daily-card.verse h3,.daily-card.verse .q-line{color:#FFF8E6!important}
+.daily-card.verse .q-line{font-size:14px;line-height:2;font-weight:500}
+.daily-card.verse .q-block{border-top-color:rgba(230,201,121,.45)}
+.daily-card.verse .q-block small,.daily-card.verse .refline{color:#E6C979!important}
+.daily-card.verse .ans-input{background:#FFFCF5;color:#1A1F1B;border-color:#E6C979}
+.daily-card.verse .ans-input::placeholder{color:#7a6d5c}
+
+@media(max-width:520px){#installBtn{font-size:0!important;width:42px;padding:0!important;flex:0 0 42px!important}#installBtn:before{content:"";width:20px;height:20px;background:var(--green2);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 11l5 5 5-5M5 20h14'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 11l5 5 5-5M5 20h14'/%3E%3C/svg%3E") center/contain no-repeat}}
+
 </style>
 </head>
 <body>
@@ -164,7 +174,7 @@ body #hlpFab{left:14px;bottom:88px;width:36px;height:36px;font-size:16px;border-
     <div><div class="brand">BECOMING<span>.</span></div><div class="tagline">A journey, not a season.</div></div>
     <div class="top-actions">
       <span id="userLabel" class="sub">رحلة تبدأ بخطوة</span>
-      <button id="installBtn" class="pill hidden">نزّل التطبيق</button>
+      <button id="installBtn" class="pill hidden" aria-label="نزّل التطبيق" title="نزّل التطبيق">نزّل التطبيق</button>
       <button id="remindBtn" class="pill" title="تذكير يومي" aria-label="تذكير يومي">🔔 ذكّرني كل يوم</button>
       <button id="themeBtn" class="pill" title="الوضع الليلي" aria-label="الوضع الليلي">🌙</button>
       <button id="authBtn" class="pill">دخول / إنشاء حساب</button>
