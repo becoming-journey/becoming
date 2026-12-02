@@ -143,19 +143,19 @@ document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&
 function arN(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
 function ctx(){try{var n=getCurrentDay(),d=J.days[n-1],c=checkins[n]||{};return{n:n,total:J.days.length,left:J.days.length-n+1,ch:d.chapter,live:d.live&&d.live.t,done:isComplete(c),streak:(typeof currentStreak==='function'?currentStreak():0)}}catch(e){return null}}
 var MORNING=[
-function(c){return 'صباح الخير 🌅 إصحاح النهارده «'+c.ch+'» مستنيكي. دقايق مع كلمة ربنا تفرق في يومك.'},
-function(c){return 'ربنا مستنيكي النهارده 🕊️ حتى خمس دقايق مع الإصحاح كفاية.'},
+function(c){return 'صباح الخير 🌅 إصحاح النهارده «'+c.ch+'» مستنيك. دقايق مع كلمة ربنا تفرق في يومك.'},
+function(c){return 'ربنا مستنيك النهارده 🕊️ حتى خمس دقايق مع الإصحاح كفاية.'},
 function(c){return 'فعل المحبة النهارده: '+c.live+' ♡ خطوة صغيرة بتفرق.'},
-function(c){return 'إزيك النهارده؟ اليوم '+arN(c.n)+' من '+arN(c.total)+' مستنيكي، وفاضل '+arN(c.left)+' يوم لحد الميلاد ✨'},
-function(c){return 'جهّزي قلبك النهارده لاستقبال المسيح. صلاة صغيرة وكلمتين تأمل وخلاص 🌟'},
-function(c){return c.streak>1?('عندك '+arN(c.streak)+' يوم ورا بعض 🔥 كمّلي النهارده.'):'النهارده بداية جديدة. خدي أول خطوة وربنا هيكمل معاكي 🌿'},
-function(c){return 'لسه فاكرة إن ربنا بيحبك؟ تعالي نقعد معاه شوية النهارده 🤍'},
+function(c){return 'إزيك النهارده؟ اليوم '+arN(c.n)+' من '+arN(c.total)+' مستنيك، وفاضل '+arN(c.left)+' يوم لحد الميلاد ✨'},
+function(c){return 'جهّز قلبك النهارده لاستقبال المسيح. صلاة صغيرة وكلمتين تأمل وخلاص 🌟'},
+function(c){return c.streak>1?('عندك '+arN(c.streak)+' يوم ورا بعض 🔥 كمّل النهارده.'):'النهارده بداية جديدة. خد أول خطوة وربنا هيكمل معاك 🌿'},
+function(c){return 'لسه فاكر إن ربنا بيحبك؟ تعالا نقعد معاه شوية النهارده 🤍'},
 function(c){return 'الميلاد قرب 🎄 النهارده ('+c.ch+') هتقرّبك أكتر لسر التجسد.'}
 ];
 var EVENING=[
-function(c){return 'لسه فاضل في اليوم شوية 🌙 اليوم '+arN(c.n)+' مستنيكي قبل ما تنامي.'},
-function(c){return 'عاملة إيه؟ لو الدنيا شغلتك النهارده، خمس دقايق بس مع الإصحاح و«'+c.live+'» ♡'},
-function(c){return 'ربنا مش بيحسب عليكي اللي فات. تعالي كمّلي يومك براحتك 🕊️'}
+function(c){return 'لسه فاضل في اليوم شوية 🌙 اليوم '+arN(c.n)+' مستنيك قبل ما تنام.'},
+function(c){return 'عامل إيه؟ لو الدنيا شغلتك النهارده، خمس دقايق بس مع الإصحاح و«'+c.live+'» ♡'},
+function(c){return 'ربنا مش بيحسب عليك اللي فات. تعالا كمّل يومك براحتك 🕊️'}
 ];
 function pick(arr,c,salt){return arr[(c.n+(salt||0))%arr.length](c)}
 function show(title,body,tag){
