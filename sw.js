@@ -1,4 +1,4 @@
-const CACHE = 'becoming-v9';
+const CACHE = 'becoming-v10';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './becoming-data.js','./nativity-data.js', './supabase.js', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
 e.waitUntil(caches.open(CACHE).then(c => Promise.all(ASSETS.map(a => c.add(new Request(a, {cache: 'reload'})).catch(() => {})))).then(() => self.skipWaiting()));
