@@ -1,4 +1,4 @@
-const CACHE = 'becoming-v6';
+const CACHE = 'becoming-v7';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './becoming-data.js','./nativity-data.js', './supabase.js', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
 e.waitUntil(caches.open(CACHE).then(c => Promise.all(ASSETS.map(a => c.add(new Request(a, {cache: 'reload'})).catch(() => {})))).then(() => self.skipWaiting()));
@@ -45,8 +45,14 @@ const tag='bv-'+new Date().toISOString().slice(0,10);
 const ex=await self.registration.getNotifications({tag});if(ex.length)return;
 await self.registration.showNotification('BECOMING · اليوم '+bvAr(n)+' من ٤٣',{body:BV_MSGS[n%BV_MSGS.length](bvAr(n)),icon:'icon-192.png',badge:'icon-192.png',tag,lang:'ar',dir:'rtl',data:{url:'./'}});
 })())});
+/* real web push: server-sent warm daily messages arrive even with the app closed */
+self.addEventListener('push',e=>{
+let d={};try{d=e.data?e.data.json():{}}catch(err){d={body:e.data?e.data.text():''}}
+e.waitUntil(self.registration.showNotification(d.title||'BECOMING',{body:d.body||'',icon:'icon-192.png',badge:'icon-192.png',tag:d.tag||('bv-push-'+Date.now()),lang:'ar',dir:'rtl',data:{url:d.url||'./'}}));
+});
 self.addEventListener('notificationclick',e=>{
 e.notification.close();
+const target=(e.notification.data&&e.notification.data.url)||'./';
 e.waitUntil((async()=>{const cs=await self.clients.matchAll({type:'window',includeUncontrolled:true});
-for(const c of cs){if('focus' in c)return c.focus()}
-return self.clients.openWindow('./')})())});
+for(const c of cs){if('focus' in c){try{c.navigate(target)}catch(err){}return c.focus()}}
+return self.clients.openWindow(target)})())});
