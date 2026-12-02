@@ -141,10 +141,12 @@
   var loc=lang==='fr'?'fr-FR':'en-GB';
   ['toLocaleDateString','toLocaleString','toLocaleTimeString'].forEach(function(m){var o=Date.prototype[m];Date.prototype[m]=function(l){var a=[].slice.call(arguments);if(a[0]==='ar-EG'||a[0]==='ar')a[0]=loc;return o.apply(this,a)}});
   /* Bible chapters: the app asks for bible-X.json; serve the same chapters from one translated bundle */
-  try{var of=window.fetch,bun=null;window.fetch=function(u,o){
+  try{var of=window.fetch,bun=null;
+  function loadBun(n){return of.call(window,'bibles-'+lang+'.json?v='+V).then(function(r){if(!r.ok)throw new Error('bible');return r.json()}).catch(function(e){if(n>0)return new Promise(function(ok){setTimeout(ok,700)}).then(function(){return loadBun(n-1)});throw e})}
+  window.fetch=function(u,o){
     if(typeof u==='string'){var m=u.match(/^(?:\.\/)?bible-([a-z0-9]+)\.json/);
       if(m){var code=m[1];
-        bun=bun||of.call(window,'bibles-'+lang+'.json?v='+V).then(function(r){if(!r.ok)throw new Error('bible');return r.json()});
+        if(!bun){bun=loadBun(3);bun.catch(function(){bun=null})}
         return bun.then(function(b){if(!b[code])throw new Error('bible');return new Response(JSON.stringify(b[code]),{status:200,headers:{'Content-Type':'application/json'}})})}}
     return of.call(this,u,o)}}catch(e){}
   window.BLANG_TR=tr;
