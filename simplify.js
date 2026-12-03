@@ -56,6 +56,35 @@ const css=`
 #community[data-seg="enc"] .seg-q,#community[data-seg="enc"] .seg-share,
 #community[data-seg="q"] .seg-enc,#community[data-seg="q"] .seg-share,
 #community[data-seg="share"] .seg-enc,#community[data-seg="share"] .seg-q{display:none!important}
+
+/* section colour coding */
+#dashboard,#tabBar{--sec:#1F4A3A;--sec-soft:#E3ECE6;--sec-ink:#fff}
+#dashboard[data-sec=explore],#tabBar [data-tab=explore]{--sec:#35607A;--sec-soft:#DCE8EF}
+#dashboard[data-sec=together],#tabBar [data-tab=together]{--sec:#8E3B46;--sec-soft:#F1DFE1}
+#dashboard[data-sec=me],#tabBar [data-tab=me]{--sec:#8A6420;--sec-soft:#F1E6CC}
+#tabBar [data-tab=journey]{--sec:#1F4A3A;--sec-soft:#E3ECE6}
+#tabBar button{position:relative}
+#tabBar button.active{background:var(--sec-soft);color:var(--sec);font-weight:600}
+#tabBar button.active:before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 4px 4px;background:var(--sec)}
+#tabBar button:not(.active) .ic{color:var(--sec);opacity:.75}
+#subNav .chip{border-color:var(--sec-soft)}
+#subNav .chip.on{background:var(--sec);color:var(--sec-ink);border-color:var(--sec)}
+#dashboard .view.active>.section-head{border-inline-start:4px solid var(--sec);padding-inline-start:12px}
+#dashboard .view.active>.section-head h2{color:var(--sec)}
+#dashboard .view.active .sx-more{color:var(--sec);border-color:var(--sec)}
+#dashboard .view.active .chip.on{background:var(--sec);color:var(--sec-ink);border-color:var(--sec)}
+#dashboard .view.active .vis-tag{color:var(--sec)}
+#dashboard .view.active .btn:not(.ghost):not(.gold){background:var(--sec);color:var(--sec-ink)}
+#dashboard .view.active .sx-det>summary{color:var(--sec)}
+#missions .sx-today{background:var(--sec)}
+#dashboard.on-journey>.card{border-top:4px solid var(--sec)}
+.sx-steps button.cur{border-color:var(--sec);box-shadow:0 0 0 2px var(--sec-soft)}
+.sx-steps button.cur b{background:var(--sec)}
+[data-theme="dark"] #dashboard,[data-theme="dark"] #tabBar{--sec:#8FC3A8;--sec-soft:#26382F;--sec-ink:#171918}
+[data-theme="dark"] #dashboard[data-sec=explore],[data-theme="dark"] #tabBar [data-tab=explore]{--sec:#8DB8D1;--sec-soft:#243540}
+[data-theme="dark"] #dashboard[data-sec=together],[data-theme="dark"] #tabBar [data-tab=together]{--sec:#DB9AA3;--sec-soft:#3C2A2D}
+[data-theme="dark"] #dashboard[data-sec=me],[data-theme="dark"] #tabBar [data-tab=me]{--sec:#D9B46B;--sec-soft:#3A3322}
+[data-theme="dark"] #tabBar [data-tab=journey]{--sec:#8FC3A8;--sec-soft:#26382F}
 @media(min-width:900px){#tabBar{max-width:560px}}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
@@ -80,7 +109,7 @@ function init(){
   function sync(){
     const v=curView(), t=TABS.find(x=>x.v.some(p=>p[0]===v))||TABS[0];
     QA('#tabBar button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t.k));
-    dash.classList.toggle('on-journey',v==='missions');
+    dash.classList.toggle('on-journey',v==='missions');dash.dataset.sec=t.k;
     const isAdm=!$('adminNav').classList.contains('hidden');
     const pills=t.v.filter(p=>p[1]&&(p[0]!=='admin'||isAdm));
     sub.classList.toggle('hidden',pills.length<2);
