@@ -85,7 +85,7 @@ function paint(day,start){
  card.appendChild(hd);
  var tt=document.createElement('div');tt.className='kc-t';tt.textContent=title;card.appendChild(tt);
  if(sub){var ss=document.createElement('div');ss.className='kc-s';ss.textContent=sub;card.appendChild(ss)}
- var nn=document.createElement('p');nn.className='kc-n';nn.textContent=note;card.appendChild(nn);
+ var nn=document.createElement('p');nn.className='kc-n';nn.textContent=L==='ar'?num(note):note;card.appendChild(nn);
 }
 window.BCOPTIC={paint:paint,coptic:coptic,info:info};
 })();
