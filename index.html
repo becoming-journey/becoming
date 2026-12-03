@@ -416,6 +416,7 @@ function renderDay(){
   const d=J.days[selectedDay-1], c=checkins[selectedDay]||{}, a=c.answers||{};
   $('dayHeading').textContent=`اليوم ${selectedDay} من ${J.days.length}`;
   $('dayDate').textContent=dateForDay(selectedDay);
+  try{window.BCOPTIC&&window.BCOPTIC.paint(selectedDay,J.startDate)}catch(e){}
   $('prevDay').disabled=selectedDay===1;$('nextDay').disabled=selectedDay>=getCurrentDay();
   {const h=$('dayHint');if(h){h.textContent=selectedDay===1?(selectedDay>=getCurrentDay()?'ده أول يوم في الرحلة. الأيام الجاية بتفتح يوم بيوم.':'ده أول يوم في الرحلة.'):(selectedDay>=getCurrentDay()?'الأيام الجاية بتفتح في معادها، يوم بيوم.':'')}}
   const pr=a.prep===true;
@@ -1095,5 +1096,6 @@ navBtns.forEach(b=>b.onclick=()=>{
 $('intro').classList.remove('hidden');initSupabase();
 </script>
 <script src="ot-kids.js"></script>
+<script src="coptic.js"></script>
 <script src="simplify.js"></script>
 </body></html>
