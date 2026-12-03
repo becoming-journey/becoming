@@ -76,6 +76,12 @@ const css=`
 #dashboard .view.active .vis-tag{color:var(--sec)}
 #dashboard .view.active .btn:not(.ghost):not(.gold){background:var(--sec);color:var(--sec-ink)}
 #dashboard .view.active .sx-det>summary{color:var(--sec)}
+.daily-card.verse .sx-det .q-line{color:var(--ink)!important}
+.daily-card.verse .sx-det small,.daily-card.verse .sx-det .refline{color:var(--muted)!important}
+.daily-card.verse .sx-det .q-block{border-top-color:var(--line)}
+.ot-kid{margin:12px 0 4px;padding:11px 13px;border-radius:14px;background:var(--sec-soft,var(--tint));border-inline-start:3px solid var(--sec,var(--gold))}
+.ot-kid b{display:block;font-size:11px;letter-spacing:.6px;font-weight:700;color:var(--sec,var(--green2));margin-bottom:3px}
+.ot-kid span{display:block;font-size:13px;line-height:1.9;color:var(--ink)}
 #missions .sx-today{background:var(--sec)}
 #dashboard.on-journey>.card{border-top:4px solid var(--sec)}
 .sx-steps button.cur{border-color:var(--sec);box-shadow:0 0 0 2px var(--sec-soft)}

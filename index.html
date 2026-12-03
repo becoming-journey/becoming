@@ -422,7 +422,7 @@ function renderDay(){
   $('dailyJourney').innerHTML=`<div class="daily-wrap">
     <article class="daily-card span2 hidden onb-box" id="dayOnb"></article>
     <article class="daily-card span2 day-head"><small>${selectedDay===43?'برمون الميلاد':''}</small><h3>${escapeHtml(d.title)}</h3></article>
-    <article class="daily-card axis know"><span class="tag">KNOW · اعرف</span><h3>${d.chapter}</h3><p>${escapeHtml(d.know.t)}</p><div class="refline">${escapeHtml(d.know.r)}</div><button id="readBtn" class="btn full" style="margin-top:12px">📖 اقرأ الإصحاح هنا</button><div class="daily-checks"><label class="check-row"><input type="checkbox" id="chapterDone" ${c.chapter_done?'checked':''}> قرأت وفهمت</label></div></article>
+    <article class="daily-card axis know"><span class="tag">KNOW · اعرف</span><h3>${d.chapter}</h3><p>${escapeHtml(d.know.t)}</p>${(window.OTKIDS&&window.OTKIDS[selectedDay])?`<div class="ot-kid"><b>ببساطة، للصغار</b><span>${escapeHtml(window.OTKIDS[selectedDay])}</span></div>`:''}<div class="refline">${escapeHtml(d.know.r)}</div><button id="readBtn" class="btn full" style="margin-top:12px">📖 اقرأ الإصحاح هنا</button><div class="daily-checks"><label class="check-row"><input type="checkbox" id="chapterDone" ${c.chapter_done?'checked':''}> قرأت وفهمت</label></div></article>
     <article class="daily-card axis reflect verse"><span class="tag">REFLECT · تأمّل</span><h3>${d.verseRef}</h3><p>«${escapeHtml(d.verseText)}»</p>
       <div class="q-block"><small>أسئلة للتأمل</small>
         <p class="q-line">١. ${escapeHtml(d.q[0])}</p><input id="ans1" class="ans-input" placeholder="إجابتك باختصار" value="${escapeHtml(a.q1||'')}">
@@ -1094,5 +1094,6 @@ navBtns.forEach(b=>b.onclick=()=>{
 });
 $('intro').classList.remove('hidden');initSupabase();
 </script>
+<script src="ot-kids.js"></script>
 <script src="simplify.js"></script>
 </body></html>
