@@ -486,10 +486,10 @@ async function loadCommunity(){
   const posts=(data||[]).filter(x=>x.kind!=='reply'&&!x.parent_id).slice(0,40);
   const replies=(data||[]).filter(x=>x.kind==='reply'||x.parent_id);
   let reactions=[];
-  if(posts.length){const {data:r}=await sb.from('post_reactions').select('post_id,user_id').in('post_id',posts.map(p=>p.id));reactions=r||[]}
+  if(posts.length){const {data:r}=await sb.from('post_reactions').select('post_id').in('post_id',posts.map(p=>p.id)).eq('user_id',user.id);reactions=r||[]}
   $('communityEntries').innerHTML=posts.map(x=>{
     const mine=reactions.filter(r=>r.post_id===x.id);
-    const on=mine.some(r=>r.user_id===user.id);
+    const on=mine.length>0;
     const rs=replies.filter(r=>r.parent_id===x.id);
     return `<div class="entry"><small>مشارك · ${new Date(x.created_at).toLocaleDateString('ar-EG')}</small><p>${escapeHtml(x.body)}</p>
       <div class="post-actions"><button class="react-btn ${on?'on':''}" data-react="${x.id}">${on?'❤':'🤍'}</button><button class="reply-btn" data-replyform="${x.id}">↩ رد</button></div>
@@ -700,17 +700,21 @@ async function openShare(d){
 
 /* ---- Wall of small changes ---- */
 async function loadWall(){
-  const {data,error} = await sb.from('wall_changes').select('id,body,status,user_id,created_at').order('created_at',{ascending:true});
+  const [{data,error},{data:myRows}] = await Promise.all([
+    sb.from('wall_changes').select('id,body,status,created_at').order('created_at',{ascending:true}),
+    sb.from('wall_changes').select('id').eq('user_id',user.id)
+  ]);
+  const myIds = new Set((myRows||[]).map(r=>r.id));
   if(error){ $('wallMosaic').innerHTML='<div class="empty">تعذر تحميل الحائط</div>'; return; }
-  const all = data||[], approved = all.filter(x=>x.status==='approved'), mine = all.find(x=>x.user_id===user.id&&x.status!=='rejected');
-  const rejected = all.find(x=>x.user_id===user.id&&x.status==='rejected');
+  const all = data||[], approved = all.filter(x=>x.status==='approved'), mine = all.find(x=>myIds.has(x.id)&&x.status!=='rejected');
+  const rejected = all.find(x=>myIds.has(x.id)&&x.status==='rejected');
   $('wallCount').textContent = approved.length ? AR_NUM(approved.length)+' تغيير صغير على الحائط' : 'الحائط لسه فاضي، ممكن تكون أول تلاتة';
   const tones=['#D7CCBA','#9A8973','#343A35','#B9AB93','#C6BAA5'];
   const min = Math.max(24, Math.ceil((approved.length+6)/6)*6);
-  let tiles = approved.map(x=>`<button class="tile ${x.user_id===user.id?'mine':''}" style="background:${tones[(x.id*7)%tones.length]}" data-tile="${x.id}" aria-label="تغيير صغير"></button>`);
+  let tiles = approved.map(x=>`<button class="tile ${myIds.has(x.id)?'mine':''}" style="background:${tones[(x.id*7)%tones.length]}" data-tile="${x.id}" aria-label="تغيير صغير"></button>`);
   while(tiles.length<min) tiles.push('<span class="tile ghost"></span>');
   $('wallMosaic').innerHTML = tiles.join('');
-  $('wallMosaic').querySelectorAll('[data-tile]').forEach(b=>b.onclick=()=>{ const x=approved.find(a=>a.id===+b.dataset.tile); $('tileText').innerHTML=`<small>تغيير صغير${x.user_id===user.id?' · ده بتاعك':''}</small><p>${escapeHtml(x.body)}</p>`; $('tileText').classList.remove('hidden'); });
+  $('wallMosaic').querySelectorAll('[data-tile]').forEach(b=>b.onclick=()=>{ const x=approved.find(a=>a.id===+b.dataset.tile); $('tileText').innerHTML=`<small>تغيير صغير${myIds.has(x.id)?' · ده بتاعك':''}</small><p>${escapeHtml(x.body)}</p>`; $('tileText').classList.remove('hidden'); });
   if(mine){
     $('wallForm').classList.add('hidden');
     $('wallMine').innerHTML = mine.status==='approved' ? `<div class="notice">تغييرك الصغير على الحائط: «${escapeHtml(mine.body)}»</div>` : `<div class="notice">تغييرك الصغير اتنشر على الحائط.</div>`;
@@ -965,7 +969,7 @@ async function renderBook(){
 /* ---- admin extras (wall + encouragements) ---- */
 async function loadAdminExtra(){
   const [{data:w},{data:e},{data:wa}]=await Promise.all([
-    sb.from('wall_changes').select('*').eq('status','pending').order('created_at',{ascending:true}),
+    sb.from('wall_changes').select('id,body,created_at').eq('status','pending').order('created_at',{ascending:true}),
     sb.from('encouragements').select('id,body,status,created_at').eq('status','pending').order('created_at',{ascending:true}),
     sb.from('wall_changes').select('id,body').eq('status','approved').order('created_at',{ascending:false}).limit(60)
   ]);
@@ -1030,8 +1034,8 @@ function saveCanvas(cv,name){const a=document.createElement('a');a.download=name
 
 /* ===== admin ===== */
 async function loadAdmin(){
-  const {data:pend}=await sb.from('community_posts').select('*').eq('status','pending').order('created_at',{ascending:true});
-  const {data:appr}=await sb.from('community_posts').select('*').eq('status','approved').order('created_at',{ascending:false}).limit(60);
+  const {data:pend}=await sb.from('community_posts').select('id,body,created_at,kind,parent_id,week_number,featured_date,status').eq('status','pending').order('created_at',{ascending:true});
+  const {data:appr}=await sb.from('community_posts').select('id,body,created_at,kind,parent_id,week_number,featured_date,status').eq('status','approved').order('created_at',{ascending:false}).limit(60);
   const {data:qs}=await sb.from('weekly_questions').select('*').order('week_number');
   const label=p=>p.kind==='reply'?'رد':p.kind==='answer'?`إجابة سؤال الأسبوع ${p.week_number}`:'مشاركة';
   $('pendingCount').textContent=(pend||[]).length?`(${(pend||[]).length})`:'';
