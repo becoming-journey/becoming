@@ -482,7 +482,7 @@ $('saveJournal').onclick=async()=>{let body=$('journalText').value.trim();if(!bo
 function currentWeek(){return Math.max(1,Math.min(7,Math.ceil(getCurrentDay()/7)))}
 async function loadCommunity(){
   loadFeatured();loadWeekQuestion();
-  let {data}=await sb.from('community_posts').select('id,body,created_at,kind,parent_id').eq('status','approved').order('created_at',{ascending:false}).limit(80);
+  let {data}=await sb.from('community_posts_public').select('id,body,created_at,kind,parent_id').order('created_at',{ascending:false}).limit(80);
   const posts=(data||[]).filter(x=>x.kind!=='reply'&&!x.parent_id).slice(0,40);
   const replies=(data||[]).filter(x=>x.kind==='reply'||x.parent_id);
   let reactions=[];
@@ -513,7 +513,7 @@ async function sendReply(postId){
   if(error)toast('تعذر إرسال الرد');else {toast('ردك اتنشر ✓');loadCommunity()};
 }
 async function loadFeatured(){
-  const {data}=await sb.from('community_posts').select('body,featured_date').eq('status','approved').not('featured_date','is',null).order('featured_date',{ascending:false}).limit(1);
+  const {data}=await sb.from('community_posts_public').select('body,featured_date').not('featured_date','is',null).order('featured_date',{ascending:false}).limit(1);
   if(data&&data.length){$('featuredBox').innerHTML=`<div class="card featured"><small>تأمل اليوم المشترك · ${new Date(data[0].featured_date+'T00:00:00').toLocaleDateString('ar-EG')}</small><p>«${escapeHtml(data[0].body)}»</p></div>`}
   else $('featuredBox').innerHTML='';
 }
@@ -552,9 +552,10 @@ async function loadBuddy(){
     $('buddyLink').onclick=linkBuddy;return;
   }
   const buddyId=pair.user_a===user.id?pair.user_b:pair.user_a;
-  const {data:bp}=await sb.from('profiles').select('display_name').eq('id',buddyId).maybeSingle();
-  const {data:bc}=await sb.from('daily_checkins').select('day_number,task_done,verse_done,chapter_done,answers').eq('user_id',buddyId).eq('journey_id',J.id);
-  const bdone=(bc||[]).filter(isComplete).length;
+  const {data:bpr}=await sb.rpc('buddy_info',{p_buddy:buddyId});
+  const bp=(bpr||[])[0];
+  const {data:bc}=await sb.rpc('buddy_progress',{p_buddy:buddyId,p_journey:String(J.id)});
+  const bdone=(bc||[]).filter(c=>c.task_done&&c.verse_done&&c.chapter_done&&c.prep).length;
   $('buddyBox').innerHTML=`<div class="sub">رفيق رحلتك</div><h3 style="margin:6px 0">${escapeHtml(bp?.display_name||'صاحبك')}</h3>
     <div class="stats" style="grid-template-columns:1fr 1fr;margin:10px 0"><div class="stat"><b>${bdone}</b><span>يوم كمّل</span></div><div class="stat"><b>🤝</b><span>ماشيين سوا</span></div></div>
     <div class="notice">شجّعوا بعض كل يوم. لو فاته يوم، ابعته رسالة تشجيع برا التطبيق.</div>
@@ -701,13 +702,13 @@ async function openShare(d){
 /* ---- Wall of small changes ---- */
 async function loadWall(){
   const [{data,error},{data:myRows}] = await Promise.all([
-    sb.from('wall_changes').select('id,body,status,created_at').order('created_at',{ascending:true}),
-    sb.from('wall_changes').select('id').eq('user_id',user.id)
+    sb.from('wall_changes_public').select('id,body,created_at').order('created_at',{ascending:true}),
+    sb.from('wall_changes').select('id,body,status').eq('user_id',user.id)
   ]);
   const myIds = new Set((myRows||[]).map(r=>r.id));
   if(error){ $('wallMosaic').innerHTML='<div class="empty">تعذر تحميل الحائط</div>'; return; }
-  const all = data||[], approved = all.filter(x=>x.status==='approved'), mine = all.find(x=>myIds.has(x.id)&&x.status!=='rejected');
-  const rejected = all.find(x=>myIds.has(x.id)&&x.status==='rejected');
+  const approved = (data||[]).map(x=>({...x,status:'approved'})), mine = (myRows||[]).find(x=>x.status!=='rejected');
+  const rejected = (myRows||[]).find(x=>x.status==='rejected');
   $('wallCount').textContent = approved.length ? AR_NUM(approved.length)+' تغيير صغير على الحائط' : 'الحائط لسه فاضي، ممكن تكون أول تلاتة';
   const tones=['#D7CCBA','#9A8973','#343A35','#B9AB93','#C6BAA5'];
   const min = Math.max(24, Math.ceil((approved.length+6)/6)*6);
