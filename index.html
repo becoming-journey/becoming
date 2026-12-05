@@ -187,7 +187,7 @@ html.lang-en .sub,html.lang-fr .sub{text-align:left}
 
 html.lang-en .story-card,html.lang-fr .story-card{text-align:left}
 </style>
-</head>
+<style>html.lang-en .en-only{display:block!important}.nocopy,.nocopy *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}@media print{.nocopy{display:none!important}}</style></head>
 <body>
 <div class="shell">
   <header class="top">
@@ -310,7 +310,7 @@ html.lang-en .story-card,html.lang-fr .story-card{text-align:left}
 <div id="accountModal" class="modal-wrap hidden"><div class="modal"><h2>حسابي</h2><p class="sub" id="accEmail" style="direction:ltr;text-align:right"></p><label class="field"><span>الاسم</span><input id="accName" maxlength="40" autocomplete="name"></label><button class="btn full" id="accSave">احفظ الاسم</button><button class="btn ghost full" id="accLogout" style="margin-top:10px">تسجيل الخروج</button><button class="btn ghost full" id="accDelete" style="margin-top:10px;color:#8a3b3b;border-color:#c9a9a0">امسح حسابي وبياناتي</button><div class="notice">المسح نهائي ومفيش رجوع فيه.</div><div class="switch" id="accClose">إغلاق</div></div></div>
 <div id="resetModal" class="modal-wrap hidden"><div class="modal"><h2>باسورد جديد</h2><label class="field"><span>كلمة المرور الجديدة</span><input id="resetPw" type="password" minlength="8" autocomplete="new-password" placeholder="8 أحرف على الأقل"></label><button class="btn full" id="resetSave">احفظ الباسورد</button><div class="switch" id="resetClose">إغلاق</div></div></div>
 <div id="readerModal" class="modal-wrap hidden"><div class="modal wide"><div class="reader-top"><h2 id="readerTitle"></h2><div class="reader-tools"><button class="pill" onclick="bumpReader(-2)">أ-</button><button class="pill" onclick="bumpReader(2)">أ+</button><button class="pill" onclick="closeReader()">إغلاق</button></div></div><div class="reader-scroll" id="readerBody"></div><button class="btn full" style="margin-top:12px" onclick="readerDone()">خلصت القراءة ✓</button></div></div>
-<div id="shareModal" class="modal-wrap hidden"><div class="modal" style="text-align:center"><h2>شارك يومك</h2><p>صورة جاهزة للستوري</p><img id="shareImg" alt="" style="width:100%;max-width:260px;border-radius:16px;border:1px solid var(--line)"><div class="two-col" style="margin-top:14px"><button class="btn" id="shareDl">⬇ حمّل الصورة</button><button class="btn ghost" id="shareNative">مشاركة</button></div><div class="switch" onclick="document.getElementById('shareModal').classList.add('hidden')">إغلاق</div></div></div>
+<div id="shareModal" class="modal-wrap hidden"><div class="modal" style="text-align:center"><h2>شارك يومك</h2><p>صورة جاهزة للستوري</p><img id="shareImg" alt="" style="width:100%;max-width:260px;border-radius:16px;border:1px solid var(--line)"><div class="notice en-only" style="display:none;margin-top:10px">Shared images, copied text and the printable book use the public-domain English text, not the NKJV shown in the reader.</div><div class="two-col" style="margin-top:14px"><button class="btn" id="shareDl">⬇ حمّل الصورة</button><button class="btn ghost" id="shareNative">مشاركة</button></div><div class="switch" onclick="document.getElementById('shareModal').classList.add('hidden')">إغلاق</div></div></div>
 <div id="toast" class="toast hidden"></div>
 
 <script src="becoming-data.js"></script>
@@ -606,6 +606,8 @@ const BIBLE_FILES={L:[[1,12,'bible-l1.json'],[13,24,'bible-l2.json']],R:[[1,16,'
 const BIBLE_CACHE={};
 async function getChapter(b,c){ window.__apiSrc=null; if(window.BIBLE_API&&document.documentElement.lang==='en'){ try{ const v=await window.BIBLE_API(b,c); if(v&&v.verses&&v.verses.length){ window.__apiSrc=v; return v.verses; } }catch(e){} } const f=BIBLE_FILES[b].find(x=>c>=x[0]&&c<=x[1]); if(!f) throw new Error('chapter'); if(!BIBLE_CACHE[f[2]]){ let r=null,last=null; for(let i=0;i<3;i++){ try{ r=await fetch(f[2],{cache:'no-cache'}); if(r&&r.ok) break; last=new Error('bible'); }catch(e){ last=e; } if(i<2) await new Promise(x=>setTimeout(x,700)); } if(!r||!r.ok) throw (last||new Error('bible')); BIBLE_CACHE[f[2]]=await r.json(); } const out=BIBLE_CACHE[f[2]][String(c)]; if(!out) throw new Error('missing'); return out; }
 function parseChapter(d){ const m = d.chapter.match(/^(.+?)\s+(\d+)$/); return m ? {b:BOOKMAP[m[1]], c:m[2]} : null; }
+function noticeHTML(){ const a=window.__apiSrc; return `<div class="notice">${escapeHtml(a.abbr)} · ${escapeHtml(a.notice)} · <a href="https://api.bible" target="_blank" rel="noopener">Powered by API.Bible</a><br>Shared images and the printable book use the public-domain English text, not the NKJV shown in the reader.</div>`; }
+function afterApi(){ const a=window.__apiSrc; if(a&&a.fums&&window.fums){ try{ window.fums('trackView',a.fums); }catch(e){} } }
 async function openReader(d){
   readerDay = d.day;
   const wrap = $('readerModal'); wrap.classList.remove('hidden');
@@ -613,7 +615,8 @@ async function openReader(d){
   try{
     const p = parseChapter(d), verses = await getChapter(p.b, +p.c);
     const hm = (d.verseRef.match(/:\s*(\d+)(?:-(\d+))?/)||[]), hv = +(hm[1]||0), hv2 = +(hm[2]||hv);
-    $('readerBody').innerHTML = `<p class="reader-text" style="font-size:${readerFont}px">` + verses.map((t,i)=>`<span class="vs ${(i+1>=hv&&i+1<=hv2&&hv)?'hl':''}"><sup>${AR_NUM(i+1)}</sup> ${escapeHtml(t)} </span>`).join('') + `</p>` + (window.__apiSrc ? `<div class="notice">${escapeHtml(window.__apiSrc.abbr)} · ${escapeHtml(window.__apiSrc.notice)} · <a href="https://api.bible" target="_blank" rel="noopener">Powered by API.Bible</a></div>` : `<div class="notice">النص: ترجمة الكتاب المقدس (فان دايك) · ملكية عامة</div>`);
+    $('readerBody').innerHTML = `<p class="reader-text${window.__apiSrc?' nocopy':''}" ${window.__apiSrc?'oncopy="return false" oncontextmenu="return false" ':''}style="font-size:${readerFont}px">` + verses.map((t,i)=>`<span class="vs ${(i+1>=hv&&i+1<=hv2&&hv)?'hl':''}"><sup>${AR_NUM(i+1)}</sup> ${escapeHtml(t)} </span>`).join('') + `</p>` + (window.__apiSrc ? `<div class="notice">${escapeHtml(window.__apiSrc.abbr)} · ${escapeHtml(window.__apiSrc.notice)} · <a href="https://api.bible" target="_blank" rel="noopener">Powered by API.Bible</a></div>` : `<div class="notice">النص: ترجمة الكتاب المقدس (فان دايك) · ملكية عامة</div>`);
+    afterApi();
     const h = $('readerBody').querySelector('.hl'); if(h) setTimeout(()=>h.scrollIntoView({block:'center'}),50);
   }catch(e){ $('readerBody').innerHTML = '<div class="empty">تعذر فتح الإصحاح دلوقتي. اتأكد من النت وجرب تاني.</div>'; }
 }
@@ -857,6 +860,7 @@ async function showScene(id){
   try{
     const bk=BOOKMAP[sc.book], verses=await getChapter(bk,sc.ch);
     $('passBody').innerHTML=verses.map((t,i)=>(i+1>=sc.a&&i+1<=sc.b)?`<span class="vs"><sup>${AR_NUM(i+1)}</sup> ${escapeHtml(t)} </span>`:'').join('');
+    if(window.__apiSrc){ const pb=$('passBody'); pb.classList.add('nocopy'); pb.setAttribute('oncopy','return false'); pb.setAttribute('oncontextmenu','return false'); pb.insertAdjacentHTML('beforeend',noticeHTML()); afterApi(); }
   }catch(e){$('passBody').innerHTML='<div class="empty">تعذر فتح النص دلوقتي.</div>'}
 }
 
@@ -964,7 +968,7 @@ async function renderBook(){
     ${journal?`<section><h3>الفصل التالت · اللي قلته لنفسك</h3>${journal}</section>`:''}
     ${myWall?`<section><h3>تغيير صغير على الحائط</h3><blockquote><p>${escapeHtml(myWall.body)}</p></blockquote></section>`:''}
     <section><h3>الفصل الأخير · ولسه</h3>${onb.end&&onb.start?'<p>ولما رجعت لنفس الأسئلة، ده اللي بقى:</p>'+sideBySide():'<p>لما تجاوب على أسئلة نهاية الرحلة من «رحلتي» هتشوف إجاباتك القديمة والجديدة جنب بعض هنا.</p>'}${profile.future_note?`<p style="margin-top:14px">والرسالة اللي كتبتها لنفسك:</p><blockquote><p>${escapeHtml(profile.future_note)}</p></blockquote>`:''}<p class="book-end">الرحلة بتخلص، لكن اللي اتبنى جواك بيكمّل معاك.<br><b>Become who you were created to be.</b></p></section>
-  </div><div style="text-align:center;margin-top:14px"><button class="btn" id="bookPrint">اطبع أو احفظ كـ PDF</button></div>`;
+  </div><div class="notice en-only" style="display:none;margin-top:10px">Shared images, copied text and the printable book use the public-domain English text, not the NKJV shown in the reader.</div><div style="text-align:center;margin-top:14px"><button class="btn" id="bookPrint">اطبع أو احفظ كـ PDF</button></div>`;
   $('bookPrint').onclick=()=>window.print();
 }
 
@@ -1097,6 +1101,7 @@ $('intro').classList.remove('hidden');initSupabase();
 </script>
 <script src="ot-kids.js"></script>
 <script src="coptic.js"></script>
+<script>window.fumsData=window.fumsData||[];window.fums=window.fums||function(){window.fumsData.push(arguments)};</script><script async src="https://pkg.api.bible/fumsV3.min.js"></script>
 <script src="bible-api.js"></script>
 <script src="votd.js"></script>
 <script src="simplify.js"></script>
