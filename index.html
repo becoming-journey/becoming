@@ -615,7 +615,7 @@ async function openReader(d){
   try{
     const p = parseChapter(d), verses = await getChapter(p.b, +p.c);
     const hm = (d.verseRef.match(/:\s*(\d+)(?:-(\d+))?/)||[]), hv = +(hm[1]||0), hv2 = +(hm[2]||hv);
-    $('readerBody').innerHTML = `<p class="reader-text${window.__apiSrc?' nocopy':''}" ${window.__apiSrc?'oncopy="return false" oncontextmenu="return false" ':''}style="font-size:${readerFont}px">` + verses.map((t,i)=>`<span class="vs ${(i+1>=hv&&i+1<=hv2&&hv)?'hl':''}"><sup>${AR_NUM(i+1)}</sup> ${escapeHtml(t)} </span>`).join('') + `</p>` + (window.__apiSrc ? `<div class="notice">${escapeHtml(window.__apiSrc.abbr)} · ${escapeHtml(window.__apiSrc.notice)} · <a href="https://api.bible" target="_blank" rel="noopener">Powered by API.Bible</a></div>` : `<div class="notice">النص: ترجمة الكتاب المقدس (فان دايك) · ملكية عامة</div>`);
+    $('readerBody').innerHTML = `<p class="reader-text${window.__apiSrc?' nocopy':''}" ${window.__apiSrc?'oncopy="return false" oncontextmenu="return false" ':''}style="font-size:${readerFont}px">` + verses.map((t,i)=>`<span class="vs ${(i+1>=hv&&i+1<=hv2&&hv)?'hl':''}"><sup>${AR_NUM(i+1)}</sup> ${escapeHtml(t)} </span>`).join('') + `</p>` + (window.__apiSrc ? noticeHTML() : `<div class="notice">النص: ترجمة الكتاب المقدس (فان دايك) · ملكية عامة</div>`);
     afterApi();
     const h = $('readerBody').querySelector('.hl'); if(h) setTimeout(()=>h.scrollIntoView({block:'center'}),50);
   }catch(e){ $('readerBody').innerHTML = '<div class="empty">تعذر فتح الإصحاح دلوقتي. اتأكد من النت وجرب تاني.</div>'; }
