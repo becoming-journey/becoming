@@ -32,6 +32,7 @@
   /* ---------- load the language pack (blocks parsing so data is swapped before the app runs) ---------- */
   var V=(window.BLANG_V||'1');
   document.write('<script src="lang-'+lang+'.js?v='+V+'"><\/script>');
+   if(lang==='en')document.write('<script src="lang-en-extra.js?v='+V+'"><\/script>');
 
   var AR=/[\u0600-\u06FF]/, DIG=/[\u0660-\u0669]/g;
   var exact={}, pats=[], frags=[], books=[];
