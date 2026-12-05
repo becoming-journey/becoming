@@ -520,10 +520,10 @@ async function loadFeatured(){
 }
 async function loadWeekQuestion(){
   const w=currentWeek();
-  const {data}=await sb.from('weekly_questions').select('question').eq('week_number',w).maybeSingle();
+  const {data}=await sb.from('weekly_questions').select('question,question_en').eq('week_number',w).maybeSingle();
   if(!data){$('weekQuestionBox').classList.add('hidden');return}
   $('weekQuestionBox').classList.remove('hidden');
-  $('weekQuestionBox').innerHTML=`<span class="tag">سؤال الأسبوع ${w}</span><h3>${escapeHtml(data.question)}</h3>
+  $('weekQuestionBox').innerHTML=`<span class="tag">سؤال الأسبوع ${w}</span><h3>${escapeHtml((window.BLANG==='en'&&data.question_en)?data.question_en:data.question)}</h3>
     <div class="reply-form" style="margin-top:12px"><input class="ans-input" id="wqAnswer" maxlength="300" placeholder="شارك إجابتك مع المجتمع..."><button class="btn gold small" id="wqSend">انشر إجابتك</button></div>`;
   $('wqSend').onclick=async()=>{
     const body=$('wqAnswer').value.trim();if(!body)return toast('اكتب إجابتك الأول');
@@ -1048,12 +1048,12 @@ async function loadAdmin(){
   $('pendingList').innerHTML=(pend||[]).map(p=>`<div class="admin-item"><div><span class="tag">${label(p)}</span><p>${escapeHtml(p.body)}</p><small class="sub">${new Date(p.created_at).toLocaleString('ar-EG')}</small></div><div class="admin-actions"><button class="mini ok" data-approve="${p.id}">موافقة</button><button class="mini no" data-reject="${p.id}">رفض</button></div></div>`).join('')||'<div class="empty">مفيش حاجة مستنية مراجعة 🎉</div>';
   const tops=(appr||[]).filter(p=>p.kind!=='reply'&&!p.parent_id);
   $('approvedList').innerHTML=tops.map(p=>`<div class="admin-item"><div>${p.featured_date?`<span class="tag">⭐ تأمل ${new Date(p.featured_date+'T00:00:00').toLocaleDateString('ar-EG')}</span>`:''}<p>${escapeHtml(p.body)}</p></div><div class="admin-actions"><button class="mini star" data-feature="${p.id}">ثبّت كتأمل اليوم</button><button class="mini dim" data-unpost="${p.id}">إخفاء</button></div></div>`).join('')||'<div class="empty">لسه مفيش منشورات.</div>';
-  $('questionsList').innerHTML=(qs||[]).map(q=>`<div class="admin-item"><div><span class="tag">الأسبوع ${q.week_number}</span><p>${escapeHtml(q.question)}</p></div><div class="admin-actions"><button class="mini dim" data-editq="${q.id}">تعديل</button></div></div>`).join('');
+  $('questionsList').innerHTML=(qs||[]).map(q=>`<div class="admin-item"><div><span class="tag">الأسبوع ${q.week_number}</span><p>${escapeHtml(q.question)}</p><input class="ans-input" dir="ltr" id="qe-${q.id}" value="${escapeHtml(q.question_en||'')}" placeholder="English version" style="margin-top:6px"><small class="sub">النسخة الإنجليزية</small></div><div class="admin-actions"><button class="mini ok" data-saveqe="${q.id}">حفظ</button><button class="mini dim" data-editq="${q.id}">تعديل</button></div></div>`).join('');
   document.querySelectorAll('[data-approve]').forEach(b=>b.onclick=()=>setStatus(+b.dataset.approve,'approved'));
   document.querySelectorAll('[data-reject]').forEach(b=>b.onclick=()=>setStatus(+b.dataset.reject,'rejected'));
   document.querySelectorAll('[data-feature]').forEach(b=>b.onclick=()=>featurePost(+b.dataset.feature));
   document.querySelectorAll('[data-unpost]').forEach(b=>b.onclick=()=>setStatus(+b.dataset.unpost,'rejected'));
-  document.querySelectorAll('[data-editq]').forEach(b=>b.onclick=()=>editQuestion(+b.dataset.editq,(qs||[]).find(q=>q.id===+b.dataset.editq)));
+  document.querySelectorAll('[data-editq]').forEach(b=>b.onclick=()=>editQuestion(+b.dataset.editq,(qs||[]).find(q=>q.id===+b.dataset.editq)));document.querySelectorAll('[data-saveqe]').forEach(b=>b.onclick=async()=>{const el=$('qe-'+b.dataset.saveqe);if(!el)return;const {error}=await sb.from('weekly_questions').update({question_en:el.value.trim()||null}).eq('id',+b.dataset.saveqe);if(error)toast('حصلت مشكلة في الحفظ');else{toast('النسخة الإنجليزية اتحدّثت ✓');loadAdmin()}});
 }
 async function setStatus(id,status){const {error}=await sb.from('community_posts').update({status}).eq('id',id);if(error)toast('حصلت مشكلة');else{toast(status==='approved'?'اتنشرت ✓':'اترفضت');loadAdmin();loadCommunity()}}
 async function featurePost(id){const {error}=await sb.from('community_posts').update({featured_date:todayStr()}).eq('id',id);if(error)toast('حصلت مشكلة');else{toast('اتثبت كتأمل اليوم ⭐');loadAdmin();loadCommunity()}}
