@@ -604,7 +604,7 @@ const BOOKMAP = {'لوقا':'L','رومية':'R','تكوين':'gen','خروج':'
 let BIBLE = null, readerFont = +(localStorage.getItem('becoming-font')||19), readerDay = null;
 const BIBLE_FILES={L:[[1,12,'bible-l1.json'],[13,24,'bible-l2.json']],R:[[1,16,'bible-r1.json']]};['gen','exo','num','1sa','2sa','psa','isa','mic','zep','zec','mal','mat','jhn','gal','eph','php','col','tit','heb','1jn'].forEach(k=>BIBLE_FILES[k]=[[1,200,'bible-'+k+'.json']]);
 const BIBLE_CACHE={};
-async function getChapter(b,c){ const f=BIBLE_FILES[b].find(x=>c>=x[0]&&c<=x[1]); if(!f) throw new Error('chapter'); if(!BIBLE_CACHE[f[2]]){ let r=null,last=null; for(let i=0;i<3;i++){ try{ r=await fetch(f[2],{cache:'no-cache'}); if(r&&r.ok) break; last=new Error('bible'); }catch(e){ last=e; } if(i<2) await new Promise(x=>setTimeout(x,700)); } if(!r||!r.ok) throw (last||new Error('bible')); BIBLE_CACHE[f[2]]=await r.json(); } const out=BIBLE_CACHE[f[2]][String(c)]; if(!out) throw new Error('missing'); return out; }
+async function getChapter(b,c){ window.__apiSrc=null; if(window.BIBLE_API&&document.documentElement.lang==='en'){ try{ const v=await window.BIBLE_API(b,c); if(v&&v.verses&&v.verses.length){ window.__apiSrc=v; return v.verses; } }catch(e){} } const f=BIBLE_FILES[b].find(x=>c>=x[0]&&c<=x[1]); if(!f) throw new Error('chapter'); if(!BIBLE_CACHE[f[2]]){ let r=null,last=null; for(let i=0;i<3;i++){ try{ r=await fetch(f[2],{cache:'no-cache'}); if(r&&r.ok) break; last=new Error('bible'); }catch(e){ last=e; } if(i<2) await new Promise(x=>setTimeout(x,700)); } if(!r||!r.ok) throw (last||new Error('bible')); BIBLE_CACHE[f[2]]=await r.json(); } const out=BIBLE_CACHE[f[2]][String(c)]; if(!out) throw new Error('missing'); return out; }
 function parseChapter(d){ const m = d.chapter.match(/^(.+?)\s+(\d+)$/); return m ? {b:BOOKMAP[m[1]], c:m[2]} : null; }
 async function openReader(d){
   readerDay = d.day;
@@ -613,7 +613,7 @@ async function openReader(d){
   try{
     const p = parseChapter(d), verses = await getChapter(p.b, +p.c);
     const hm = (d.verseRef.match(/:\s*(\d+)(?:-(\d+))?/)||[]), hv = +(hm[1]||0), hv2 = +(hm[2]||hv);
-    $('readerBody').innerHTML = `<p class="reader-text" style="font-size:${readerFont}px">` + verses.map((t,i)=>`<span class="vs ${(i+1>=hv&&i+1<=hv2&&hv)?'hl':''}"><sup>${AR_NUM(i+1)}</sup> ${escapeHtml(t)} </span>`).join('') + `</p><div class="notice">النص: ترجمة الكتاب المقدس (فان دايك) · ملكية عامة</div>`;
+    $('readerBody').innerHTML = `<p class="reader-text" style="font-size:${readerFont}px">` + verses.map((t,i)=>`<span class="vs ${(i+1>=hv&&i+1<=hv2&&hv)?'hl':''}"><sup>${AR_NUM(i+1)}</sup> ${escapeHtml(t)} </span>`).join('') + `</p>` + (window.__apiSrc ? `<div class="notice">${escapeHtml(window.__apiSrc.abbr)} · ${escapeHtml(window.__apiSrc.notice)} · <a href="https://api.bible" target="_blank" rel="noopener">Powered by API.Bible</a></div>` : `<div class="notice">النص: ترجمة الكتاب المقدس (فان دايك) · ملكية عامة</div>`);
     const h = $('readerBody').querySelector('.hl'); if(h) setTimeout(()=>h.scrollIntoView({block:'center'}),50);
   }catch(e){ $('readerBody').innerHTML = '<div class="empty">تعذر فتح الإصحاح دلوقتي. اتأكد من النت وجرب تاني.</div>'; }
 }
@@ -1097,6 +1097,7 @@ $('intro').classList.remove('hidden');initSupabase();
 </script>
 <script src="ot-kids.js"></script>
 <script src="coptic.js"></script>
+<script src="bible-api.js"></script>
 <script src="votd.js"></script>
 <script src="simplify.js"></script>
 </body></html>
