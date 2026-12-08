@@ -544,35 +544,61 @@ function renderWeeklySummary(){
 
 /* ===== journey buddy ===== */
 async function loadBuddy(){
-  const {data:pairs}=await sb.from('buddy_pairs').select('*').or(`user_a.eq.${user.id},user_b.eq.${user.id}`);
-  const pair=(pairs||[])[0];
-  if(!pair){
-    $('buddyBox').innerHTML=`<div class="sub">شارك كودك مع صاحبك، أو اكتب كوده هنا، وهتشوفوا تقدم بعض وتشجعوا بعض.</div>
-      <div class="buddy-code">${profile.buddy_code}</div>
-      <div class="reply-form"><input class="ans-input" id="buddyInput" maxlength="6" placeholder="كود صاحبك (٦ حروف)" style="text-align:center;letter-spacing:4px;direction:ltr"><button class="btn full" id="buddyLink">اربط صاحبي</button></div>`;
-    $('buddyLink').onclick=linkBuddy;return;
+  const box=$('buddyBox');
+  const {data:pairs}=await sb.from('buddy_pairs').select('id,user_a,user_b,status').or(`user_a.eq.${user.id},user_b.eq.${user.id}`);
+  const list=pairs||[];
+  const active=list.find(p=>p.status==='accepted');
+  if(active){
+    const buddyId=active.user_a===user.id?active.user_b:active.user_a;
+    const {data:bpr}=await sb.rpc('buddy_info',{p_buddy:buddyId});
+    const bp=(bpr||[])[0];
+    const {data:bc}=await sb.rpc('buddy_progress',{p_buddy:buddyId,p_journey:String(J.id)});
+    const bdone=(bc||[]).filter(c=>c.task_done&&c.verse_done&&c.chapter_done&&c.prep).length;
+    box.innerHTML=`<div class="sub">رفيق رحلتك</div><h3 style="margin:6px 0">${escapeHtml(bp?.display_name||'صاحبك')}</h3>
+      <div class="stats" style="grid-template-columns:1fr 1fr;margin:10px 0"><div class="stat"><b>${bdone}</b><span>يوم كمّل</span></div><div class="stat"><b>🤝</b><span>ماشيين سوا</span></div></div>
+      <div class="notice">شجّعوا بعض كل يوم. لو فاته يوم، ابعته رسالة تشجيع برا التطبيق.</div>
+      <button class="btn ghost small" id="buddyUnlink" style="margin-top:10px">فك الارتباط</button>`;
+    $('buddyUnlink').onclick=async()=>{await sb.from('buddy_pairs').delete().eq('id',active.id);toast('اتفك الارتباط');loadBuddy()};
+    return;
   }
-  const buddyId=pair.user_a===user.id?pair.user_b:pair.user_a;
-  const {data:bpr}=await sb.rpc('buddy_info',{p_buddy:buddyId});
-  const bp=(bpr||[])[0];
-  const {data:bc}=await sb.rpc('buddy_progress',{p_buddy:buddyId,p_journey:String(J.id)});
-  const bdone=(bc||[]).filter(c=>c.task_done&&c.verse_done&&c.chapter_done&&c.prep).length;
-  $('buddyBox').innerHTML=`<div class="sub">رفيق رحلتك</div><h3 style="margin:6px 0">${escapeHtml(bp?.display_name||'صاحبك')}</h3>
-    <div class="stats" style="grid-template-columns:1fr 1fr;margin:10px 0"><div class="stat"><b>${bdone}</b><span>يوم كمّل</span></div><div class="stat"><b>🤝</b><span>ماشيين سوا</span></div></div>
-    <div class="notice">شجّعوا بعض كل يوم. لو فاته يوم، ابعته رسالة تشجيع برا التطبيق.</div>
-    <button class="btn ghost small" id="buddyUnlink" style="margin-top:10px">فك الارتباط</button>`;
-  $('buddyUnlink').onclick=async()=>{await sb.from('buddy_pairs').delete().eq('id',pair.id);toast('اتفك الارتباط');loadBuddy()};
+  const {data:reqs}=await sb.rpc('buddy_requests');
+  const req=(reqs||[])[0];
+  if(req){
+    box.innerHTML=`<div class="sub">طلب رفقة</div><h3 style="margin:6px 0">${escapeHtml(req.display_name||'صاحبك')} عايز يبقى رفيق رحلتك</h3>
+      <div class="notice">لما توافق، هيشوف تقدمك في الرحلة وهتشوف تقدمه، وتشجّعوا بعض.</div>
+      <div style="display:flex;gap:8px;margin-top:10px"><button class="btn small" id="buddyAccept">موافق</button><button class="btn ghost small" id="buddyDecline">مش دلوقتي</button></div>`;
+    $('buddyAccept').onclick=async()=>{
+      const {error}=await sb.from('buddy_pairs').update({status:'accepted'}).eq('id',req.id);
+      if(error)toast('تعذر القبول');else{toast('اتربطتوا ✓ رحلة أحلى مع بعض');loadBuddy()}
+    };
+    $('buddyDecline').onclick=async()=>{
+      const {error}=await sb.from('buddy_pairs').delete().eq('id',req.id);
+      if(error)toast('تعذر الرفض');else{toast('اترفض الطلب');loadBuddy()}
+    };
+    return;
+  }
+  const sent=list.find(p=>p.status==='pending'&&p.user_a===user.id);
+  if(sent){
+    box.innerHTML=`<div class="sub">رفيق الرحلة</div>
+      <div class="notice">طلبك اتبعت ومستني موافقة صاحبك. <button class="mini dim" id="buddyCancel" style="margin-inline-start:8px">إلغاء الطلب</button></div>`;
+    $('buddyCancel').onclick=async()=>{await sb.from('buddy_pairs').delete().eq('id',sent.id);toast('اتلغى الطلب');loadBuddy()};
+    return;
+  }
+  box.innerHTML=`<div class="sub">شارك كودك مع صاحبك، أو اكتب كوده هنا، وهتشوفوا تقدم بعض وتشجعوا بعض.</div>
+    <div class="buddy-code">${profile.buddy_code}</div>
+    <div class="reply-form"><input class="ans-input" id="buddyInput" maxlength="6" placeholder="كود صاحبك (٦ حروف)" style="text-align:center;letter-spacing:4px;direction:ltr"><button class="btn full" id="buddyLink">اربط صاحبي</button></div>`;
+  $('buddyLink').onclick=linkBuddy;
 }
 async function linkBuddy(){
   const err=m=>{toast(m);let e=$('buddyErr');if(!e){e=document.createElement('div');e.id='buddyErr';e.className='notice err';$('buddyInput').parentElement.after(e)}e.textContent=m};
   const code=$('buddyInput').value.trim().toUpperCase();
-  if(code.length!==6)return err('الكود ٦ حروف، اتأكدي منه');
-  if(code===profile.buddy_code)return err('ده كودك إنتِ 😄 اكتبي كود صاحبك');
+  if(code.length!==6)return err('الكود ٦ حروف، اتأكد منه');
+  if(code===profile.buddy_code)return err('ده كودك إنت 😄 اكتب كود صاحبك');
   const {data,error}=await sb.rpc('find_buddy',{code});
-  if(error||!data||!data.length)return err('الكود ده مش موجود، اتأكدي منه وجرّبي تاني');
+  if(error||!data||!data.length)return err('الكود ده مش موجود، اتأكد منه وجرّب تاني');
   const buddy=data[0];
-  const {error:ie}=await sb.from('buddy_pairs').insert({user_a:user.id,user_b:buddy.id});
-  if(ie)err('تعذر الربط. ممكن تكونوا مرتبطين بالفعل');else{toast('اتربطتوا ✓ رحلة أحلى مع بعض');loadBuddy()}
+  const {error:ie}=await sb.from('buddy_pairs').insert({user_a:user.id,user_b:buddy.id,status:'pending'});
+  if(ie)err('تعذر إرسال الطلب. ممكن تكونوا مرتبطين بالفعل');else{toast('اتبعت الطلب — مستني موافقة صاحبك');loadBuddy()}
 }
 
 /* ===== end-of-journey certificate ===== */
@@ -707,7 +733,7 @@ async function openShare(d){
 async function loadWall(){
   const [{data,error},{data:myRows}] = await Promise.all([
     sb.from('wall_changes_public').select('id,body,created_at').order('created_at',{ascending:true}),
-    sb.from('wall_changes').select('id,body,status').eq('user_id',user.id)
+    sb.rpc('my_wall_rows')
   ]);
   const myIds = new Set((myRows||[]).map(r=>r.id));
   if(error){ $('wallMosaic').innerHTML='<div class="empty">تعذر تحميل الحائط</div>'; return; }
@@ -943,7 +969,7 @@ async function renderBook(){
   await loadOnboarding();
   const [{data:refl},{data:wall}] = await Promise.all([
     sb.from('reflections').select('body,created_at').eq('user_id',user.id).order('created_at',{ascending:true}),
-    sb.from('wall_changes').select('body,status').eq('user_id',user.id)
+    sb.rpc('my_wall_rows')
   ]);
   const name=escapeHtml(profile.display_name||'');
   const days=Object.values(checkins).filter(isComplete).length;
