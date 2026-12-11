@@ -121,7 +121,7 @@
       if (portrait) {
         /* centre the niche, and lift the framing so the icon sits in the upper third
            and the front candles land near the bottom edge */
-        ph.style.setProperty('--kgsx', (-(0.734 - 0.5) * ph.offsetWidth).toFixed(0) + 'px');
+        ph.style.setProperty('--kgsx', (-(0.734 - 0.62) * ph.offsetWidth).toFixed(0) + 'px');
         ph.style.setProperty('--kgsy', (-(0.585 - 0.40) * ph.offsetHeight).toFixed(0) + 'px');
       } else {
         ph.style.setProperty('--kgsx', '0px');
@@ -149,11 +149,15 @@
 
   /* Candles stand on the edges of the stone path, two by two, receding toward the arch. */
   var PAIRS = 15;
+  /* The candles follow the stone path: a curve from the bottom centre of the image,
+     bending right and narrowing as it climbs to the arch. t=0 nearest, t=1 at the arch. */
+  var P0 = [46, 92], P1 = [52, 79], P2 = [68, 74.5];
   function pathPoint(t) {
+    var u = 1 - t;
     return {
-      cx: 48 + (68 - 48) * t,
-      cy: 88 + (74 - 88) * t,
-      hw: 7.2 + (2.0 - 7.2) * t,
+      cx: u * u * P0[0] + 2 * u * t * P1[0] + t * t * P2[0],
+      cy: u * u * P0[1] + 2 * u * t * P1[1] + t * t * P2[1],
+      hw: 7.0 + (1.8 - 7.0) * t,
       sc: 0.95 + (0.30 - 0.95) * t
     };
   }

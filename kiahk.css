@@ -45,8 +45,8 @@ html[dir="ltr"] #kiahkOverlay{direction:ltr}
 .kg-candle.now{transform:translate(-50%,-100%) scale(calc(var(--sc,1) * 1.16))}
 .kg-candle.now .flame{width:1.15em;height:2em;box-shadow:0 0 2em .8em rgba(255,196,96,.55)}
 .kg-candle.now .pool{opacity:.75;width:6.4em;height:2em}
-.kg-candle.locked{opacity:.5}
-.kg-candle.locked .wax{background:linear-gradient(180deg,#cfc3a8 0%,#b3a488 55%,#8d8069 100%);box-shadow:inset 0 .45em .25em -.1em rgba(90,80,60,.4),0 1px 2px rgba(0,0,0,.35)}
+.kg-candle.locked{opacity:.38}
+.kg-candle.locked .wax{background:linear-gradient(180deg,#101a27 0%,#0b131d 70%,#080f18 100%);box-shadow:0 1px 2px rgba(0,0,0,.5)}
 .kg-candle.done .wax{box-shadow:inset 0 .45em .25em -.1em rgba(150,125,85,.4),0 0 0 1px rgba(226,182,96,.55),0 0 1.2em .3em rgba(255,190,100,.35)}
 @keyframes kgflame{from{transform:translateX(-50%) scaleY(.94)}to{transform:translateX(-50%) scaleY(1.06)}}
 .kg-candle:focus-visible{outline:2px solid #ffd479;outline-offset:3px;border-radius:4px}
