@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="kiahk.css?v=85">
+  <link rel="stylesheet" href="kiahk.css?v=86">
   <script src="supabase.js"></script>
   <script>window.supabase||document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script>')</script>
   <script>window.supabase||document.write('<script src="https://unpkg.com/@supabase/supabase-js@2"><\/script>')</script>
@@ -189,7 +189,7 @@ html.lang-en .sub,html.lang-fr .sub{text-align:left}
 html.lang-en .story-card,html.lang-fr .story-card{text-align:left}
 </style>
 <style>html.lang-en .en-only{display:block!important}.nocopy,.nocopy *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}@media print{.nocopy{display:none!important}}</style>
-<link rel="stylesheet" href="system.css?v=85"></head>
+<link rel="stylesheet" href="system.css?v=86"></head>
 <body>
 <div class="shell">
   <header class="top">
@@ -211,7 +211,7 @@ html.lang-en .story-card,html.lang-fr .story-card{text-align:left}
     </div>
     <div class="card">
       <div class="journey-chip" id="journeyChip">صوم الميلاد ٢٠٢٦ · ٤٣ يوم</div>
-      <div class="section-head"><div><h2 id="journeyTitle">رحلة الـ43 يوم</h2><div class="sub">اعرف · تأمّل · عيش · جهّز: أربع خطوات كل يوم</div></div><span class="sub" id="progressLabel">0%</span></div>
+      <div class="section-head"><div><h2 id="journeyTitle">رحلة 43 يوم</h2><div class="sub">اعرف · تأمّل · عيش · جهّز: أربع خطوات كل يوم</div></div><span class="sub" id="progressLabel">0%</span></div>
       <div class="progress"><i id="progressBar"></i></div>
       <div class="stats">
         <div class="stat streak"><b id="streakCount">0</b><span>🔥 أيام متتالية</span></div>
@@ -396,7 +396,7 @@ function showDashboard(){
   $('authBtn').textContent='حسابي';$('userLabel').textContent='أهلًا '+(profile.display_name||'بيك');$('hello').textContent='أهلًا '+(profile.display_name||'بيك');
   $('adminNav').classList.toggle('hidden',!isAdmin);
   $('journeyChip').textContent=J.name;
-  $('journeyTitle').textContent='رحلة الـ'+J.days.length+' يوم';
+  $('journeyTitle').textContent='رحلة '+J.days.length+' يوم';
   paintReminder();
   loadCheckins();loadJournal();loadCommunity();loadBuddy();loadOnboarding().then(()=>{renderDayOnb();renderGrowthOnb()});renderCountdown();renderTopics();renderStories();renderCompanion();loadWall();loadInbox();
   renderGoals();
@@ -1134,5 +1134,42 @@ $('intro').classList.remove('hidden');initSupabase();
 <script src="votd.js"></script>
 <script src="simplify.js"></script>
 <script src="kiahk-data.js"></script>
-<script src="kiahk.js?v=85"></script>
+<script src="kiahk.js?v=86"></script>
+<script>
+/* Arabic-Indic numerals in the Arabic UI; Latin digits stay in English and French. */
+(function(){
+  var map={'0':'٠','1':'١','2':'٢','3':'٣','4':'٤','5':'٥','6':'٦','7':'٧','8':'٨','9':'٩'};
+  var SKIP={SCRIPT:1,STYLE:1,CODE:1,PRE:1,INPUT:1,TEXTAREA:1,SELECT:1,OPTION:1,SVG:1,NOSCRIPT:1};
+  var SKIPCLASS=/(^|\s)(entry|journal-list|community-list|ctc-n|no-digits)(\s|$)/;
+  function isAr(){
+    try{ if(window.BLANG) return window.BLANG==='ar'; }catch(e){}
+    return (document.documentElement.lang||'ar').slice(0,2)==='ar';
+  }
+  function skip(el){
+    for(var e=el;e&&e.nodeType===1;e=e.parentElement){
+      if(SKIP[e.tagName]) return true;
+      if(e.getAttribute&&(e.getAttribute('dir')==='ltr'||e.hasAttribute('data-latin'))) return true;
+      var c=e.className; if(c&&typeof c==='string'&&SKIPCLASS.test(c)) return true;
+      if(e.isContentEditable) return true;
+    }
+    return false;
+  }
+  function conv(){
+    if(!isAr()) return;
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null,false),n,list=[];
+    while((n=w.nextNode())){ if(/[0-9]/.test(n.nodeValue)&&!skip(n.parentElement)) list.push(n); }
+    for(var i=0;i<list.length;i++) list[i].nodeValue=list[i].nodeValue.replace(/[0-9]/g,function(d){return map[d]});
+  }
+  var pending=0;
+  function schedule(){ if(pending) return; pending=1; setTimeout(function(){ pending=0; conv(); },60); }
+  function start(){
+    conv();
+    if(window.MutationObserver){
+      new MutationObserver(function(m){ for(var i=0;i<m.length;i++){ if(m[i].addedNodes.length||m[i].type==='characterData'){ schedule(); return; } } })
+        .observe(document.body,{childList:true,subtree:true,characterData:true});
+    }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+})();
+</script>
 </body></html>

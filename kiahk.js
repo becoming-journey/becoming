@@ -386,17 +386,19 @@
     card.setAttribute('role', 'button');
     card.setAttribute('tabindex', '0');
     card.setAttribute('aria-label', t('enter'));
-    card.dataset.cap = capText();
+    setCap(card);
     card.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
     if (!root) setInterval(refreshCap, 60000);
   }
-  function capText() {
+  /* two lines on the tile: the season, then tonight in words */
+  function setCap(card) {
     var oc = openCount();
-    return t('season') + ' · ' + (oc ? t('tonight') + ' ' + f(oc) + ' / ' + f(LAST) : dateStr(unlockAt(1)));
+    card.dataset.cap1 = t('season');
+    card.dataset.cap2 = oc ? t('tonight') + ' ' + f(oc) + ' ' + t('of') + ' ' + f(LAST) : dateStr(unlockAt(1));
   }
   function refreshCap() {
     var c = document.getElementById('kiahkCard');
-    if (c && c.dataset.kgDoor) c.dataset.cap = capText();
+    if (c && c.dataset.kgDoor) setCap(c);
   }
   function watch() {
     decorate();

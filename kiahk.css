@@ -42,10 +42,11 @@ html[dir="ltr"] #kiahkOverlay{direction:ltr}
 .kg-track{inset-inline-end:0;height:1px;margin-top:-0.5px;background:rgba(233,206,147,.20)}
 .kg-fill{height:2px;margin-top:-1px;width:0;background:linear-gradient(90deg,#8A6A31,#E9CE93);
   box-shadow:0 0 10px rgba(233,206,147,.22)}
-.kg-fill:after{content:"";position:absolute;inset-inline-end:-7px;top:50%;width:14px;height:14px;
-  transform:translateY(-50%);border-radius:50%;
-  background:radial-gradient(circle at 50% 44%,#FFFDF2 0%,#FFE9BE 34%,#E9B860 62%,rgba(201,162,90,.0) 78%);
-  box-shadow:0 0 16px 5px rgba(233,206,147,.30)}
+.kg-fill:after{content:"";position:absolute;inset-inline-end:-5px;top:50%;width:11px;height:15px;
+  transform:translateY(-56%);
+  background:radial-gradient(ellipse 62% 62% at 50% 76%,#FFFDF6 0%,#FFF1D0 30%,#EFC97D 62%,#C9A25A 100%);
+  clip-path:polygon(50% 0%,67% 23%,81% 49%,81% 69%,66% 90%,50% 100%,34% 90%,19% 69%,19% 49%,33% 23%);
+  filter:drop-shadow(0 0 5px rgba(240,214,150,.85)) drop-shadow(0 0 12px rgba(233,206,147,.45))}
 #kiahkOverlay .kg-candle{position:relative;z-index:2;flex:1 1 0;height:30px;padding:0;font-size:0;line-height:0;
   background:none;border:0;border-radius:6px}
 #kiahkOverlay .kg-candle:focus-visible{outline:1px solid #E9CE93;outline-offset:2px}
@@ -87,9 +88,12 @@ html[dir="ltr"] #kiahkOverlay{direction:ltr}
   box-shadow:0 10px 30px rgba(23,25,24,.06)!important}
 html[dir="ltr"] #kiahkCard.kg-tilewrap{background-position:left 18px center!important}
 #kiahkCard.kg-tilewrap>*{display:none!important}
-#kiahkCard.kg-tilewrap::after{content:attr(data-cap);display:block;position:static;width:auto;max-width:none;
+#kiahkCard.kg-tilewrap::before{content:attr(data-cap1);display:block;position:static;width:auto;max-width:none;
+  text-align:start;font-family:'IBM Plex Sans Arabic','Alexandria',sans-serif;
+  font-size:12px;letter-spacing:.05em;line-height:1.6;color:#8A6A31;margin:0 0 3px}
+#kiahkCard.kg-tilewrap::after{content:attr(data-cap2);display:block;position:static;width:auto;max-width:none;
   white-space:pre-line;text-align:start;font-family:'IBM Plex Sans Arabic','Alexandria',sans-serif;
-  font-size:13px;line-height:1.7;color:#6B6355}
+  font-size:15px;line-height:1.6;font-weight:500;color:#2A2A26}
 #kiahkCard.kg-tilewrap:focus-visible{outline:2px solid #C9A25A;outline-offset:3px}
 
 /* ---------- the only chrome: close, one caption line, one action ---------- */
