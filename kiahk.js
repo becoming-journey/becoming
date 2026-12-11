@@ -346,6 +346,10 @@
     if (c) { e.preventDefault(); open(); }
   });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
+  /* deep link: opening the site with #kiahk goes straight into the garden */
+  function deepLink() { if ((location.hash || '').toLowerCase().indexOf('kiahk') > -1) open(); }
+  window.addEventListener('hashchange', deepLink);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', deepLink); else setTimeout(deepLink, 400);
 
   window.KIAHK_UI = { open: open, close: close, openNight: openNight };
 })();
