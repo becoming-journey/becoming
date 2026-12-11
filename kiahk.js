@@ -188,7 +188,7 @@
       for (var side = 0; side < 2; side++) {
         var n = i * 2 + side + 1;
         var x = p.cx + (side === 0 ? -p.hw : p.hw);
-        html += '<button class="kg-candle" type="button" data-n="' + n + '" style="left:' + x.toFixed(2) + '%;top:' + p.cy.toFixed(2) + '%;--sc:' + p.sc.toFixed(3) + ';z-index:' + Math.round(120 - p.cy) + '" aria-label="' + t('candle') + ' ' + f(n) + '">' +
+        html += '<button class="kg-candle" type="button" data-n="' + n + '" data-px="' + x.toFixed(2) + '" data-py="' + p.cy.toFixed(2) + '" style="left:' + x.toFixed(2) + '%;top:' + p.cy.toFixed(2) + '%;--sc:' + p.sc.toFixed(3) + ';z-index:' + Math.round(120 - p.cy) + '" aria-label="' + t('candle') + ' ' + f(n) + '">' +
           '<span class="dot"></span></button>';
       }
     }
@@ -214,8 +214,10 @@
        drifts to the middle of the screen so the last night lands centred */
     var ax = cw / 2 - W / 2 + sx + 0.655 * W;
     var ay = ch / 2 - H / 2 + sy + 0.455 * H;
-    ph.style.setProperty('--kgcx', ((cw / 2 - ax) * p).toFixed(1) + 'px');
-    ph.style.setProperty('--kgcy', ((ch * 0.44 - ay) * Math.pow(p, 2.2)).toFixed(1) + 'px');
+    var panX = (cw / 2 - ax) * p;
+    var panY = (ch * 0.44 - ay) * Math.pow(p, 2.2);
+    ph.style.setProperty('--kgcx', panX.toFixed(1) + 'px');
+    ph.style.setProperty('--kgcy', panY.toFixed(1) + 'px');
     /* slow for the first half of the season, then it closes the last few nights:
        night 15 reads about half the screen, the icon only fills the frame at the end */
     var grow = 1 + Math.pow(p, 1.05) * 1.18;    /* icon, on screen, 1 -> 2.18 */
@@ -223,6 +225,22 @@
     ph.style.setProperty('--kgz', world.toFixed(3));
     var ni = ph.querySelector('.kg-niche');
     if (ni) ni.style.setProperty('--kgzI', (grow / world).toFixed(3));
+    /* the candles stand on the stone path inside her photograph, so they have to move
+       with it: same origin (the arch), same pan, same zoom, or the line of light walks
+       off the path as the camera closes in */
+    var ring = root.querySelector('.kg-candles');
+    if (ring) {
+      var ox = cw / 2 - W / 2 + 0.655 * W + sx + panX;
+      var oy = ch / 2 - H / 2 + 0.455 * H + sy + panY;
+      for (var ci = 0; ci < ring.children.length; ci++) {
+        var cb = ring.children[ci];
+        var px = parseFloat(cb.getAttribute('data-px')) / 100;
+        var py = parseFloat(cb.getAttribute('data-py')) / 100;
+        if (isNaN(px) || isNaN(py)) continue;
+        cb.style.left = (ox + (px - 0.655) * W * world).toFixed(1) + 'px';
+        cb.style.top = (oy + (py - 0.455) * H * world).toFixed(1) + 'px';
+      }
+    }
     var cap = root.querySelector('#kgCap');
     if (cap && ni) {
       var r = ni.getBoundingClientRect();
