@@ -197,8 +197,8 @@ html[dir="ltr"] #kiahkCard.kg-tilewrap{background-position:left 18px center!impo
 /* ---------- the last light: the season closing ---------- */
 .kg-last{position:absolute;inset:0;z-index:21;display:none;align-items:center;justify-content:center;
   padding:30px 22px calc(30px + env(safe-area-inset-bottom));overflow:auto;
-  background:radial-gradient(92% 72% at 50% 26%,rgba(12,24,44,.94),rgba(3,7,14,.985) 70%);
-  -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+  background:radial-gradient(92% 72% at 50% 24%,rgba(12,24,44,.62),rgba(3,7,14,.90) 72%);
+  -webkit-backdrop-filter:blur(2px) saturate(1.05);backdrop-filter:blur(2px) saturate(1.05)}
 .kg-last.on{display:flex}
 .kg-last-in{max-width:430px;text-align:center}
 .kg-last-kicker{font-size:11px;letter-spacing:2.4px;color:#E9CE93}
