@@ -110,7 +110,7 @@ html[dir="ltr"] #kiahkOverlay{direction:ltr}
 .kg-lockmsg b{color:#fdf4e2;font-size:14px}
 
 @media(max-width:520px){
-  .kg-photo{width:max(120vw,152vh);top:48%}
+  .kg-photo{width:max(134vw,158vh);top:48%}
   .kg-niche{width:11%}
   .kg-ring{width:52%;top:77%}
 }
