@@ -197,8 +197,14 @@ html[dir="ltr"] #kiahkCard.kg-tilewrap{background-position:left 18px center!impo
 /* ---------- the last light: the season closing ---------- */
 .kg-last{position:absolute;inset:0;z-index:21;display:none;align-items:center;justify-content:center;
   padding:30px 22px calc(30px + env(safe-area-inset-bottom));overflow:auto;
-  background:radial-gradient(92% 72% at 50% 24%,rgba(12,24,44,.62),rgba(3,7,14,.90) 72%);
-  -webkit-backdrop-filter:blur(2px) saturate(1.05);backdrop-filter:blur(2px) saturate(1.05)}
+  background:radial-gradient(96% 76% at 50% 22%,rgba(10,20,38,.90),rgba(3,7,14,.975) 74%);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.kg-last-sky{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(78% 52% at 50% 10%,rgba(34,58,96,.55),rgba(14,26,48,.18) 58%,transparent 78%)}
+.kg-last-sky i{position:absolute;border-radius:50%;background:#eef4ff;box-shadow:0 0 7px 1px rgba(198,220,255,.55);
+  animation:kgtwinkle 5s ease-in-out infinite}
+@keyframes kgtwinkle{0%,100%{opacity:.35}50%{opacity:.85}}
+.kg-last-in{position:relative;z-index:2}
 .kg-last.on{display:flex}
 .kg-last-in{max-width:430px;text-align:center}
 .kg-last-kicker{font-size:11px;letter-spacing:2.4px;color:#E9CE93}

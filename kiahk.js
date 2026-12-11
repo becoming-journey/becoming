@@ -160,7 +160,8 @@
   }
   /* ---------- the last light: the season closing, not a certificate ---------- */
   function lastHTML() {
-    return '<section class="kg-last" id="kgLast" role="dialog" aria-modal="true" aria-hidden="true"><div class="kg-last-in">' +
+    return '<section class="kg-last" id="kgLast" role="dialog" aria-modal="true" aria-hidden="true">' +
+      '<div class="kg-last-sky" id="kgLastSky" aria-hidden="true"></div><div class="kg-last-in">' +
       '<div class="kg-last-kicker">' + t('lastKicker') + '</div>' +
       '<h2 class="kg-last-title">' + t('lastTitle') + '</h2>' +
       '<p class="kg-last-line">' + t('lastLine') + '</p>' +
@@ -172,6 +173,18 @@
   function showLast() {
     if (!root) return;
     var el = root.querySelector('#kgLast'); if (!el) return;
+    var sky = el.querySelector('#kgLastSky');
+    if (sky && !sky.childNodes.length) {
+      /* the sky she gathered, night by night: one star for each night that opened */
+      var oc = openCount(), html = '';
+      for (var i = 0; i < 110; i++) {
+        var x = (i * 41 % 100) + (i % 7) * 0.5, y = (i * 29 % 74) + (i % 5) * 0.4;
+        var sz = 1 + (i % 4) * 0.6, lit = i < oc * 3;
+        html += '<i style="left:' + x.toFixed(2) + '%;top:' + y.toFixed(2) + '%;width:' + sz + 'px;height:' + sz + 'px;' +
+          'animation-delay:' + ((i % 11) * 0.5).toFixed(1) + 's;opacity:' + (lit ? (0.45 + (i % 4) * 0.13).toFixed(2) : '0.08') + '"></i>';
+      }
+      sky.innerHTML = html;
+    }
     el.classList.add('on'); el.setAttribute('aria-hidden', 'false');
   }
   function hideLast() {
