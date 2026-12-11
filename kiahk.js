@@ -391,18 +391,13 @@
     var card = document.getElementById('kiahkCard');
     if (!card || card.dataset.kgDoor) return;
     card.dataset.kgDoor = '1';
-    /* the tile takes the card's place; the countdown card itself stays in the page,
-       hidden, so the site's own countdown code keeps working */
-    var oc = openCount();
-    var row = document.createElement('div');
-    row.className = 'kg-tile-row';
-    row.innerHTML = '<button class="kg-tile" type="button" aria-label="' + t('enter') + '">' +
-      '<img src="icon-mosaic.jpg" alt="" decoding="async"><span class="kg-tile-w">كيهك</span></button>' +
-      '<div class="kg-tile-cap">' + t('season') + '<b>' +
-      (oc ? t('tonight') + ' ' + f(oc) + ' / ' + f(LAST) : esc(dateStr(unlockAt(1)))) + '</b></div>';
-    card.parentNode.insertBefore(row, card);
+    /* The countdown card becomes the tile: its contents are hidden by CSS and the card
+       itself carries the mosaic. That survives the site re-rendering the card's insides. */
     card.classList.add('kg-tilewrap');
-    row.querySelector('.kg-tile').addEventListener('click', function () { open(); });
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-label', t('enter'));
+    card.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
   }
   function watch() {
     decorate();

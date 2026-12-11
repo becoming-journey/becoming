@@ -84,16 +84,15 @@ html[dir="ltr"] #kiahkOverlay{direction:ltr}
 #kiahkOverlay.kg-intro .kg-edge{animation:kglamp .95s ease-out both}
 
 /* ---------- the tile that opens the season ---------- */
-#kiahkCard.kg-tilewrap{display:none!important}
-.kg-tile{position:relative;width:88px;height:88px;border-radius:22px;overflow:hidden;padding:0;display:block;flex:0 0 auto;
-  background:#0b1526;box-shadow:0 10px 24px rgba(8,16,30,.26),0 0 0 1px rgba(196,150,70,.55)}
-.kg-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.kg-tile:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,10,20,0) 44%,rgba(4,10,20,.84) 100%)}
-.kg-tile-w{position:absolute;left:0;right:0;bottom:7px;z-index:2;text-align:center;font-size:15px;font-weight:600;color:#f6d99a;letter-spacing:1px;text-shadow:0 2px 8px rgba(0,0,0,.7)}
-.kg-tile-row{display:flex;align-items:center;gap:12px;margin:14px 0 8px}
-.kg-tile-cap{font-size:12px;line-height:1.9;color:var(--muted,#7b8794)}
-.kg-tile-cap b{display:block;font-size:14px;color:var(--ink,#1c2733);font-weight:600}
-.kg-tile:focus-visible{outline:2px solid #d4a654;outline-offset:3px}
+#kiahkCard.kg-tilewrap{width:88px;height:88px;border-radius:22px;overflow:hidden;padding:0!important;margin:16px 0 12px!important;
+  border:0!important;display:block;position:relative;cursor:pointer;
+  background:#0b1526 url("icon-mosaic.jpg") center 32%/cover no-repeat!important;
+  box-shadow:0 10px 24px rgba(8,16,30,.26),0 0 0 1px rgba(196,150,70,.55)!important}
+#kiahkCard.kg-tilewrap>*{display:none!important}
+#kiahkCard.kg-tilewrap::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,10,20,0) 42%,rgba(4,10,20,.86) 100%)}
+#kiahkCard.kg-tilewrap::after{content:"كيهك";position:absolute;left:0;right:0;bottom:7px;text-align:center;
+  font-size:15px;font-weight:600;color:#f6d99a;letter-spacing:1px;text-shadow:0 2px 8px rgba(0,0,0,.75)}
+#kiahkCard.kg-tilewrap:focus-visible{outline:2px solid #d4a654;outline-offset:3px}
 
 /* ---------- hud ---------- */
 .kg-hud{position:absolute;top:0;left:0;right:0;padding:16px 18px 26px;text-align:center;pointer-events:none;background:linear-gradient(180deg,rgba(4,9,17,.72),rgba(4,9,17,0))}
