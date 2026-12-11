@@ -77,17 +77,19 @@ html[dir="ltr"] #kiahkOverlay{direction:ltr}
 .kg-edge.e2{left:0;top:34%;width:27%;height:21%}
 #kiahkOverlay.kg-intro .kg-edge{animation:kglamp .95s ease-out both}
 
-/* ---------- the tile that opens the season ---------- */
-#kiahkCard.kg-tilewrap{width:88px;height:88px;border-radius:22px;overflow:visible;padding:0!important;margin:16px 0 62px!important;
-  border:0!important;display:block;position:relative;cursor:pointer;
-  background:#0b1526 url("icon-mosaic.jpg") center 32%/cover no-repeat!important;
-  box-shadow:0 10px 24px rgba(8,16,30,.26),0 0 0 1px rgba(196,150,70,.55)!important}
+/* ---------- the tile that opens the season: a card in the page column ---------- */
+#kiahkCard.kg-tilewrap{position:relative;width:auto!important;height:auto!important;min-height:96px;
+  border-radius:16px!important;margin:0 0 16px!important;padding:18px 18px 18px 18px!important;
+  padding-inline-start:100px!important;border:1px solid var(--hair,#D7CCBA)!important;
+  display:flex;flex-direction:column;justify-content:center;cursor:pointer;
+  background:#F8F5EE url("icon-mosaic.jpg") no-repeat right 18px center/64px 64px!important;
+  box-shadow:0 10px 30px rgba(23,25,24,.06)!important}
+html[dir="ltr"] #kiahkCard.kg-tilewrap{background-position:left 18px center!important}
 #kiahkCard.kg-tilewrap>*{display:none!important}
-#kiahkCard.kg-tilewrap::before{content:"";position:absolute;inset:0;border-radius:22px;z-index:1;
-  background:linear-gradient(180deg,rgba(4,10,20,0) 40%,rgba(4,10,20,.88) 100%)}
-#kiahkCard.kg-tilewrap::after{content:attr(data-cap);position:absolute;top:calc(100% + 6px);inset-inline-start:0;width:max-content;max-width:240px;
-  text-align:start;white-space:pre-line;font-size:11px;line-height:1.5;color:var(--muted,#7b8794)}
-#kiahkCard.kg-tilewrap:focus-visible{outline:2px solid #d4a654;outline-offset:3px}
+#kiahkCard.kg-tilewrap::after{content:attr(data-cap);display:block;position:static;width:auto;max-width:none;
+  white-space:pre-line;text-align:start;font-family:'IBM Plex Sans Arabic','Alexandria',sans-serif;
+  font-size:13px;line-height:1.7;color:#6B6355}
+#kiahkCard.kg-tilewrap:focus-visible{outline:2px solid #C9A25A;outline-offset:3px}
 
 /* ---------- the only chrome: close, one caption line, one action ---------- */
 .kg-hud{position:absolute;top:0;left:0;right:0;padding:14px 16px;pointer-events:none;z-index:12}
