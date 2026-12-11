@@ -165,7 +165,7 @@
   var PAIRS = 15;
   /* The candles follow the stone path: a curve from the bottom centre of the image,
      bending right and narrowing as it climbs to the arch. t=0 nearest, t=1 at the arch. */
-  var P0 = [63, 78], P1 = [63.5, 70], P2 = [65.5, 62];
+  var P0 = [63, 80], P1 = [63.5, 70], P2 = [65.5, 61];
   function pathPoint(t) {
     var u = 1 - t;
     return {
@@ -237,6 +237,15 @@
     var ton = root.querySelector('#kgTonight');
     if (oc >= 1) { ton.style.display = ''; ton.innerHTML = t('tonight') + ' · ' + f(oc); }
     else { ton.style.display = 'none'; }
+    /* the candle line has to fit the path however many nights are lit: two candles are
+       big and warm, twenty-nine become a fine line of small flames walking up to her */
+    var lit = Math.min(oc, LAST);
+    var pairs = Math.max(1, Math.ceil(lit / 2));
+    var ph = root.querySelector('.kg-photo');
+    var pathPx = (ph ? ph.offsetHeight : 680) * 0.19;
+    var spacing = pairs > 1 ? pathPx / (pairs - 1) : 999;
+    var fit = Math.max(0.16, Math.min(1, spacing / 56));
+    ringEl.style.setProperty('--kgfit', fit.toFixed(3));
     var stars = root.querySelectorAll('#kgStars i');
     stars.forEach(function (s, i) { s.classList.toggle('on', i < oc); });
     /* how far along the path she is: night 1 = start, the last night = the icon fills the view */
