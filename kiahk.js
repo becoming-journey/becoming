@@ -121,7 +121,7 @@
     buildFlies(); buildRing();
     function fitScene() {
       var ph = root.querySelector('.kg-photo'); if (!ph) return;
-      var portrait = window.innerHeight > window.innerWidth;
+      var portrait = root.clientHeight > root.clientWidth;
       if (portrait) {
         /* centre the niche, and lift the framing so the icon sits in the upper third
            and the front candles land near the bottom edge */
@@ -133,6 +133,7 @@
       }
     }
     fitScene(); window.addEventListener('resize', fitScene);
+    root._fitScene = fitScene;
     if (!reduce) parallax();
   }
 
@@ -241,6 +242,7 @@
     root.classList.add('on');
     root.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    if (root._fitScene) root._fitScene();
     await loadRows(); paint();
     if (typeof user !== 'undefined' && !user) { /* guest: still enters, journal asks for sign-in */ }
   }
