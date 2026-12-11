@@ -122,7 +122,7 @@
         '<div class="kg-edge e2" style="animation-delay:.95s"></div>' +
       '</div>' +
       '<div class="kg-hud"><button class="kg-close" id="kgClose" type="button" aria-label="' + t('close') + '">✕</button></div>' +
-      '<div class="kg-cap" id="kgCap"><span class="kg-night" id="kgNightName"></span><span class="kg-chip" id="kgChip"></span></div>' +
+      '<div class="kg-cap" id="kgCap"><span class="kg-nightname" id="kgNightName"></span><span class="kg-chip" id="kgChip"></span></div>' +
       '<div class="kg-foot"><button class="kg-tonight" id="kgTonight" type="button"></button></div>' +
       '<section class="kg-night" id="kgNight" role="dialog" aria-modal="true" aria-hidden="true"><div class="kg-sheet" id="kgSheet"></div></section>';
     document.body.appendChild(root);

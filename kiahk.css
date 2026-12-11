@@ -95,7 +95,7 @@ html[dir="ltr"] #kiahkCard.kg-tilewrap{background-position:left 18px center!impo
 .kg-hud{position:absolute;top:0;left:0;right:0;padding:14px 16px;pointer-events:none;z-index:12}
 .kg-cap{position:absolute;left:0;right:0;text-align:center;z-index:12;pointer-events:none;
   display:flex;align-items:center;justify-content:center;gap:10px;padding:0 24px}
-.kg-cap .kg-night{font-family:'Amiri','Noto Naskh Arabic',serif;font-size:26px;line-height:1.4;
+.kg-cap .kg-nightname{font-family:'Amiri','Noto Naskh Arabic',serif;font-size:26px;line-height:1.4;
   color:#F8F5EE;text-shadow:0 2px 18px rgba(0,0,0,.75)}
 .kg-cap .kg-chip{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:12px;line-height:1;
   padding:6px 10px;border-radius:8px;color:#20180b;background:linear-gradient(180deg,#E9CE93,#C9A25A);
