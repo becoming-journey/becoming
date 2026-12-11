@@ -28,12 +28,12 @@ html[dir="ltr"] #kiahkOverlay{direction:ltr}
 
 /* ---------- candles on the path ---------- */
 .kg-candles{position:absolute;inset:0;z-index:4;transform:translate3d(var(--kgx,0),var(--kgy,0),0)}
-.kg-candle{position:absolute;width:3.2em;height:7em;padding:0;font-size:5.6px;line-height:0;
+.kg-candle{position:absolute;width:3.2em;height:7em;padding:0;font-size:7px;line-height:0;
   transform:translate(-50%,-100%) scale(var(--sc,1));transform-origin:50% 100%;transition:opacity .5s}
-.kg-candle .wax{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:1.15em;height:3.3em;border-radius:3px 3px 1px 1px;
+.kg-candle .wax{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:1.5em;height:3.1em;border-radius:3px 3px 1px 1px;
   background:linear-gradient(180deg,#fdf4e0 0%,#f3e3c2 46%,#d8c39a 84%,#bda780 100%);
   box-shadow:inset 0 .45em .25em -.1em rgba(150,125,85,.55),0 1px 3px rgba(0,0,0,.45)}
-.kg-candle .flame{position:absolute;left:50%;bottom:3.25em;transform:translateX(-50%);width:0.95em;height:1.7em;
+.kg-candle .flame{position:absolute;left:50%;bottom:3.05em;transform:translateX(-50%);width:0.95em;height:1.7em;
   border-radius:50% 50% 46% 46%/64% 64% 36% 36%;opacity:0;transition:opacity .5s;
   background:radial-gradient(circle at 50% 72%,#fffdf3,#ffe6a4 38%,#ffc259 68%,rgba(255,150,50,0) 100%);
   box-shadow:0 0 1.4em .5em rgba(255,196,96,.45)}
