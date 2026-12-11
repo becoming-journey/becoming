@@ -121,7 +121,7 @@
       if (portrait) {
         /* centre the niche, and lift the framing so the icon sits in the upper third
            and the front candles land near the bottom edge */
-        ph.style.setProperty('--kgsx', (-(0.712 - 0.5) * ph.offsetWidth).toFixed(0) + 'px');
+        ph.style.setProperty('--kgsx', (-(0.734 - 0.5) * ph.offsetWidth).toFixed(0) + 'px');
         ph.style.setProperty('--kgsy', (-(0.585 - 0.40) * ph.offsetHeight).toFixed(0) + 'px');
       } else {
         ph.style.setProperty('--kgsx', '0px');
@@ -151,7 +151,7 @@
   var PAIRS = 15;
   function pathPoint(t) {
     return {
-      cx: 48 + (65 - 48) * t,
+      cx: 48 + (68 - 48) * t,
       cy: 88 + (74 - 88) * t,
       hw: 7.2 + (2.0 - 7.2) * t,
       sc: 0.95 + (0.30 - 0.95) * t
