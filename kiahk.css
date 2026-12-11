@@ -9,9 +9,9 @@ html[dir="ltr"] #kiahkOverlay{direction:ltr}
 /* ---------- scene ---------- */
 .kg-scene{position:absolute;inset:0;overflow:hidden;background:#050b16}
 .kg-photo{position:absolute;left:50%;top:50%;width:max(100vw,148vh);aspect-ratio:1290/860;
-  transform:translate(-50%,-50%) translate3d(var(--kgx,0),var(--kgy,0),0);will-change:transform}
+  transform:translate(calc(-50% + var(--kgsx,0px)),-50%) translate3d(var(--kgx,0),var(--kgy,0),0);will-change:transform}
 .kg-photo>img{width:100%;height:100%;object-fit:cover;display:block}
-.kg-niche{position:absolute;left:71.2%;top:55.5%;width:9%;transform:translate(-50%,-50%) translate3d(var(--kgx,0),var(--kgy,0),0);display:grid;place-items:center;z-index:3}
+.kg-niche{position:absolute;left:71.2%;top:58.5%;width:8%;transform:translate(-50%,-50%) translate3d(var(--kgx,0),var(--kgy,0),0);display:grid;place-items:center;z-index:3}
 .kg-niche img{position:relative;width:100%;display:block;border-radius:4px 4px 2px 2px;
   filter:sepia(.34) saturate(1.1) contrast(1.05) brightness(1.06);
   box-shadow:0 0 0 1px rgba(226,182,96,.5),0 0 0 5px rgba(16,26,40,.85),0 0 0 6px rgba(226,182,96,.28),0 14px 34px rgba(0,0,0,.55)}
@@ -26,22 +26,31 @@ html[dir="ltr"] #kiahkOverlay{direction:ltr}
 @keyframes kgfly{0%,100%{transform:translate(0,0);opacity:.35}50%{transform:translate(10px,-16px);opacity:.85}}
 .kg-vignette{position:absolute;inset:0;pointer-events:none;z-index:5;background:radial-gradient(78% 64% at 50% 46%,transparent 42%,rgba(3,7,14,.5) 84%,rgba(3,7,14,.82) 100%)}
 
-/* ---------- candles ---------- */
-.kg-candle{position:absolute;width:1.4em;height:3.6em;margin:-3.3em 0 0 -0.7em;padding:0;display:block;transition:opacity .4s,transform .4s;z-index:4}
-.kg-candle .wax{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:0.9em;height:2.2em;border-radius:3px 3px 1px 1px;
-  background:linear-gradient(180deg,#f3e6c8,#cbb488 62%,#9c8558);box-shadow:0 2px 5px rgba(0,0,0,.45)}
-.kg-candle .flame{position:absolute;left:50%;bottom:2.1em;transform:translateX(-50%);width:0.75em;height:1.15em;border-radius:50% 50% 46% 46%/62% 62% 38% 38%;
-  background:radial-gradient(circle at 50% 68%,#fff8e0,#ffd479 42%,#f39b2e 78%,rgba(243,155,46,0) 100%);opacity:0;transition:opacity .5s;
-  box-shadow:0 0 12px 5px rgba(255,190,90,.42)}
-.kg-candle.on .flame{opacity:1;animation:kgflame 2.6s ease-in-out infinite alternate}
-@keyframes kgflame{from{transform:translateX(-50%) scaleY(.94) }to{transform:translateX(-50%) scaleY(1.08)}}
-.kg-candle.locked{opacity:.5}
-.kg-candle.locked .wax{background:linear-gradient(180deg,#b9a887,#8c7c5f)}
-.kg-candle.done .wax{box-shadow:0 0 0 1px rgba(212,166,84,.7),0 2px 8px rgba(255,200,110,.35)}
-.kg-candle.on{transform:scale(1.18)}
-.kg-candle.on .wax{box-shadow:0 0 0 1px rgba(255,214,140,.85),0 0 18px 4px rgba(255,190,90,.35)}
-.kg-candle.on .flame{width:0.95em;height:1.45em;bottom:2.15em;box-shadow:0 0 22px 9px rgba(255,190,90,.55)}
-.kg-candle:focus-visible{outline:2px solid #ffd479;outline-offset:3px;border-radius:6px}
+/* ---------- candles on the path ---------- */
+.kg-candles{position:absolute;inset:0;z-index:4;transform:translate3d(var(--kgx,0),var(--kgy,0),0)}
+.kg-candle{position:absolute;width:3.2em;height:7em;padding:0;font-size:7px;line-height:0;
+  transform:translate(-50%,-100%) scale(var(--sc,1));transform-origin:50% 100%;transition:opacity .5s}
+.kg-candle .wax{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:1.15em;height:3.3em;border-radius:3px 3px 1px 1px;
+  background:linear-gradient(180deg,#fdf4e0 0%,#f3e3c2 46%,#d8c39a 84%,#bda780 100%);
+  box-shadow:inset 0 .45em .25em -.1em rgba(150,125,85,.55),0 1px 3px rgba(0,0,0,.45)}
+.kg-candle .flame{position:absolute;left:50%;bottom:3.25em;transform:translateX(-50%);width:0.95em;height:1.7em;
+  border-radius:50% 50% 46% 46%/64% 64% 36% 36%;opacity:0;transition:opacity .5s;
+  background:radial-gradient(circle at 50% 72%,#fffdf3,#ffe6a4 38%,#ffc259 68%,rgba(255,150,50,0) 100%);
+  box-shadow:0 0 1.4em .5em rgba(255,196,96,.45)}
+.kg-candle .pool{position:absolute;left:50%;bottom:-.5em;transform:translateX(-50%);width:5.4em;height:1.7em;border-radius:50%;
+  opacity:0;transition:opacity .6s;background:radial-gradient(ellipse at center,rgba(255,196,110,.42),rgba(255,180,90,.14) 52%,transparent 72%)}
+.kg-candle.on .flame{opacity:1;animation:kgflame 2.8s ease-in-out infinite alternate}
+.kg-candle.on .pool{opacity:.5}
+.kg-candle.on .wax{box-shadow:inset 0 .45em .25em -.1em rgba(150,125,85,.45),0 0 1.1em .3em rgba(255,190,100,.30)}
+.kg-candle.now{transform:translate(-50%,-100%) scale(calc(var(--sc,1) * 1.16))}
+.kg-candle.now .flame{width:1.15em;height:2em;box-shadow:0 0 2em .8em rgba(255,196,96,.55)}
+.kg-candle.now .pool{opacity:.75;width:6.4em;height:2em}
+.kg-candle.locked{opacity:.62}
+.kg-candle.locked .wax{background:linear-gradient(180deg,#cfc3a8 0%,#b3a488 55%,#8d8069 100%);box-shadow:inset 0 .45em .25em -.1em rgba(90,80,60,.4),0 1px 2px rgba(0,0,0,.35)}
+.kg-candle.done .wax{box-shadow:inset 0 .45em .25em -.1em rgba(150,125,85,.4),0 0 0 1px rgba(226,182,96,.55),0 0 1.2em .3em rgba(255,190,100,.35)}
+@keyframes kgflame{from{transform:translateX(-50%) scaleY(.94)}to{transform:translateX(-50%) scaleY(1.06)}}
+.kg-candle:focus-visible{outline:2px solid #ffd479;outline-offset:3px;border-radius:4px}
+@media(max-width:520px){.kg-candle{font-size:6px}}
 
 /* ---------- hud ---------- */
 .kg-hud{position:absolute;top:0;left:0;right:0;padding:16px 18px 26px;text-align:center;pointer-events:none;background:linear-gradient(180deg,rgba(4,9,17,.72),rgba(4,9,17,0))}

@@ -85,7 +85,7 @@
   function photoScene() {
     return '<div class="kg-photo" data-d="10"><img src="garden.jpg" alt="" decoding="async"></div>' +
       '<div class="kg-niche" data-d="26"><span class="kg-glow"></span><img src="icon-mary.jpg" alt="" decoding="async"></div>' +
-      '<div class="kg-ring" id="kgRing" data-d="34"></div>' +
+      '<div class="kg-candles" id="kgRing" data-d="34"></div>' +
       '<div class="kg-flies" id="kgFlies" data-d="44"></div>' +
       '<div class="kg-vignette"></div>';
   }
@@ -115,8 +115,12 @@
     root.querySelector('#kgNight').addEventListener('click', function (e) { if (e.target.id === 'kgNight') closeNight(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { if (cur) closeNight(); else close(); } });
     buildFlies(); buildRing();
-    function sizeRing() { var w = ringEl.offsetWidth || 300; ringEl.style.fontSize = Math.max(6, Math.min(13, w / 34)).toFixed(1) + 'px'; }
-    sizeRing(); window.addEventListener('resize', sizeRing);
+    function fitScene() {
+      var ph = root.querySelector('.kg-photo'); if (!ph) return;
+      var portrait = window.innerHeight > window.innerWidth;
+      ph.style.setProperty('--kgsx', portrait ? (-0.16 * ph.offsetWidth).toFixed(0) + 'px' : '0px');
+    }
+    fitScene(); window.addEventListener('resize', fitScene);
     if (!reduce) parallax();
   }
 
@@ -135,13 +139,26 @@
     w.innerHTML = html;
   }
 
+  /* Candles stand on the edges of the stone path, two by two, receding toward the arch. */
+  var PAIRS = 15;
+  function pathPoint(t) {
+    return {
+      cx: 45.5 + (66.5 - 45.5) * t,
+      cy: 97 + (72.5 - 97) * t,
+      hw: 6.4 + (1.7 - 6.4) * t,
+      sc: 1 + (0.40 - 1) * t
+    };
+  }
   function buildRing() {
-    var html = '', total = 30;
-    for (var i = 0; i < total; i++) {
-      var a = (-90 + (360 / total) * i) * Math.PI / 180;
-      var x = 50 + Math.cos(a) * 47, y = 50 + Math.sin(a) * 43;
-      var n = i + 1;
-      html += '<button class="kg-candle" type="button" data-n="' + n + '" style="left:' + x.toFixed(2) + '%;top:' + y.toFixed(2) + '%" aria-label="' + t('candle') + ' ' + f(n) + '"><span class="wax"></span><span class="flame"></span></button>';
+    var html = '';
+    for (var i = 0; i < PAIRS; i++) {
+      var p = pathPoint(i / (PAIRS - 1));
+      for (var side = 0; side < 2; side++) {
+        var n = i * 2 + side + 1;
+        var x = p.cx + (side === 0 ? -p.hw : p.hw);
+        html += '<button class="kg-candle" type="button" data-n="' + n + '" style="left:' + x.toFixed(2) + '%;top:' + p.cy.toFixed(2) + '%;--sc:' + p.sc.toFixed(3) + ';z-index:' + Math.round(120 - p.cy) + '" aria-label="' + t('candle') + ' ' + f(n) + '">' +
+          '<span class="pool"></span><span class="wax"></span><span class="flame"></span></button>';
+      }
     }
     ringEl.innerHTML = html;
     ringEl.addEventListener('click', function (e) {
@@ -158,6 +175,7 @@
       var n = +b.getAttribute('data-n');
       var lit = n <= oc && (n <= LAST);
       b.classList.toggle('on', lit);
+      b.classList.toggle('now', lit && n === oc);
       b.classList.toggle('locked', !lit);
       b.classList.toggle('done', !!(rows[n] && rows[n].answer));
       b.setAttribute('aria-label', t('candle') + ' ' + f(n) + (lit ? '' : ' — ' + t('locked')));
