@@ -403,8 +403,11 @@
     decorate();
     /* the site builds its countdown card at different moments (first paint, after the
        dashboard opens, after a repaint), so watch the whole document and re-check */
+    var lastDec = 0;
     if (window.MutationObserver) {
-      new MutationObserver(function () { decorate(); }).observe(document.body, { childList: true, subtree: true });
+      new MutationObserver(function () {
+        var n = Date.now(); if (n - lastDec < 400) return; lastDec = n; decorate();
+      }).observe(document.body, { childList: true, subtree: true });
     }
     [400, 1200, 3000, 8000].forEach(function (ms) { setTimeout(decorate, ms); });
   }
