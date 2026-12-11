@@ -17,7 +17,7 @@
   var S = {
     ar: {
       brand: 'BECOMING · كيهك', kicker: 'تجربة موسمية', season: 'كيهك ١٧٤٣',
-      enter: 'ادخل الليلة', tonight: 'ليلة النهارده', close: 'إغلاق', back: 'رجوع',
+      enter: 'ادخل الليلة', tonight: 'ليلة النهارده', close: 'إغلاق', back: 'رجوع', of: 'من',
       lit: 'نور', locked: 'مقفولة', opens: 'تفتح', candle: 'شمعة الليلة',
       listen: '٠١ — اسمع', discover: '٠٢ — اكتشف', reflect: '٠٣ — تأمّل', live: '٠٤ — عيش',
       quiet: 'لحظتك الهادية', quietHint: 'قبل ما تمشي، خد لحظة سكون. الإجابة بتتحفظ في يومياتك الخاصة، ومحدش بيشوفها غيرك.',
@@ -30,7 +30,7 @@
     },
     en: {
       brand: 'BECOMING · KIAHK', kicker: 'A seasonal experience', season: 'KIAHK 1743',
-      enter: 'Enter the night', tonight: "Tonight's night", close: 'Close', back: 'Back',
+      enter: 'Enter the night', tonight: "Tonight's night", close: 'Close', back: 'Back', of: 'of',
       lit: 'lit', locked: 'locked', opens: 'opens', candle: 'night candle',
       listen: '01 — LISTEN', discover: '02 — DISCOVER', reflect: '03 — REFLECT', live: '04 — LIVE',
       quiet: 'Your quiet moment', quietHint: 'Before you leave, take one quiet moment. Your answer is saved in your private journal, and nobody else can read it.',
@@ -43,7 +43,7 @@
     },
     fr: {
       brand: 'BECOMING · KIAHK', kicker: 'Une expérience de saison', season: 'KIAHK 1743',
-      enter: 'Entrer dans la nuit', tonight: 'La nuit de ce soir', close: 'Fermer', back: 'Retour',
+      enter: 'Entrer dans la nuit', tonight: 'La nuit de ce soir', close: 'Fermer', back: 'Retour', of: 'sur',
       lit: 'allumée', locked: 'fermée', opens: 'ouvre', candle: 'bougie de la nuit',
       listen: '01 — ÉCOUTER', discover: '02 — DÉCOUVRIR', reflect: '03 — RÉFLÉCHIR', live: '04 — VIVRE',
       quiet: 'Ton moment de silence', quietHint: "Avant de partir, prends un moment de silence. Ta réponse est enregistrée dans ton journal privé, et personne d'autre ne peut la lire.",
@@ -246,7 +246,7 @@
     });
     var nm = root.querySelector('#kgNightName'), chip = root.querySelector('#kgChip');
     if (nm) nm.textContent = oc >= 1 ? nightWord(oc) : t('before');
-    if (chip) chip.textContent = oc >= 1 ? (f(oc) + ' / ' + f(LAST)) : '';
+    if (chip) chip.textContent = oc >= 1 ? (f(oc) + ' ' + t('of') + ' ' + f(LAST)) : '';
     var ton = root.querySelector('#kgTonight');
     if (ton) ton.textContent = oc >= 1 ? t('enter') : t('enter');
     /* the candle line has to fit the path however many nights are lit: two candles are

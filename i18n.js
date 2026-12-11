@@ -23,7 +23,7 @@
       b.setAttribute('aria-pressed',l[0]===lang?'true':'false');if(l[0]===lang)b.className='on';
       b.onclick=function(){if(l[0]===lang)return;try{localStorage.setItem(LS,l[0])}catch(e){}location.reload()};
       sw.appendChild(b)});
-    w.appendChild(sw);shell.insertBefore(w,shell.firstChild);
+    w.appendChild(sw);var host=document.querySelector('.top')||shell;host.appendChild(w);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',buildSwitch);else buildSwitch();
 
