@@ -125,7 +125,7 @@
       if (portrait) {
         /* centre the niche, and lift the framing so the icon sits in the upper third
            and the front candles land near the bottom edge */
-        ph.style.setProperty('--kgsx', (-(0.60 - 0.50) * ph.offsetWidth).toFixed(0) + 'px');
+        ph.style.setProperty('--kgsx', (-(0.575 - 0.50) * ph.offsetWidth).toFixed(0) + 'px');
         ph.style.setProperty('--kgsy', (-(0.57 - 0.42) * ph.offsetHeight).toFixed(0) + 'px');
       } else {
         ph.style.setProperty('--kgsx', '0px');
@@ -162,8 +162,8 @@
     return {
       cx: u * u * P0[0] + 2 * u * t * P1[0] + t * t * P2[0],
       cy: u * u * P0[1] + 2 * u * t * P1[1] + t * t * P2[1],
-      hw: 4.6 + (1.4 - 4.6) * t,
-      sc: 0.62 + (0.22 - 0.62) * t
+      hw: 4.2 + (1.2 - 4.2) * t,
+      sc: 0.88 + (0.34 - 0.88) * t
     };
   }
   function buildRing() {
