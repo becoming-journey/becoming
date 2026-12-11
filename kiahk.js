@@ -256,7 +256,7 @@
     var ph = root.querySelector('.kg-photo');
     var pathPx = (ph ? ph.offsetHeight : 680) * 0.19;
     var spacing = pairs > 1 ? pathPx / (pairs - 1) : 999;
-    var fit = Math.max(0.16, Math.min(1, spacing / 56));
+    var fit = Math.max(0.42, Math.min(1, spacing / 44));
     ringEl.style.setProperty('--kgfit', fit.toFixed(3));
     var stars = root.querySelectorAll('#kgStars i');
     stars.forEach(function (s, i) { s.classList.toggle('on', i < oc); });
@@ -284,6 +284,9 @@
     document.body.style.overflow = 'hidden';
     if (root._fitScene) root._fitScene();
     dolly(prog);
+    /* the icon keeps growing for about a second; place the caption again once it has
+       settled, or a small icon early in the season leaves the caption on top of it */
+    setTimeout(function () { if (root && root.classList.contains('on')) dolly(prog); }, 1200);
     playIntro();
     await loadRows(); paint();
     if (typeof user !== 'undefined' && !user) { /* guest: still enters, journal asks for sign-in */ }
