@@ -10,6 +10,8 @@
   var HOUR_UTC = 16;                            /* 18:00 Cairo (UTC+2 in December) */
   var DAY = 86400000;
   var LAST = NIGHTS.length || 29;
+  /* Journal gate: stays false until the two-account isolation test passes. */
+  var JOURNAL_OPEN = false;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var S = {
@@ -286,9 +288,11 @@
       '<section class="kg-sec"><h3>' + t('reflect') + '</h3><p>' + esc(field(d, 'reflection')) + '</p></section>' +
       '<section class="kg-sec"><h3>' + t('live') + '</h3><p>' + esc(field(d, 'act')) + '</p></section>' +
       '<section class="kg-quiet"><h3>' + t('quiet') + '</h3><p class="kg-q">' + esc(field(d, 'question')) + '</p>' +
-      '<p class="kg-hint">' + t('quietHint') + '</p>' +
-      '<textarea id="kgAns" rows="4" placeholder="' + esc(t('answerPh')) + '">' + esc(row.answer || '') + '</textarea>' +
-      '<button class="kg-save" id="kgSave" type="button">' + (row.answer ? t('saved') : t('save')) + '</button>' +
+      '<p class="kg-hint">' + (JOURNAL_OPEN ? t('quietHint') : t('closedHint')) + '</p>' +
+      (JOURNAL_OPEN
+        ? '<textarea id="kgAns" rows="4" placeholder="' + esc(t('answerPh')) + '">' + esc(row.answer || '') + '</textarea>' +
+          '<button class="kg-save" id="kgSave" type="button">' + (row.answer ? t('saved') : t('save')) + '</button>'
+        : '') +
       '<div class="kg-note" id="kgNote"></div></section>' +
       '<nav class="kg-nav">' +
       (prev ? '<button type="button" data-go="' + prev + '">← ' + t('prev') + '</button>' : '<span></span>') +
@@ -298,7 +302,7 @@
     sheetEl.querySelector('.kg-x').onclick = closeNight;
     sheetEl.querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function () { openNight(+b.getAttribute('data-go')); }; });
     var save = sheetEl.querySelector('#kgSave');
-    save.onclick = function () { saveAnswer(n, sheetEl.querySelector('#kgAns').value, save, sheetEl.querySelector('#kgNote')); };
+    if (save) save.onclick = function () { saveAnswer(n, sheetEl.querySelector('#kgAns').value, save, sheetEl.querySelector('#kgNote')); };
     var p = root.querySelector('#kgNight');
     p.classList.add('on'); p.setAttribute('aria-hidden', 'false');
     sheetEl.scrollTop = 0;
