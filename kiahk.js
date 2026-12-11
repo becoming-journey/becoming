@@ -100,7 +100,6 @@
       '<div class="kg-flies" id="kgFlies" data-d="8"></div>' +
       '<div class="kg-stars" id="kgStars"></div>' +
       '<div class="kg-niche" data-d="14"><span class="kg-glow"></span><img src="icon-mosaic.jpg" alt="" decoding="async"></div>' +
-      '<div class="kg-candles" id="kgRing" data-d="18"></div>' +
       '<div class="kg-lamp" style="left:15%;top:21%;width:24%;height:22%;animation-delay:.15s"></div>' +
       '<div class="kg-lamp" style="left:35%;top:30%;width:16%;height:15%;animation-delay:.6s"></div>' +
       '<div class="kg-lamp" style="left:28%;top:40%;width:13%;height:12%;animation-delay:1s"></div>' +
@@ -123,7 +122,7 @@
       '</div>' +
       '<div class="kg-hud"><button class="kg-close" id="kgClose" type="button" aria-label="' + t('close') + '">✕</button></div>' +
       '<div class="kg-cap" id="kgCap"><span class="kg-nightname" id="kgNightName"></span><span class="kg-chip" id="kgChip"></span></div>' +
-      '<div class="kg-foot"><button class="kg-tonight" id="kgTonight" type="button"></button></div>' +
+      '<div class="kg-foot"><div class="kg-row" id="kgRing" role="group"></div><button class="kg-tonight" id="kgTonight" type="button"></button></div>' +
       '<section class="kg-night" id="kgNight" role="dialog" aria-modal="true" aria-hidden="true"><div class="kg-sheet" id="kgSheet"></div></section>';
     document.body.appendChild(root);
     scene = root.querySelector('#kgScene');
@@ -183,14 +182,9 @@
   }
   function buildRing() {
     var html = '';
-    for (var i = 0; i < PAIRS; i++) {
-      var p = pathPoint(Math.pow(i / (PAIRS - 1), 0.62));
-      for (var side = 0; side < 2; side++) {
-        var n = i * 2 + side + 1;
-        var x = p.cx + (side === 0 ? -p.hw : p.hw);
-        html += '<button class="kg-candle" type="button" data-n="' + n + '" data-px="' + x.toFixed(2) + '" data-py="' + p.cy.toFixed(2) + '" style="left:' + x.toFixed(2) + '%;top:' + p.cy.toFixed(2) + '%;--sc:' + p.sc.toFixed(3) + ';z-index:' + Math.round(120 - p.cy) + '" aria-label="' + t('candle') + ' ' + f(n) + '">' +
-          '<span class="dot"></span></button>';
-      }
+    for (var i = 1; i <= LAST; i++) {
+      html += '<button class="kg-candle" type="button" data-n="' + i + '" aria-label="' + t('candle') + ' ' + f(i) + '">' +
+        '<span class="dot"></span></button>';
     }
     ringEl.innerHTML = html;
     ringEl.addEventListener('click', function (e) {
@@ -251,15 +245,6 @@
     if (chip) chip.textContent = oc >= 1 ? (f(oc) + ' ' + t('of') + ' ' + f(LAST)) : '';
     var ton = root.querySelector('#kgTonight');
     if (ton) ton.textContent = oc >= 1 ? t('enter') : t('enter');
-    /* the candle line has to fit the path however many nights are lit: two candles are
-       big and warm, twenty-nine become a fine line of small flames walking up to her */
-    var lit = Math.min(oc, LAST);
-    var pairs = Math.max(1, Math.ceil(lit / 2));
-    var ph = root.querySelector('.kg-photo');
-    var pathPx = (ph ? ph.offsetHeight : 680) * 0.19;
-    var spacing = pairs > 1 ? pathPx / (pairs - 1) : 999;
-    var fit = Math.max(0.42, Math.min(1, spacing / 44));
-    ringEl.style.setProperty('--kgfit', fit.toFixed(3));
     var stars = root.querySelectorAll('#kgStars i');
     stars.forEach(function (s, i) { s.classList.toggle('on', i < oc); });
     /* how far along the path she is: night 1 = start, the last night = the icon fills the view */
