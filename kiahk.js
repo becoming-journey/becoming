@@ -118,7 +118,15 @@
     function fitScene() {
       var ph = root.querySelector('.kg-photo'); if (!ph) return;
       var portrait = window.innerHeight > window.innerWidth;
-      ph.style.setProperty('--kgsx', portrait ? (-0.16 * ph.offsetWidth).toFixed(0) + 'px' : '0px');
+      if (portrait) {
+        /* centre the niche, and lift the framing so the icon sits in the upper third
+           and the front candles land near the bottom edge */
+        ph.style.setProperty('--kgsx', (-(0.712 - 0.5) * ph.offsetWidth).toFixed(0) + 'px');
+        ph.style.setProperty('--kgsy', (-(0.585 - 0.40) * ph.offsetHeight).toFixed(0) + 'px');
+      } else {
+        ph.style.setProperty('--kgsx', '0px');
+        ph.style.setProperty('--kgsy', '0px');
+      }
     }
     fitScene(); window.addEventListener('resize', fitScene);
     if (!reduce) parallax();

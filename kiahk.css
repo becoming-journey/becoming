@@ -9,7 +9,7 @@ html[dir="ltr"] #kiahkOverlay{direction:ltr}
 /* ---------- scene ---------- */
 .kg-scene{position:absolute;inset:0;overflow:hidden;background:#050b16}
 .kg-photo{position:absolute;left:50%;top:50%;width:max(100vw,148vh);aspect-ratio:1290/860;
-  transform:translate(calc(-50% + var(--kgsx,0px)),-50%) translate3d(var(--kgx,0),var(--kgy,0),0);will-change:transform}
+  transform:translate(calc(-50% + var(--kgsx,0px)),calc(-50% + var(--kgsy,0px))) translate3d(var(--kgx,0),var(--kgy,0),0);will-change:transform}
 .kg-photo>img{width:100%;height:100%;object-fit:cover;display:block}
 .kg-niche{position:absolute;left:71.2%;top:58.5%;width:8%;transform:translate(-50%,-50%) translate3d(var(--kgx,0),var(--kgy,0),0);display:grid;place-items:center;z-index:3}
 .kg-niche img{position:relative;width:100%;display:block;border-radius:4px 4px 2px 2px;
@@ -50,7 +50,7 @@ html[dir="ltr"] #kiahkOverlay{direction:ltr}
 .kg-candle.done .wax{box-shadow:inset 0 .45em .25em -.1em rgba(150,125,85,.4),0 0 0 1px rgba(226,182,96,.55),0 0 1.2em .3em rgba(255,190,100,.35)}
 @keyframes kgflame{from{transform:translateX(-50%) scaleY(.94)}to{transform:translateX(-50%) scaleY(1.06)}}
 .kg-candle:focus-visible{outline:2px solid #ffd479;outline-offset:3px;border-radius:4px}
-@media(max-width:520px){.kg-candle{font-size:5.2px}}
+@media(max-width:520px){.kg-candle{font-size:4.2px}.kg-candle.now{transform:translate(-50%,-100%) scale(calc(var(--sc,1) * 1.05))}}
 
 /* ---------- hud ---------- */
 .kg-hud{position:absolute;top:0;left:0;right:0;padding:16px 18px 26px;text-align:center;pointer-events:none;background:linear-gradient(180deg,rgba(4,9,17,.72),rgba(4,9,17,0))}
