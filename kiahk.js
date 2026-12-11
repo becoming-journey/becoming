@@ -82,35 +82,12 @@
   }
 
   /* ---------- build ---------- */
-  function svgHills() {
-    return '<svg viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">' +
-      '<path d="M0 150 C60 110 110 135 160 118 C210 100 250 128 300 112 C340 99 375 118 400 108 L400 200 L0 200Z" fill="#0d1b2e"/>' +
-      '<path d="M0 172 C70 150 130 168 190 152 C250 137 320 160 400 146 L400 200 L0 200Z" fill="#0a1626"/></svg>';
-  }
-  function svgArch() {
-    var leaves = '', vines = '';
-    for (var i = 0; i < 30; i++) {
-      var a = Math.PI * (0.02 + 0.96 * (i / 29));
-      var r = 168 + (i % 2 ? 9 : -6);
-      var x = 200 - Math.cos(a) * r, y = 208 - Math.sin(a) * r;
-      var tone = i % 3 === 0 ? '#3c5a3a' : (i % 3 === 1 ? '#2f4a30' : '#456439');
-      leaves += '<ellipse cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="7.5" ry="4.2" transform="rotate(' + (a * 57.3 - 90).toFixed(0) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')" fill="' + tone + '" opacity=".95"/>';
-      if (i % 5 === 0) vines += '<circle cx="' + (x + 3).toFixed(1) + '" cy="' + (y + 5).toFixed(1) + '" r="1.9" fill="#d9b35f" opacity=".75"/>';
-    }
-    return '<svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true">' +
-      '<path d="M34 230 L34 96 C34 48 100 14 200 14 C300 14 366 48 366 96 L366 230" fill="none" stroke="#243043" stroke-width="17" stroke-linecap="round"/>' +
-      '<path d="M34 230 L34 96 C34 48 100 14 200 14 C300 14 366 48 366 96 L366 230" fill="none" stroke="#33445c" stroke-width="9" stroke-linecap="round"/>' +
-      '<path d="M34 230 L34 96 C34 48 100 14 200 14 C300 14 366 48 366 96 L366 230" fill="none" stroke="#41546e" stroke-width="2" stroke-linecap="round" opacity=".7"/>' +
-      leaves + vines + '</svg>';
-  }
-  function svgPath() {
-    var s = '<svg viewBox="0 0 400 170" preserveAspectRatio="none" aria-hidden="true">';
-    s += '<path d="M150 170 L182 96 L218 96 L250 170 Z" fill="#1b2637" opacity=".85"/>';
-    for (var i = 0; i < 8; i++) {
-      var w = 30 + i * 12, y = 164 - i * 9, x = 200 - w / 2 + (i % 2 ? 5 : -5);
-      s += '<path d="M' + x + ' ' + y + ' q' + (w / 2) + ' -9 ' + w + ' 0 l7 11 q' + (-w / 2) + ' 8 ' + (-w - 14) + ' 0 z" fill="#2b3a4f" stroke="#3d5169" stroke-width="1.2" opacity="' + (0.9 - i * 0.05).toFixed(2) + '"/>';
-    }
-    return s + '</svg>';
+  function photoScene() {
+    return '<div class="kg-photo" data-d="10"><img src="garden.jpg" alt="" decoding="async"></div>' +
+      '<div class="kg-niche" data-d="26"><span class="kg-glow"></span><img src="icon-mary.jpg" alt="" decoding="async"></div>' +
+      '<div class="kg-ring" id="kgRing" data-d="34"></div>' +
+      '<div class="kg-flies" id="kgFlies" data-d="44"></div>' +
+      '<div class="kg-vignette"></div>';
   }
 
   function build() {
@@ -119,18 +96,7 @@
     root.id = 'kiahkOverlay';
     root.setAttribute('aria-hidden', 'true');
     root.innerHTML =
-      '<div class="kg-scene" id="kgScene">' +
-      '<div class="kg-layer kg-sky" data-d="6"></div>' +
-      '<div class="kg-stars" id="kgStars" data-d="12"></div>' +
-      '<div class="kg-moon" data-d="20"></div>' +
-      '<div class="kg-layer kg-hills" data-d="26">' + svgHills() + '</div>' +
-      '<div class="kg-layer kg-arch" data-d="34">' + svgArch() + '</div>' +
-      '<div class="kg-layer kg-path" data-d="46">' + svgPath() + '</div>' +
-      '<div class="kg-niche" data-d="22"><span class="kg-glow"></span><img src="icon-mary.jpg" alt="" decoding="async"></div>' +
-      '<div class="kg-ring" id="kgRing" data-d="40"></div>' +
-      '<div class="kg-flies" id="kgFlies" data-d="52"></div>' +
-      '<div class="kg-vignette"></div>' +
-      '</div>' +
+      '<div class="kg-scene" id="kgScene">' + photoScene() + '</div>' +
       '<div class="kg-hud">' +
       '<button class="kg-close" id="kgClose" type="button" aria-label="' + t('close') + '">✕</button>' +
       '<div class="kg-brand">' + t('brand') + '</div>' +
@@ -148,10 +114,18 @@
     root.querySelector('#kgTonight').onclick = function () { var n = openCount(); if (n) openNight(n); };
     root.querySelector('#kgNight').addEventListener('click', function (e) { if (e.target.id === 'kgNight') closeNight(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { if (cur) closeNight(); else close(); } });
-    buildStars(); buildRing();
+    buildFlies(); buildRing();
+    function sizeRing() { var w = ringEl.offsetWidth || 300; ringEl.style.fontSize = Math.max(6, Math.min(13, w / 34)).toFixed(1) + 'px'; }
+    sizeRing(); window.addEventListener('resize', sizeRing);
     if (!reduce) parallax();
   }
 
+  function buildFlies() {
+    var w = root.querySelector('#kgFlies'); if (!w) return;
+    var html = '', pos = [[18,52],[26,38],[38,62],[62,46],[80,58],[88,40],[47,34],[71,66],[33,70],[58,72]];
+    for (var i = 0; i < pos.length; i++) html += '<i style="left:' + pos[i][0] + '%;top:' + pos[i][1] + '%;animation-delay:' + (i * 1.3) + 's;animation-duration:' + (8 + i % 4) + 's"></i>';
+    w.innerHTML = html;
+  }
   function buildStars() {
     var w = root.querySelector('#kgStars'), n = 90, html = '';
     for (var i = 0; i < n; i++) {
@@ -162,10 +136,10 @@
   }
 
   function buildRing() {
-    var html = '', total = 30, R = 47;
+    var html = '', total = 30;
     for (var i = 0; i < total; i++) {
       var a = (-90 + (360 / total) * i) * Math.PI / 180;
-      var x = 50 + Math.cos(a) * R, y = 50 + Math.sin(a) * R;
+      var x = 50 + Math.cos(a) * 47, y = 50 + Math.sin(a) * 43;
       var n = i + 1;
       html += '<button class="kg-candle" type="button" data-n="' + n + '" style="left:' + x.toFixed(2) + '%;top:' + y.toFixed(2) + '%" aria-label="' + t('candle') + ' ' + f(n) + '"><span class="wax"></span><span class="flame"></span></button>';
     }
