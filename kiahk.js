@@ -210,10 +210,14 @@
     var ax = cw / 2 - W / 2 + sx + 0.655 * W;
     var ay = ch / 2 - H / 2 + sy + 0.455 * H;
     ph.style.setProperty('--kgcx', ((cw / 2 - ax) * p).toFixed(1) + 'px');
-    ph.style.setProperty('--kgcy', ((ch / 2 - ay) * p).toFixed(1) + 'px');
-    ph.style.setProperty('--kgz', (1 + p * 0.9).toFixed(3));
+    ph.style.setProperty('--kgcy', ((ch * 0.55 - ay) * p).toFixed(1) + 'px');
+    /* slow for the first half of the season, then it closes the last few nights:
+       night 15 reads about half the screen, the icon only fills the frame at the end */
+    var grow = 1 + Math.pow(p, 1.6) * 4.8;      /* icon, on screen, 1 -> 5.8 */
+    var world = 1 + p * 0.55;                    /* the garden itself, 1 -> 1.55 */
+    ph.style.setProperty('--kgz', world.toFixed(3));
     var ni = ph.querySelector('.kg-niche');
-    if (ni) ni.style.setProperty('--kgzI', (1 + p * 2.05).toFixed(3));
+    if (ni) ni.style.setProperty('--kgzI', (grow / world).toFixed(3));
   }
 
   function paint() {
@@ -397,7 +401,17 @@
     card.setAttribute('role', 'button');
     card.setAttribute('tabindex', '0');
     card.setAttribute('aria-label', t('enter'));
+    card.dataset.cap = capText();
     card.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    if (!root) setInterval(refreshCap, 60000);
+  }
+  function capText() {
+    var oc = openCount();
+    return oc ? t('tonight') + ' ' + f(oc) + ' / ' + f(LAST) : dateStr(unlockAt(1));
+  }
+  function refreshCap() {
+    var c = document.getElementById('kiahkCard');
+    if (c && c.dataset.kgDoor) c.dataset.cap = capText();
   }
   function watch() {
     decorate();
