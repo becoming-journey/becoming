@@ -165,20 +165,20 @@
   var PAIRS = 15;
   /* The candles follow the stone path: a curve from the bottom centre of the image,
      bending right and narrowing as it climbs to the arch. t=0 nearest, t=1 at the arch. */
-  var P0 = [63, 78], P1 = [63.5, 70], P2 = [65.5, 62];
+  var P0 = [53, 90], P1 = [58, 76], P2 = [65.5, 62];
   function pathPoint(t) {
     var u = 1 - t;
     return {
       cx: u * u * P0[0] + 2 * u * t * P1[0] + t * t * P2[0],
       cy: u * u * P0[1] + 2 * u * t * P1[1] + t * t * P2[1],
-      hw: 5.0 + (2.2 - 5.0) * t,
-      sc: 1.0 + (0.52 - 1.0) * t
+      hw: 4.6 + (2.0 - 4.6) * t,
+      sc: 1.0 + (0.30 - 1.0) * t
     };
   }
   function buildRing() {
     var html = '';
     for (var i = 0; i < PAIRS; i++) {
-      var p = pathPoint(i / (PAIRS - 1));
+      var p = pathPoint(Math.pow(i / (PAIRS - 1), 0.62));
       for (var side = 0; side < 2; side++) {
         var n = i * 2 + side + 1;
         var x = p.cx + (side === 0 ? -p.hw : p.hw);
