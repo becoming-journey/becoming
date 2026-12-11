@@ -181,10 +181,11 @@
     };
   }
   function buildRing() {
-    var html = '';
+    /* one measured line: a dim hairline the whole width, drawn solid up to tonight,
+       with a single flame at its tip. Every night is still a tap target on the line. */
+    var html = '<span class="kg-track"></span><span class="kg-fill" id="kgFill"></span>';
     for (var i = 1; i <= LAST; i++) {
-      html += '<button class="kg-candle" type="button" data-n="' + i + '" aria-label="' + t('candle') + ' ' + f(i) + '">' +
-        '<span class="dot"></span></button>';
+      html += '<button class="kg-candle" type="button" data-n="' + i + '" aria-label="' + t('candle') + ' ' + f(i) + '"></button>';
     }
     ringEl.innerHTML = html;
     ringEl.addEventListener('click', function (e) {
@@ -245,6 +246,8 @@
     if (chip) chip.textContent = oc >= 1 ? (f(oc) + ' ' + t('of') + ' ' + f(LAST)) : '';
     var ton = root.querySelector('#kgTonight');
     if (ton) ton.textContent = oc >= 1 ? t('enter') : t('enter');
+    var fill = root.querySelector('#kgFill');
+    if (fill) fill.style.width = (Math.max(0, Math.min(LAST, oc)) / LAST * 100).toFixed(2) + '%';
     var stars = root.querySelectorAll('#kgStars i');
     stars.forEach(function (s, i) { s.classList.toggle('on', i < oc); });
     /* how far along the path she is: night 1 = start, the last night = the icon fills the view */
