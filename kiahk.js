@@ -38,7 +38,7 @@
       hymnWhen: 'When it is said', source: 'Source', verse: 'The verse',
       prev: 'Previous night', next: 'Next night', notYet: 'Not open yet',
       lockedMsg: 'This night opens', allDone: 'The ring is complete. 29 Kiahk, and the sky is full of stars.',
-      signIn: 'Sign in first, so your answer can be saved in your journal.', stars: 'your stars',
+      signIn: 'Sign in first, so your answer can be saved in your journal.', stars: 'stars',
       tilt: 'Tilt to move', door: 'Enter the night →'
     },
     fr: {
@@ -51,7 +51,7 @@
       hymnWhen: 'Quand on la chante', source: 'Source', verse: 'Le verset',
       prev: 'Nuit précédente', next: 'Nuit suivante', notYet: 'Pas encore ouverte',
       lockedMsg: 'Cette nuit ouvre', allDone: "L'anneau est complet. 29 Kiahk, et le ciel est plein d'étoiles.",
-      signIn: "Connecte-toi d'abord, pour que ta réponse soit enregistrée dans ton journal.", stars: 'tes étoiles',
+      signIn: "Connecte-toi d'abord, pour que ta réponse soit enregistrée dans ton journal.", stars: 'étoiles',
       tilt: 'Incline pour bouger', door: 'Entrer dans la nuit →'
     }
   }[L];
