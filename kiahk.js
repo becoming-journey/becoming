@@ -225,22 +225,6 @@
     ph.style.setProperty('--kgz', world.toFixed(3));
     var ni = ph.querySelector('.kg-niche');
     if (ni) ni.style.setProperty('--kgzI', (grow / world).toFixed(3));
-    /* the candles stand on the stone path inside her photograph, so they have to move
-       with it: same origin (the arch), same pan, same zoom, or the line of light walks
-       off the path as the camera closes in */
-    var ring = root.querySelector('.kg-candles');
-    if (ring) {
-      var ox = cw / 2 - W / 2 + 0.655 * W + sx + panX;
-      var oy = ch / 2 - H / 2 + 0.455 * H + sy + panY;
-      for (var ci = 0; ci < ring.children.length; ci++) {
-        var cb = ring.children[ci];
-        var px = parseFloat(cb.getAttribute('data-px')) / 100;
-        var py = parseFloat(cb.getAttribute('data-py')) / 100;
-        if (isNaN(px) || isNaN(py)) continue;
-        cb.style.left = (ox + (px - 0.655) * W * world).toFixed(1) + 'px';
-        cb.style.top = (oy + (py - 0.455) * H * world).toFixed(1) + 'px';
-      }
-    }
     var cap = root.querySelector('#kgCap');
     if (cap && ni) {
       var r = ni.getBoundingClientRect();
