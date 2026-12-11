@@ -53,7 +53,7 @@ html[dir="ltr"] #kiahkOverlay{direction:ltr}
 .kg-candle.done .wax{box-shadow:inset 0 .45em .25em -.1em rgba(150,125,85,.4),0 0 0 1px rgba(226,182,96,.55),0 0 1.2em .3em rgba(255,190,100,.35)}
 @keyframes kgflame{from{transform:translateX(-50%) scaleY(.94)}to{transform:translateX(-50%) scaleY(1.06)}}
 .kg-candle:focus-visible{outline:2px solid #ffd479;outline-offset:3px;border-radius:4px}
-@media(max-width:520px){.kg-candle{font-size:6px}.kg-candle.now{transform:translate(-50%,-100%) scale(calc(var(--sc,1) * 1.05))}}
+@media(max-width:520px){.kg-candle{font-size:7px}.kg-candle.now{transform:translate(-50%,-100%) scale(calc(var(--sc,1) * 1.05))}}
 
 
 /* ---------- arriving at night: the scene lights up in order ---------- */
@@ -84,7 +84,7 @@ html[dir="ltr"] #kiahkOverlay{direction:ltr}
 #kiahkOverlay.kg-intro .kg-edge{animation:kglamp .95s ease-out both}
 
 /* ---------- the tile that opens the season ---------- */
-#kiahkCard.kg-tilewrap{width:88px;height:88px;border-radius:22px;overflow:visible;padding:0!important;margin:16px 0 46px!important;
+#kiahkCard.kg-tilewrap{width:88px;height:88px;border-radius:22px;overflow:visible;padding:0!important;margin:16px 0 62px!important;
   border:0!important;display:block;position:relative;cursor:pointer;
   background:#0b1526 url("icon-mosaic.jpg") center 32%/cover no-repeat!important;
   box-shadow:0 10px 24px rgba(8,16,30,.26),0 0 0 1px rgba(196,150,70,.55)!important}

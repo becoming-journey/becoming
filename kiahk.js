@@ -165,13 +165,13 @@
   var PAIRS = 15;
   /* The candles follow the stone path: a curve from the bottom centre of the image,
      bending right and narrowing as it climbs to the arch. t=0 nearest, t=1 at the arch. */
-  var P0 = [56, 90], P1 = [59, 80], P2 = [64.5, 66];
+  var P0 = [60, 88], P1 = [60.5, 77], P2 = [64.5, 66];
   function pathPoint(t) {
     var u = 1 - t;
     return {
       cx: u * u * P0[0] + 2 * u * t * P1[0] + t * t * P2[0],
       cy: u * u * P0[1] + 2 * u * t * P1[1] + t * t * P2[1],
-      hw: 5.0 + (1.9 - 5.0) * t,
+      hw: 5.2 + (2.0 - 5.2) * t,
       sc: 1.0 + (0.52 - 1.0) * t
     };
   }
