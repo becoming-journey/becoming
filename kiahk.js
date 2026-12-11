@@ -36,7 +36,7 @@
       lastLine: 'جيت تدوّر على جمال الليلة. اطلع وإنت شايل نورها.',
       lastBody: 'تسعة وعشرين ليلة وإنت بتسمع، وتسأل، وتسكت. النور اللي شفته مش حاجة جمعتها لنفسك، ده عطية. الكلمة اتولد في بيت لحم، واللي بيتولد ما بيمشيش. كيهك بيخلص، واللي اتولد جواك بيكمّل.',
       lastFoot: 'النمو مش بيوقف عند آخر موسم. الرحلة اللي جواك لسه ماشية.',
-      lastClose: 'اقفل', lastBtn: 'آخر نور'
+      lastClose: 'اقفل', lastBtn: 'آخر نور', arrow: '←'
     },
     en: {
       brand: 'BECOMING · KIAHK', kicker: 'A seasonal experience', season: 'KIAHK 1743',
@@ -59,7 +59,7 @@
       lastLine: 'You came looking for the beauty of the night. May you leave carrying its light.',
       lastBody: 'Twenty-nine nights of listening, asking and keeping silence. The light you saw is not something you gathered for yourself. It is a gift. The Word was born in Bethlehem, and what is born does not walk away. Kiahk ends; what is born in you goes on.',
       lastFoot: 'Growth does not stop at the end of a season. The journey inside you is still moving.',
-      lastClose: 'Close', lastBtn: 'The Last Light'
+      lastClose: 'Close', lastBtn: 'The Last Light', arrow: '→'
     },
     fr: {
       brand: 'BECOMING · KIAHK', kicker: 'Une expérience de saison', season: 'KIAHK 1743',
@@ -82,7 +82,7 @@
       lastLine: 'Tu es venu chercher la beauté de la nuit. Puisses-tu partir en emportant sa lumière.',
       lastBody: "Vingt-neuf nuits à écouter, à demander et à garder le silence. La lumière que tu as vue n'est pas une chose que tu as amassée pour toi. C'est un don. Le Verbe est né à Bethléem, et ce qui est né ne s'en va pas. Kiahk se termine ; ce qui est né en toi continue.",
       lastFoot: "La croissance ne s'arrête pas à la fin d'une saison. Le parcours en toi avance encore.",
-      lastClose: 'Fermer', lastBtn: 'La dernière lumière'
+      lastClose: 'Fermer', lastBtn: 'La dernière lumière', arrow: '→'
     }
   }[L];
 
