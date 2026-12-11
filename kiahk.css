@@ -170,3 +170,44 @@ html[dir="ltr"] #kiahkCard.kg-tilewrap{background-position:left 18px center!impo
   .kg-veil{display:none}
   .kg-stars i{opacity:.8}
 }
+
+/* ---------- the entrance: one door, one line of copy ---------- */
+.kg-hero{position:absolute;inset:0;z-index:14;display:flex;align-items:center;justify-content:center;
+  padding:30px 24px calc(30px + env(safe-area-inset-bottom));text-align:center;
+  background:radial-gradient(120% 80% at 50% 42%,rgba(6,12,24,.52),rgba(4,9,18,.88) 68%,rgba(3,7,14,.96));
+  opacity:0;pointer-events:none;transition:opacity .55s ease}
+#kiahkOverlay.kg-hero-on .kg-hero{opacity:1;pointer-events:auto}
+#kiahkOverlay.kg-hero-on .kg-cap,#kiahkOverlay.kg-hero-on .kg-foot{opacity:0;pointer-events:none}
+.kg-cap,.kg-foot{transition:opacity .4s ease}
+.kg-hero-in{max-width:420px}
+.kg-hero-eyebrow{font-size:11px;letter-spacing:2.4px;color:#E9CE93;opacity:.94}
+.kg-hero-title{font-family:'Amiri','Noto Naskh Arabic',serif;font-size:38px;line-height:1.28;margin:14px 0 10px;
+  color:#FDF6E7;font-weight:400;text-shadow:0 4px 24px rgba(0,0,0,.5)}
+.kg-hero-sub{font-size:14px;line-height:1.95;color:#DACCB3;margin:0 0 20px}
+.kg-hero-line{font-size:13.5px;line-height:2;color:#EADCC0;margin:0 auto 24px;max-width:340px;
+  padding-top:16px;border-top:1px solid rgba(233,206,147,.26)}
+.kg-hero-cta{display:inline-block;padding:15px 30px;border-radius:999px;font-size:15px;font-weight:600;
+  background:linear-gradient(180deg,#E9CE93,#C9A25A);color:#20180b;
+  box-shadow:0 12px 30px rgba(0,0,0,.45),inset 0 0 0 1px rgba(233,206,147,.35)}
+.kg-hero-cta:hover{filter:brightness(1.05)}
+.kg-hero-small{font-size:12.5px;color:#B9C6D6;margin:18px 0 0}
+.kg-hero-foot{font-size:11px;letter-spacing:2.2px;color:#8FA3B9;margin:26px 0 0}
+
+/* ---------- the last light: the season closing ---------- */
+.kg-last{position:absolute;inset:0;z-index:21;display:none;align-items:center;justify-content:center;
+  padding:30px 22px calc(30px + env(safe-area-inset-bottom));overflow:auto;
+  background:radial-gradient(92% 72% at 50% 28%,rgba(10,20,38,.93),rgba(3,7,14,.98) 72%)}
+.kg-last.on{display:flex}
+.kg-last-in{max-width:430px;text-align:center}
+.kg-last-kicker{font-size:11px;letter-spacing:2.4px;color:#E9CE93}
+.kg-last-title{font-family:'Amiri','Noto Naskh Arabic',serif;font-size:34px;line-height:1.32;margin:12px 0 14px;
+  color:#FDF6E7;font-weight:400;text-shadow:0 4px 24px rgba(0,0,0,.5)}
+.kg-last-line{font-size:15px;line-height:2;color:#F1E3C8;margin:0 0 18px}
+.kg-last-body{font-size:13.5px;line-height:2.05;color:#CFC2AA;margin:0 0 18px}
+.kg-last-foot{font-size:12.5px;line-height:1.9;color:#93A6BD;margin:0 0 24px}
+.kg-last-close{padding:13px 26px;border-radius:999px;font-size:13.5px;font-weight:600;
+  background:linear-gradient(180deg,#E9CE93,#C9A25A);color:#20180b;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.kg-lastbtn{position:absolute;top:14px;inset-inline-start:14px;pointer-events:auto;padding:9px 15px;border-radius:999px;
+  font-size:11.5px;font-weight:600;color:#20180b;background:linear-gradient(180deg,#E9CE93,#C9A25A);
+  box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.kg-lastbtn.hidden{display:none}

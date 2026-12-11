@@ -26,7 +26,17 @@
       prev: 'الليلة اللي فاتت', next: 'الليلة الجاية', notYet: 'لسه مقفولة',
       lockedMsg: 'الليلة دي تفتح', allDone: 'الدايرة كملت. ٢٩ كيهك، والسماء كلها نجوم.',
       signIn: 'سجّل دخولك الأول عشان إجابتك تتحفظ في يومياتك.', stars: 'نجومك',
-      tilt: 'ميّل الموبايل', door: 'ادخل الليلة ←', before: 'لسه بدري'
+      tilt: 'ميّل الموبايل', door: 'ادخل الليلة ←', before: 'لسه بدري',
+      heroEyebrow: 'إصدار خاص · كيهك ١٧٤٣', heroTitle: 'ادخل الليلة',
+      heroSub: 'رحلة في ألحان كيهك وأسراره وجماله.',
+      heroLine: 'الليلة مش حاجة بنحضرها. الليلة حاجة بندخلها.',
+      heroCta: 'ادخل التجربة', heroSmall: 'ليلة تسبيح. وقلب بيتجهّز.',
+      heroFoot: 'اسكن · اسمع · اكتشف · كُن',
+      lastKicker: 'الليلة التاسعة والعشرون · ٢٩ كيهك', lastTitle: 'آخر نور',
+      lastLine: 'جيت تدوّر على جمال الليلة. اطلع وإنت شايل نورها.',
+      lastBody: 'تسعة وعشرين ليلة وإنت بتسمع، وتسأل، وتسكت. النور اللي شفته مش حاجة جمعتها لنفسك، ده عطية. الكلمة اتولد في بيت لحم، واللي بيتولد ما بيمشيش. كيهك بيخلص، واللي اتولد جواك بيكمّل.',
+      lastFoot: 'النمو مش بيوقف عند آخر موسم. الرحلة اللي جواك لسه ماشية.',
+      lastClose: 'اقفل', lastBtn: 'آخر نور'
     },
     en: {
       brand: 'BECOMING · KIAHK', kicker: 'A seasonal experience', season: 'KIAHK 1743',
@@ -39,7 +49,17 @@
       prev: 'Previous night', next: 'Next night', notYet: 'Not open yet',
       lockedMsg: 'This night opens', allDone: 'The ring is complete. 29 Kiahk, and the sky is full of stars.',
       signIn: 'Sign in first, so your answer can be saved in your journal.', stars: 'stars',
-      tilt: 'Tilt to move', door: 'Enter the night →', before: 'Not yet'
+      tilt: 'Tilt to move', door: 'Enter the night →', before: 'Not yet',
+      heroEyebrow: 'Special edition · Kiahk 1743', heroTitle: 'Enter the Night',
+      heroSub: 'A journey through the hymns, mysteries and beauty of Kiahk.',
+      heroLine: 'The night is not just something we attend. It is something we enter.',
+      heroCta: 'Enter the experience', heroSmall: 'A night of praise. A heart being prepared.',
+      heroFoot: 'Be still · Listen · Discover · Become',
+      lastKicker: 'The twenty-ninth night · 29 Kiahk', lastTitle: 'The Last Light',
+      lastLine: 'You came looking for the beauty of the night. May you leave carrying its light.',
+      lastBody: 'Twenty-nine nights of listening, asking and keeping silence. The light you saw is not something you gathered for yourself. It is a gift. The Word was born in Bethlehem, and what is born does not walk away. Kiahk ends; what is born in you goes on.',
+      lastFoot: 'Growth does not stop at the end of a season. The journey inside you is still moving.',
+      lastClose: 'Close', lastBtn: 'The Last Light'
     },
     fr: {
       brand: 'BECOMING · KIAHK', kicker: 'Une expérience de saison', season: 'KIAHK 1743',
@@ -52,7 +72,17 @@
       prev: 'Nuit précédente', next: 'Nuit suivante', notYet: 'Pas encore ouverte',
       lockedMsg: 'Cette nuit ouvre', allDone: "L'anneau est complet. 29 Kiahk, et le ciel est plein d'étoiles.",
       signIn: "Connecte-toi d'abord, pour que ta réponse soit enregistrée dans ton journal.", stars: 'étoiles',
-      tilt: 'Incline pour bouger', door: 'Entrer dans la nuit →', before: 'Pas encore'
+      tilt: 'Incline pour bouger', door: 'Entrer dans la nuit →', before: 'Pas encore',
+      heroEyebrow: 'Édition spéciale · Kiahk 1743', heroTitle: 'Entrer dans la nuit',
+      heroSub: 'Un parcours à travers les hymnes, les mystères et la beauté de Kiahk.',
+      heroLine: "La nuit n'est pas seulement une chose à laquelle on assiste. C'est une chose dans laquelle on entre.",
+      heroCta: "Entrer dans l'expérience", heroSmall: 'Une nuit de louange. Un cœur qui se prépare.',
+      heroFoot: 'Fais silence · Écoute · Découvre · Deviens',
+      lastKicker: 'La vingt-neuvième nuit · 29 Kiahk', lastTitle: 'La dernière lumière',
+      lastLine: 'Tu es venu chercher la beauté de la nuit. Puisses-tu partir en emportant sa lumière.',
+      lastBody: "Vingt-neuf nuits à écouter, à demander et à garder le silence. La lumière que tu as vue n'est pas une chose que tu as amassée pour toi. C'est un don. Le Verbe est né à Bethléem, et ce qui est né ne s'en va pas. Kiahk se termine ; ce qui est né en toi continue.",
+      lastFoot: "La croissance ne s'arrête pas à la fin d'une saison. Le parcours en toi avance encore.",
+      lastClose: 'Fermer', lastBtn: 'La dernière lumière'
     }
   }[L];
 
@@ -110,6 +140,46 @@
       '<div class="kg-veil" id="kgVeil"></div>';
   }
 
+  /* ---------- the entrance: one door, one line of copy ---------- */
+  function heroHTML() {
+    return '<div class="kg-hero" id="kgHero"><div class="kg-hero-in">' +
+      '<div class="kg-hero-eyebrow">' + t('heroEyebrow') + '</div>' +
+      '<h1 class="kg-hero-title">' + t('heroTitle') + '</h1>' +
+      '<p class="kg-hero-sub">' + t('heroSub') + '</p>' +
+      '<p class="kg-hero-line">' + t('heroLine') + '</p>' +
+      '<button class="kg-hero-cta" id="kgHeroGo" type="button">' + t('heroCta') + ' <span aria-hidden="true">→</span></button>' +
+      '<p class="kg-hero-small">' + t('heroSmall') + '</p>' +
+      '<p class="kg-hero-foot">' + t('heroFoot') + '</p>' +
+      '</div></div>';
+  }
+  function showHero() { if (root) root.classList.add('kg-hero-on'); }
+  function hideHero() {
+    if (!root) return;
+    root.classList.remove('kg-hero-on');
+    try { sessionStorage.setItem('kgHeroSeen', '1'); } catch (e) { }
+  }
+  /* ---------- the last light: the season closing, not a certificate ---------- */
+  function lastHTML() {
+    return '<section class="kg-last" id="kgLast" role="dialog" aria-modal="true" aria-hidden="true"><div class="kg-last-in">' +
+      '<div class="kg-last-kicker">' + t('lastKicker') + '</div>' +
+      '<h2 class="kg-last-title">' + t('lastTitle') + '</h2>' +
+      '<p class="kg-last-line">' + t('lastLine') + '</p>' +
+      '<p class="kg-last-body">' + t('lastBody') + '</p>' +
+      '<p class="kg-last-foot">' + t('lastFoot') + '</p>' +
+      '<button class="kg-last-close" id="kgLastClose" type="button">' + t('lastClose') + '</button>' +
+      '</div></section>';
+  }
+  function showLast() {
+    if (!root) return;
+    var el = root.querySelector('#kgLast'); if (!el) return;
+    el.classList.add('on'); el.setAttribute('aria-hidden', 'false');
+  }
+  function hideLast() {
+    if (!root) return;
+    var el = root.querySelector('#kgLast'); if (!el) return;
+    el.classList.remove('on'); el.setAttribute('aria-hidden', 'true');
+  }
+
   function build() {
     if (built) return; built = true;
     root = document.createElement('div');
@@ -120,10 +190,13 @@
         '<div class="kg-edge e1" style="animation-delay:.15s"></div>' +
         '<div class="kg-edge e2" style="animation-delay:.95s"></div>' +
       '</div>' +
-      '<div class="kg-hud"><button class="kg-close" id="kgClose" type="button" aria-label="' + t('close') + '">✕</button></div>' +
+      '<div class="kg-hud"><button class="kg-close" id="kgClose" type="button" aria-label="' + t('close') + '">✕</button>' +
+        '<button class="kg-lastbtn hidden" id="kgLastBtn" type="button">' + t('lastBtn') + '</button></div>' +
       '<div class="kg-cap" id="kgCap"><span class="kg-nightname" id="kgNightName"></span><span class="kg-chip" id="kgChip"></span></div>' +
       '<div class="kg-foot"><div class="kg-row" id="kgRing" role="group"></div><button class="kg-tonight" id="kgTonight" type="button"></button></div>' +
-      '<section class="kg-night" id="kgNight" role="dialog" aria-modal="true" aria-hidden="true"><div class="kg-sheet" id="kgSheet"></div></section>';
+      heroHTML() +
+      '<section class="kg-night" id="kgNight" role="dialog" aria-modal="true" aria-hidden="true"><div class="kg-sheet" id="kgSheet"></div></section>' +
+      lastHTML();
     document.body.appendChild(root);
     scene = root.querySelector('#kgScene');
     ringEl = root.querySelector('#kgRing');
@@ -131,6 +204,13 @@
 
     root.querySelector('#kgClose').onclick = close;
     root.querySelector('#kgTonight').onclick = function () { var n = openCount(); if (n) openNight(n); };
+    var heroGo = root.querySelector('#kgHeroGo');
+    if (heroGo) heroGo.onclick = function () { hideHero(); playIntro(); };
+    var lastBtn = root.querySelector('#kgLastBtn');
+    if (lastBtn) lastBtn.onclick = function () { showLast(); };
+    var lastX = root.querySelector('#kgLastClose');
+    if (lastX) lastX.onclick = hideLast;
+    root.querySelector('#kgLast').addEventListener('click', function (e) { if (e.target.id === 'kgLast') hideLast(); });
     root.querySelector('#kgNight').addEventListener('click', function (e) { if (e.target.id === 'kgNight') closeNight(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { if (cur) closeNight(); else close(); } });
     buildFlies(); buildStars(); buildRing();
@@ -248,6 +328,8 @@
     if (ton) ton.textContent = oc >= 1 ? t('enter') : t('enter');
     var fill = root.querySelector('#kgFill');
     if (fill) fill.style.width = (Math.max(0, Math.min(LAST, oc)) / LAST * 100).toFixed(2) + '%';
+    var lb = root.querySelector('#kgLastBtn');
+    if (lb) lb.classList.toggle('hidden', !(oc >= LAST));
     var stars = root.querySelectorAll('#kgStars i');
     stars.forEach(function (s, i) { s.classList.toggle('on', i < oc); });
     /* how far along the path she is: night 1 = start, the last night = the icon fills the view */
@@ -274,6 +356,9 @@
     document.body.style.overflow = 'hidden';
     if (root._fitScene) root._fitScene();
     dolly(prog);
+    var heroSeen = false;
+    try { heroSeen = sessionStorage.getItem('kgHeroSeen') === '1'; } catch (e) { }
+    if (heroSeen) hideHero(); else showHero();
     /* the icon keeps growing for about a second; place the caption again once it has
        settled, or a small icon early in the season leaves the caption on top of it */
     setTimeout(function () { if (root && root.classList.contains('on')) dolly(prog); }, 1200);
@@ -291,10 +376,13 @@
     document.body.style.overflow = '';
   }
   function closeNight() {
+    var was = cur;
     cur = 0;
     var p = root.querySelector('#kgNight');
     p.classList.remove('on'); p.setAttribute('aria-hidden', 'true');
     sheetEl.innerHTML = '';
+    /* the last night closes the season: the sky she gathered, then one line */
+    if (was === LAST && openCount() >= LAST) setTimeout(showLast, 240);
   }
 
   /* ---------- night sheet ---------- */
@@ -394,7 +482,7 @@
   function setCap(card) {
     var oc = openCount();
     card.dataset.cap1 = t('season');
-    card.dataset.cap2 = oc ? t('tonight') + ' ' + f(oc) + ' ' + t('of') + ' ' + f(LAST) : dateStr(unlockAt(1));
+    card.dataset.cap2 = oc >= LAST ? t('lastTitle') : (oc ? t('tonight') + ' ' + f(oc) + ' ' + t('of') + ' ' + f(LAST) : dateStr(unlockAt(1)));
   }
   function refreshCap() {
     var c = document.getElementById('kiahkCard');
