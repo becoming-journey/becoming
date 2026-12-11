@@ -166,3 +166,6 @@ small{font-size:var(--t-cap)}
 
 /* the settings control keeps its gear, not a red badge */
 .top .sx-gear.dot>*:not(svg){display:none!important}
+
+/* the active tab is marked by its filled icon, not a red dot under the label */
+#tabBar button.active span:after,.nav button.active span:after{display:none!important}
