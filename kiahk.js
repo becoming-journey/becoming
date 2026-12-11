@@ -26,7 +26,7 @@
       prev: 'الليلة اللي فاتت', next: 'الليلة الجاية', notYet: 'لسه مقفولة',
       lockedMsg: 'الليلة دي تفتح', allDone: 'الدايرة كملت. ٢٩ كيهك، والسماء كلها نجوم.',
       signIn: 'سجّل دخولك الأول عشان إجابتك تتحفظ في يومياتك.', stars: 'نجومك',
-      tilt: 'ميّل الموبايل', door: 'ادخل الليلة ←'
+      tilt: 'ميّل الموبايل', door: 'ادخل الليلة ←', before: 'لسه بدري'
     },
     en: {
       brand: 'BECOMING · KIAHK', kicker: 'A seasonal experience', season: 'KIAHK 1743',
@@ -39,7 +39,7 @@
       prev: 'Previous night', next: 'Next night', notYet: 'Not open yet',
       lockedMsg: 'This night opens', allDone: 'The ring is complete. 29 Kiahk, and the sky is full of stars.',
       signIn: 'Sign in first, so your answer can be saved in your journal.', stars: 'stars',
-      tilt: 'Tilt to move', door: 'Enter the night →'
+      tilt: 'Tilt to move', door: 'Enter the night →', before: 'Not yet'
     },
     fr: {
       brand: 'BECOMING · KIAHK', kicker: 'Une expérience de saison', season: 'KIAHK 1743',
@@ -52,11 +52,21 @@
       prev: 'Nuit précédente', next: 'Nuit suivante', notYet: 'Pas encore ouverte',
       lockedMsg: 'Cette nuit ouvre', allDone: "L'anneau est complet. 29 Kiahk, et le ciel est plein d'étoiles.",
       signIn: "Connecte-toi d'abord, pour que ta réponse soit enregistrée dans ton journal.", stars: 'étoiles',
-      tilt: 'Incline pour bouger', door: 'Entrer dans la nuit →'
+      tilt: 'Incline pour bouger', door: 'Entrer dans la nuit →', before: 'Pas encore'
     }
   }[L];
 
   function t(k) { return S[k] || k; }
+  var ORD = {
+    ar: ['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة','العاشرة',
+      'الحادية عشرة','الثانية عشرة','الثالثة عشرة','الرابعة عشرة','الخامسة عشرة','السادسة عشرة','السابعة عشرة',
+      'الثامنة عشرة','التاسعة عشرة','العشرون','الحادية والعشرون','الثانية والعشرون','الثالثة والعشرون',
+      'الرابعة والعشرون','الخامسة والعشرون','السادسة والعشرون','السابعة والعشرون','الثامنة والعشرون','التاسعة والعشرون']
+  };
+  function nightWord(n) {
+    if (L === 'ar') return 'الليلة ' + (ORD.ar[n - 1] || f(n));
+    return (L === 'fr' ? 'Nuit ' : 'Night ') + n;
+  }
   function f(n) { return L === 'ar' ? String(n).replace(/\d/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'[c]; }) : String(n); }
   function night(n) { for (var i = 0; i < NIGHTS.length; i++) if (NIGHTS[i].night === n) return NIGHTS[i]; return null; }
   function field(o, base) { return o ? (o[base + '_' + L] || o[base + '_ar'] || '') : ''; }
@@ -111,13 +121,9 @@
         '<div class="kg-edge e1" style="animation-delay:.15s"></div>' +
         '<div class="kg-edge e2" style="animation-delay:.95s"></div>' +
       '</div>' +
-      '<div class="kg-hud">' +
-      '<button class="kg-close" id="kgClose" type="button" aria-label="' + t('close') + '">✕</button>' +
-      '<div class="kg-brand">' + t('brand') + '</div>' +
-      '<div class="kg-season">' + t('season') + '</div>' +
-      '<div class="kg-progress" id="kgProg"></div>' +
-      '</div>' +
-      '<button class="kg-tonight" id="kgTonight" type="button"></button>' +
+      '<div class="kg-hud"><button class="kg-close" id="kgClose" type="button" aria-label="' + t('close') + '">✕</button></div>' +
+      '<div class="kg-cap" id="kgCap"><span class="kg-night" id="kgNightName"></span><span class="kg-chip" id="kgChip"></span></div>' +
+      '<div class="kg-foot"><button class="kg-tonight" id="kgTonight" type="button"></button></div>' +
       '<section class="kg-night" id="kgNight" role="dialog" aria-modal="true" aria-hidden="true"><div class="kg-sheet" id="kgSheet"></div></section>';
     document.body.appendChild(root);
     scene = root.querySelector('#kgScene');
@@ -183,7 +189,7 @@
         var n = i * 2 + side + 1;
         var x = p.cx + (side === 0 ? -p.hw : p.hw);
         html += '<button class="kg-candle" type="button" data-n="' + n + '" style="left:' + x.toFixed(2) + '%;top:' + p.cy.toFixed(2) + '%;--sc:' + p.sc.toFixed(3) + ';z-index:' + Math.round(120 - p.cy) + '" aria-label="' + t('candle') + ' ' + f(n) + '">' +
-          '<span class="pool"></span><span class="wax"></span><span class="flame"></span></button>';
+          '<span class="dot"></span></button>';
       }
     }
     ringEl.innerHTML = html;
@@ -209,14 +215,20 @@
     var ax = cw / 2 - W / 2 + sx + 0.655 * W;
     var ay = ch / 2 - H / 2 + sy + 0.455 * H;
     ph.style.setProperty('--kgcx', ((cw / 2 - ax) * p).toFixed(1) + 'px');
-    ph.style.setProperty('--kgcy', ((ch * 0.585 - ay) * Math.pow(p, 2.2)).toFixed(1) + 'px');
+    ph.style.setProperty('--kgcy', ((ch * 0.44 - ay) * Math.pow(p, 2.2)).toFixed(1) + 'px');
     /* slow for the first half of the season, then it closes the last few nights:
        night 15 reads about half the screen, the icon only fills the frame at the end */
-    var grow = 1 + Math.pow(p, 1.76) * 2.0;     /* icon, on screen, 1 -> 3.0 */
+    var grow = 1 + Math.pow(p, 1.05) * 1.18;    /* icon, on screen, 1 -> 2.18 */
     var world = 1 + p * 0.35;                    /* the garden itself, 1 -> 1.35 */
     ph.style.setProperty('--kgz', world.toFixed(3));
     var ni = ph.querySelector('.kg-niche');
     if (ni) ni.style.setProperty('--kgzI', (grow / world).toFixed(3));
+    var cap = root.querySelector('#kgCap');
+    if (cap && ni) {
+      var r = ni.getBoundingClientRect();
+      var top = Math.min(r.bottom + 26, ch - 168);
+      cap.style.top = Math.round(top) + 'px';
+    }
   }
 
   function paint() {
@@ -232,11 +244,11 @@
       b.classList.toggle('done', !!(rows[n] && rows[n].answer));
       b.setAttribute('aria-label', t('candle') + ' ' + f(n) + (lit ? '' : ' — ' + t('locked')));
     });
-    var prog = root.querySelector('#kgProg');
-    prog.innerHTML = '<b>' + f(oc) + '</b> / ' + f(LAST) + ' · ' + f(done) + ' ' + t('stars');
+    var nm = root.querySelector('#kgNightName'), chip = root.querySelector('#kgChip');
+    if (nm) nm.textContent = oc >= 1 ? nightWord(oc) : t('before');
+    if (chip) chip.textContent = oc >= 1 ? (f(oc) + ' / ' + f(LAST)) : '';
     var ton = root.querySelector('#kgTonight');
-    if (oc >= 1) { ton.style.display = ''; ton.innerHTML = t('tonight') + ' · ' + f(oc); }
-    else { ton.style.display = 'none'; }
+    if (ton) ton.textContent = oc >= 1 ? t('enter') : t('enter');
     /* the candle line has to fit the path however many nights are lit: two candles are
        big and warm, twenty-nine become a fine line of small flames walking up to her */
     var lit = Math.min(oc, LAST);

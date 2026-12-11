@@ -1,0 +1,98 @@
+/* BECOMING · design system
+   One type scale, one gold ramp, one green, one radius per class, one shadow.
+   Loaded last so it wins over the legacy inline styles. */
+
+:root{
+  /* type */
+  --disp:'Amiri','Noto Naskh Arabic',serif;
+  --ui:'IBM Plex Sans Arabic','Alexandria',system-ui,sans-serif;
+  --t-display:34px; --t-h1:26px; --t-h2:20px; --t-body:16px; --t-cap:13px; --t-meta:12px;
+  /* colour */
+  --gold-1:#E9CE93; --gold-2:#C9A25A; --gold-3:#8A6A31;
+  --green:#1F4A3A; --green-tint:#E7E0D2;
+  --cream:#F8F5EE; --ink:#171918; --muted:#6B6355;
+  --hair:#D7CCBA;
+  /* shape + space */
+  --r-card:16px; --r-chip:8px; --r-pill:999px;
+  --shadow:0 10px 30px rgba(23,25,24,.06);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s6:24px; --s8:32px; --s12:48px;
+}
+
+/* ---------- ground and type ---------- */
+body{font-family:var(--ui);font-size:var(--t-body);line-height:1.7;background:var(--cream);color:var(--ink)}
+h1,h2,h3,h4{font-family:var(--disp);font-weight:700;line-height:1.45;letter-spacing:0}
+p,li,label,span{line-height:1.7}
+small{font-size:var(--t-cap)}
+
+.shell{max-width:1180px;padding:var(--s4)}
+.brand{font-family:var(--ui);font-size:20px;font-weight:600;letter-spacing:3px}
+.top{padding:var(--s3) 0 var(--s6)}
+
+/* ---------- hero ---------- */
+.hero{border-radius:var(--r-card);padding:var(--s8) var(--s6);min-height:260px;background:var(--green)}
+.hero h1{font-size:var(--t-display);line-height:1.5;margin:var(--s3) 0 var(--s4);font-weight:700}
+.hero p{font-size:var(--t-body);line-height:1.8;color:#E7E0D2;margin-bottom:var(--s6)}
+.eyebrow{font-size:var(--t-meta);letter-spacing:3px;color:var(--gold-1)}
+
+/* ---------- buttons, pills, chips ---------- */
+.btn{border-radius:var(--r-pill);font-size:var(--t-body);font-weight:500;padding:12px 22px;background:var(--green);color:var(--cream)}
+.btn.small{font-size:var(--t-cap);padding:8px 16px}
+.btn.gold{background:var(--gold-2);color:#20180b}
+.btn.ghost{background:var(--green-tint);color:var(--ink)}
+.pill{border-radius:var(--r-pill);font-size:var(--t-cap);padding:8px 16px;background:var(--cream);border:1px solid var(--hair);color:var(--ink)}
+.tag{font-size:var(--t-meta);letter-spacing:.5px;border-radius:var(--r-chip);padding:4px 10px;background:var(--green-tint);color:var(--green);font-weight:500}
+.mini{font-size:var(--t-meta);border-radius:var(--r-pill);padding:6px 14px}
+
+/* ---------- sections ---------- */
+.section{margin-top:var(--s8)}
+.section-head{margin-bottom:var(--s4)}
+.section h2{font-size:var(--t-h1);font-family:var(--disp)}
+.sub{font-size:var(--t-cap);color:var(--muted);line-height:1.7}
+.grid{gap:var(--s4)}
+.card{background:var(--cream);border:1px solid var(--hair);border-radius:var(--r-card);padding:var(--s6);box-shadow:var(--shadow)}
+.paths{gap:var(--s3)}
+.path{border-radius:var(--r-card);padding:var(--s4)}
+.path h3{font-size:var(--t-h2);font-family:var(--disp);margin:var(--s3) 0 var(--s1)}
+.path p{font-size:var(--t-cap);color:var(--muted)}
+
+/* ---------- journey / daily ---------- */
+.day-nav{margin-bottom:var(--s4)}
+.day-nav strong{font-family:var(--disp);font-size:var(--t-h2);font-weight:700}
+.day-progress{font-size:var(--t-meta);color:var(--muted)}
+.daily-wrap{gap:var(--s4)}
+.daily-card{border-radius:var(--r-card);padding:var(--s6);border:1px solid var(--hair);background:var(--cream);box-shadow:var(--shadow)}
+.daily-card h3{font-size:var(--t-h2);font-family:var(--disp);margin:var(--s2) 0 var(--s3);font-weight:700}
+.daily-card p{font-size:var(--t-body);color:var(--muted);line-height:1.8}
+.daily-card.verse{background:var(--green);border:0}
+.daily-card.verse p{font-size:var(--t-h2);line-height:1.9;font-family:var(--disp);color:#F8F5EE}
+.daily-card.verse small,.daily-card.verse .refline{color:var(--gold-1)}
+.q-block small{font-size:var(--t-meta);letter-spacing:2px;color:var(--muted)}
+.q-line{font-size:var(--t-body);line-height:1.8;margin:var(--s3) 0 var(--s1)}
+.ans-input{font-size:var(--t-body);border-radius:var(--r-chip);padding:10px 12px}
+.check-row{font-size:var(--t-body);border-radius:var(--r-chip);padding:10px 14px}
+.refline{font-size:var(--t-cap);line-height:1.8;color:var(--muted)}
+.notice{font-size:var(--t-meta);border-radius:var(--r-chip);line-height:1.7}
+.stat{padding:var(--s4);border-radius:var(--r-card)}
+.stat b{font-size:var(--t-h1);font-family:var(--disp)}
+.stat span{font-size:var(--t-meta);line-height:1.5}
+
+/* ---------- nav + tabs ---------- */
+.nav button{font-size:var(--t-cap);border-radius:var(--r-pill);padding:8px 16px}
+.tabbar button span,.tabbar span{font-size:var(--t-meta)}
+
+/* ---------- footer ---------- */
+.footer{font-size:var(--t-meta);color:var(--muted);padding:var(--s8) 0 var(--s4)}
+
+/* ---------- gold, once ---------- */
+.stat.streak b{color:var(--gold-3)}
+.badge.won{border-color:var(--gold-2)}
+.q-card{border:1px solid var(--gold-2);border-radius:var(--r-card)}
+.journey-chip{font-size:var(--t-meta);border-radius:var(--r-pill);padding:6px 14px}
+
+@media(max-width:520px){
+  .shell{padding:var(--s4) var(--s3)}
+  .hero{padding:var(--s6) var(--s4)}
+  .hero h1{font-size:30px}
+  .daily-card{padding:var(--s4)}
+  .card{padding:var(--s4)}
+}
