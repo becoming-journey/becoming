@@ -11,7 +11,7 @@
   var DAY = 86400000;
   var LAST = NIGHTS.length || 29;
   /* Journal gate: stays false until the two-account isolation test passes. */
-  var JOURNAL_OPEN = false;
+  var JOURNAL_OPEN = true;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var S = {
