@@ -133,9 +133,9 @@
       var ph = root.querySelector('.kg-photo'); if (!ph) return;
       var portrait = root.clientHeight > root.clientWidth;
       if (portrait) {
-        /* centre the niche, and lift the framing so the icon sits in the upper third
-           and the front candles land near the bottom edge */
-        ph.style.setProperty('--kgsx', (-(0.575 - 0.50) * ph.offsetWidth).toFixed(0) + 'px');
+        /* the icon, not the photo, decides the framing: shift the picture so the arch
+           opening at 65.5% sits on the middle line of the phone */
+        ph.style.setProperty('--kgsx', (-(0.655 - 0.50) * ph.offsetWidth).toFixed(0) + 'px');
         ph.style.setProperty('--kgsy', '0px');
       } else {
         ph.style.setProperty('--kgsx', '0px');
@@ -144,7 +144,6 @@
     }
     fitScene(); window.addEventListener('resize', function () { fitScene(); dolly(prog); });
     root._fitScene = fitScene;
-    if (!reduce) parallax();
   }
 
   function buildFlies() {
@@ -166,14 +165,14 @@
   var PAIRS = 15;
   /* The candles follow the stone path: a curve from the bottom centre of the image,
      bending right and narrowing as it climbs to the arch. t=0 nearest, t=1 at the arch. */
-  var P0 = [45, 92], P1 = [55, 80], P2 = [69, 72];
+  var P0 = [56, 90], P1 = [59, 80], P2 = [64.5, 66];
   function pathPoint(t) {
     var u = 1 - t;
     return {
       cx: u * u * P0[0] + 2 * u * t * P1[0] + t * t * P2[0],
       cy: u * u * P0[1] + 2 * u * t * P1[1] + t * t * P2[1],
-      hw: 4.2 + (1.2 - 4.2) * t,
-      sc: 0.88 + (0.34 - 0.88) * t
+      hw: 5.0 + (1.9 - 5.0) * t,
+      sc: 1.0 + (0.52 - 1.0) * t
     };
   }
   function buildRing() {
@@ -210,10 +209,10 @@
     var ax = cw / 2 - W / 2 + sx + 0.655 * W;
     var ay = ch / 2 - H / 2 + sy + 0.455 * H;
     ph.style.setProperty('--kgcx', ((cw / 2 - ax) * p).toFixed(1) + 'px');
-    ph.style.setProperty('--kgcy', ((ch * 0.55 - ay) * p).toFixed(1) + 'px');
+    ph.style.setProperty('--kgcy', ((ch * 0.62 - ay) * p).toFixed(1) + 'px');
     /* slow for the first half of the season, then it closes the last few nights:
        night 15 reads about half the screen, the icon only fills the frame at the end */
-    var grow = 1 + Math.pow(p, 1.6) * 4.8;      /* icon, on screen, 1 -> 5.8 */
+    var grow = 1 + Math.pow(p, 1.9) * 2.18;     /* icon, on screen, 1 -> 3.2 */
     var world = 1 + p * 0.55;                    /* the garden itself, 1 -> 1.55 */
     ph.style.setProperty('--kgz', world.toFixed(3));
     var ni = ph.querySelector('.kg-niche');
@@ -243,34 +242,6 @@
     /* how far along the path she is: night 1 = start, the last night = the icon fills the view */
     dolly(LAST > 1 ? Math.min(1, Math.max(0, (oc - 1) / (LAST - 1))) : 0);
     root.classList.toggle('kg-complete', oc >= LAST && done >= LAST);
-  }
-
-  /* ---------- parallax ---------- */
-  function parallax() {
-    var layers = root.querySelectorAll('[data-d]'), tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
-    function apply() {
-      raf = null;
-      cx += (tx - cx) * 0.12; cy += (ty - cy) * 0.12;
-      layers.forEach(function (el) {
-        var d = +el.getAttribute('data-d');
-        el.style.setProperty('--kgx', (cx * d).toFixed(2) + 'px');
-        el.style.setProperty('--kgy', (cy * d).toFixed(2) + 'px');
-      });
-      if (Math.abs(tx - cx) > 0.1 || Math.abs(ty - cy) > 0.1) raf = requestAnimationFrame(apply);
-    }
-    function kick() { if (!raf) raf = requestAnimationFrame(apply); }
-    root.addEventListener('pointermove', function (e) {
-      var r = root.getBoundingClientRect();
-      tx = ((e.clientX - r.width / 2) / r.width) * 2;
-      ty = ((e.clientY - r.height / 2) / r.height) * 2;
-      kick();
-    }, { passive: true });
-    window.addEventListener('deviceorientation', function (e) {
-      if (e.gamma == null && e.beta == null) return;
-      tx = Math.max(-1, Math.min(1, (e.gamma || 0) / 30));
-      ty = Math.max(-1, Math.min(1, ((e.beta || 0) - 45) / 30));
-      kick();
-    }, { passive: true });
   }
 
   /* ---------- open / close ---------- */
@@ -407,7 +378,7 @@
   }
   function capText() {
     var oc = openCount();
-    return oc ? t('tonight') + ' ' + f(oc) + ' / ' + f(LAST) : dateStr(unlockAt(1));
+    return t('season') + '\n' + (oc ? t('tonight') + ' ' + f(oc) + ' / ' + f(LAST) : dateStr(unlockAt(1)));
   }
   function refreshCap() {
     var c = document.getElementById('kiahkCard');
