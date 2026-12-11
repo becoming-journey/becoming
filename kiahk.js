@@ -87,6 +87,8 @@
   }[L];
 
   function t(k) { return S[k] || k; }
+  /* no middots in the season's own chrome: a comma carries the same beat */
+  var SEP = L === 'ar' ? '، ' : ', ';
   var ORD = {
     ar: ['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة','العاشرة',
       'الحادية عشرة','الثانية عشرة','الثالثة عشرة','الرابعة عشرة','الخامسة عشرة','السادسة عشرة','السابعة عشرة',
@@ -418,11 +420,11 @@
     var verseTr = d ? (d.verse['translation_' + L] || '') : '';
     var prev = n > 1 ? n - 1 : 0, next = n < LAST ? n + 1 : 0;
     var html = '<button class="kg-x" type="button" aria-label="' + t('close') + '">✕</button>' +
-      '<div class="kg-eyebrow">' + t('season') + ' · ' + f(n) + ' / ' + f(LAST) + '</div>' +
-      '<div class="kg-date">' + esc(d ? (L === 'ar' ? d.weekday_ar : d['weekday_' + L]) + ' · ' + (L === 'ar' ? d.coptic : d.coptic_en) + ' · ' + d.gregorian : '') + '</div>' +
+      '<div class="kg-eyebrow">' + t('season') + SEP + f(n) + ' ' + t('of') + ' ' + f(LAST) + '</div>' +
+      '<div class="kg-date">' + esc(d ? (L === 'ar' ? d.weekday_ar : d['weekday_' + L]) + SEP + (L === 'ar' ? d.coptic : d.coptic_en) + SEP + d.gregorian : '') + '</div>' +
       '<h2>' + esc(field(d, 'theme')) + '</h2>' +
       '<p class="kg-line">' + esc(field(d, 'line')) + '</p>' +
-      '<div class="kg-week">' + esc(field(d, 'week')) + (d && d.vigil ? ' · ' + (L === 'ar' ? 'ليلة سهر' : (L === 'fr' ? 'veillée' : 'vigil night')) : '') + '</div>' +
+      '<div class="kg-week">' + esc(field(d, 'week')) + (d && d.vigil ? SEP + (L === 'ar' ? 'ليلة سهر' : (L === 'fr' ? 'veillée' : 'vigil night')) : '') + '</div>' +
       (d && d.special ? '<div class="kg-special">' + esc(d.special['note_' + L] || d.special.note_ar || '') + '</div>' : '') +
       '<section class="kg-sec"><h3>' + t('listen') + '</h3>' +
       '<p class="kg-hymn">' + esc(d ? (d.hymn['name_' + L] || d.hymn.name_ar) : '') + '</p>' +
@@ -431,7 +433,7 @@
       (d && d.hymn.source ? '<a class="kg-src" href="' + esc(d.hymn.source) + '" target="_blank" rel="noopener">' + t('source') + ' ↗</a>' : '') +
       '</section>' +
       '<section class="kg-sec"><h3>' + t('discover') + '</h3>' +
-      '<blockquote class="kg-verse"><p>' + esc(verseTxt) + '</p><cite>' + esc(verseRef) + (verseTr ? ' · ' + esc(verseTr) : '') + '</cite></blockquote>' +
+      '<blockquote class="kg-verse"><p>' + esc(verseTxt) + '</p><cite>' + esc(verseRef) + (verseTr ? SEP + esc(verseTr) : '') + '</cite></blockquote>' +
       '</section>' +
       '<section class="kg-sec"><h3>' + t('reflect') + '</h3><p>' + esc(field(d, 'reflection')) + '</p></section>' +
       '<section class="kg-sec"><h3>' + t('live') + '</h3><p>' + esc(field(d, 'act')) + '</p></section>' +
