@@ -34,7 +34,7 @@
       heroFoot: 'اسكن. اسمع. اكتشف. كن.',
       lastKicker: 'الليلة التاسعة والعشرون، ٢٩ كيهك', lastTitle: 'آخر نور',
       lastLine: 'جيت تدوّر على جمال الليلة. اطلع وإنت شايل نورها.',
-      lastBody: 'تسعة وعشرين ليلة وإنت بتسمع، وتسأل، وتسكت.\nالنور اللي شفته مش حاجة جمعتها لنفسك. ده عطية.\nالكلمة اتولد في بيت لحم، واللي بيتولد ما بيمشيش.\nكيهك بيخلص، واللي اتولد جواك بيكمّل.',
+      lastBody: 'النور اللي شفته مش حاجة جمعتها لنفسك. ده عطية.\nالكلمة اتولد في بيت لحم، واللي بيتولد ما بيمشيش.\nكيهك بيخلص، واللي اتولد جواك بيكمّل.',
       lastFoot: 'النمو مش بيوقف عند آخر موسم. الرحلة اللي جواك لسه ماشية.',
       lastClose: 'اقفل', lastBtn: 'آخر نور', arrow: '←'
     },
@@ -57,7 +57,7 @@
       heroFoot: 'Be still. Listen. Discover. Become.',
       lastKicker: 'The twenty-ninth night, 29 Kiahk', lastTitle: 'The Last Light',
       lastLine: 'You came looking for the beauty of the night. May you leave carrying its light.',
-      lastBody: 'Twenty-nine nights of listening, asking and keeping silence.\nThe light you saw is not something you gathered for yourself. It is a gift.\nThe Word was born in Bethlehem, and what is born does not walk away.\nKiahk ends. What was born in you goes on.',
+      lastBody: 'The light you saw is not something you gathered for yourself. It is a gift.\nThe Word was born in Bethlehem, and what is born does not walk away.\nKiahk ends. What was born in you goes on.',
       lastFoot: 'Growth does not stop at the end of a season. The journey inside you is still moving.',
       lastClose: 'Close', lastBtn: 'The Last Light', arrow: '→'
     },
@@ -80,7 +80,7 @@
       heroFoot: 'Fais silence. Écoute. Découvre. Deviens.',
       lastKicker: 'La vingt-neuvième nuit, 29 Kiahk', lastTitle: 'La dernière lumière',
       lastLine: 'Tu es venu chercher la beauté de la nuit. Puisses-tu partir en emportant sa lumière.',
-      lastBody: "Vingt-neuf nuits à écouter, à demander et à garder le silence.\nLa lumière que tu as vue n'est pas une chose que tu as amassée pour toi. C'est un don.\nLe Verbe est né à Bethléem, et ce qui est né ne s'en va pas.\nKiahk se termine. Ce qui est né en toi continue.",
+      lastBody: "La lumière que tu as vue n'est pas une chose que tu as amassée pour toi. C'est un don.\nLe Verbe est né à Bethléem, et ce qui est né ne s'en va pas.\nKiahk se termine. Ce qui est né en toi continue.",
       lastFoot: "La croissance ne s'arrête pas à la fin d'une saison. Le parcours en toi avance encore.",
       lastClose: 'Fermer', lastBtn: 'La dernière lumière', arrow: '→'
     }
