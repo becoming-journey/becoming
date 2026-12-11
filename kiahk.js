@@ -83,10 +83,14 @@
 
   /* ---------- build ---------- */
   function photoScene() {
-    return '<div class="kg-photo" data-d="10"><img src="garden.jpg" alt="" decoding="async"></div>' +
-      '<div class="kg-niche" data-d="26"><span class="kg-glow"></span><img src="icon-mary.jpg" alt="" decoding="async"></div>' +
-      '<div class="kg-candles" id="kgRing" data-d="34"></div>' +
-      '<div class="kg-flies" id="kgFlies" data-d="44"></div>' +
+    /* niche, candles and fireflies live INSIDE the photo box, so their percentages
+       are percentages of her image and stay anchored to the arch at any width */
+    return '<div class="kg-photo" data-d="10">' +
+      '<img src="garden.jpg" alt="" decoding="async">' +
+      '<div class="kg-flies" id="kgFlies" data-d="8"></div>' +
+      '<div class="kg-niche" data-d="14"><span class="kg-glow"></span><img src="icon-mary.jpg" alt="" decoding="async"></div>' +
+      '<div class="kg-candles" id="kgRing" data-d="18"></div>' +
+      '</div>' +
       '<div class="kg-vignette"></div>';
   }
 
