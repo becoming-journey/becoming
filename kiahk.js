@@ -143,10 +143,10 @@
   var PAIRS = 15;
   function pathPoint(t) {
     return {
-      cx: 45.5 + (66.5 - 45.5) * t,
-      cy: 97 + (72.5 - 97) * t,
-      hw: 6.4 + (1.7 - 6.4) * t,
-      sc: 1 + (0.40 - 1) * t
+      cx: 48 + (65 - 48) * t,
+      cy: 88 + (74 - 88) * t,
+      hw: 7.2 + (2.0 - 7.2) * t,
+      sc: 0.95 + (0.30 - 0.95) * t
     };
   }
   function buildRing() {
