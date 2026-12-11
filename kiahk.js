@@ -209,10 +209,10 @@
     var ax = cw / 2 - W / 2 + sx + 0.655 * W;
     var ay = ch / 2 - H / 2 + sy + 0.455 * H;
     ph.style.setProperty('--kgcx', ((cw / 2 - ax) * p).toFixed(1) + 'px');
-    ph.style.setProperty('--kgcy', ((ch * 0.62 - ay) * Math.pow(p, 2.2)).toFixed(1) + 'px');
+    ph.style.setProperty('--kgcy', ((ch * 0.585 - ay) * Math.pow(p, 2.2)).toFixed(1) + 'px');
     /* slow for the first half of the season, then it closes the last few nights:
        night 15 reads about half the screen, the icon only fills the frame at the end */
-    var grow = 1 + Math.pow(p, 1.9) * 2.18;     /* icon, on screen, 1 -> 3.2 */
+    var grow = 1 + Math.pow(p, 1.76) * 2.0;     /* icon, on screen, 1 -> 3.0 */
     var world = 1 + p * 0.35;                    /* the garden itself, 1 -> 1.35 */
     ph.style.setProperty('--kgz', world.toFixed(3));
     var ni = ph.querySelector('.kg-niche');
