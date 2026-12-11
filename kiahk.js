@@ -125,8 +125,8 @@
       if (portrait) {
         /* centre the niche, and lift the framing so the icon sits in the upper third
            and the front candles land near the bottom edge */
-        ph.style.setProperty('--kgsx', (-(0.734 - 0.62) * ph.offsetWidth).toFixed(0) + 'px');
-        ph.style.setProperty('--kgsy', (-(0.585 - 0.40) * ph.offsetHeight).toFixed(0) + 'px');
+        ph.style.setProperty('--kgsx', (-(0.73 - 0.53) * ph.offsetWidth).toFixed(0) + 'px');
+        ph.style.setProperty('--kgsy', (-(0.57 - 0.42) * ph.offsetHeight).toFixed(0) + 'px');
       } else {
         ph.style.setProperty('--kgsx', '0px');
         ph.style.setProperty('--kgsy', '0px');
