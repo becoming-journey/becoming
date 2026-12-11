@@ -387,7 +387,7 @@
   }
   function capText() {
     var oc = openCount();
-    return t('season') + '\n' + (oc ? t('tonight') + ' ' + f(oc) + ' / ' + f(LAST) : dateStr(unlockAt(1)));
+    return t('season') + ' · ' + (oc ? t('tonight') + ' ' + f(oc) + ' / ' + f(LAST) : dateStr(unlockAt(1)));
   }
   function refreshCap() {
     var c = document.getElementById('kiahkCard');
