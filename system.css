@@ -163,3 +163,6 @@ small{font-size:var(--t-cap)}
 
 /* the reminder bell keeps its shape, not a red badge */
 #remindBtn:after{display:none!important}
+
+/* the settings control keeps its gear, not a red badge */
+.top .sx-gear.dot>*:not(svg){display:none!important}
