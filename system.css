@@ -142,6 +142,12 @@ small{font-size:var(--t-cap)}
 }
 @media(max-width:380px){.nav button{font-size:var(--t-meta)}.stats{gap:var(--s2)}}
 
-/* the settings gear is a custom element; give it its slot in the control row */
-.top-actions sx-gear,.top-actions>sx-gear{order:8;width:38px;height:38px;flex:0 0 38px}
+/* every control lands in the second row, on the end side */
+.top{justify-content:flex-start!important}
+.top-actions>*{order:8!important}
+.top .hlp{order:2!important}
+.top:after{order:3!important}
+.lang-bar{order:4!important}
+#authBtn{order:9!important}
+.top-actions sx-gear,.top-actions>sx-gear{width:38px;height:38px;flex:0 0 38px}
 #themeBtn{display:none!important}
