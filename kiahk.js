@@ -88,7 +88,7 @@
     return '<div class="kg-photo" data-d="10">' +
       '<img src="garden.jpg" alt="" decoding="async">' +
       '<div class="kg-flies" id="kgFlies" data-d="8"></div>' +
-      '<div class="kg-niche" data-d="14"><span class="kg-glow"></span><img src="icon-mary.jpg" alt="" decoding="async"></div>' +
+      '<div class="kg-niche" data-d="14"><span class="kg-glow"></span><img src="icon-mosaic.jpg" alt="" decoding="async"></div>' +
       '<div class="kg-candles" id="kgRing" data-d="18"></div>' +
       '</div>' +
       '<div class="kg-vignette"></div>';
