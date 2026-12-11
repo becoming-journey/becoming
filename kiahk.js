@@ -88,10 +88,17 @@
     return '<div class="kg-photo" data-d="10">' +
       '<img src="garden.jpg" alt="" decoding="async">' +
       '<div class="kg-flies" id="kgFlies" data-d="8"></div>' +
+      '<div class="kg-stars" id="kgStars"></div>' +
       '<div class="kg-niche" data-d="14"><span class="kg-glow"></span><img src="icon-mosaic.jpg" alt="" decoding="async"></div>' +
       '<div class="kg-candles" id="kgRing" data-d="18"></div>' +
+      '<div class="kg-lamp" style="left:15%;top:21%;width:24%;height:22%;animation-delay:.1s"></div>' +
+      '<div class="kg-lamp" style="left:35%;top:30%;width:16%;height:15%;animation-delay:.5s"></div>' +
+      '<div class="kg-lamp" style="left:28%;top:40%;width:13%;height:12%;animation-delay:.9s"></div>' +
+      '<div class="kg-moonglow"></div>' +
+      '<div class="kg-pathlight"></div>' +
       '</div>' +
-      '<div class="kg-vignette"></div>';
+      '<div class="kg-vignette"></div>' +
+      '<div class="kg-veil" id="kgVeil"></div>';
   }
 
   function build() {
@@ -118,7 +125,7 @@
     root.querySelector('#kgTonight').onclick = function () { var n = openCount(); if (n) openNight(n); };
     root.querySelector('#kgNight').addEventListener('click', function (e) { if (e.target.id === 'kgNight') closeNight(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { if (cur) closeNight(); else close(); } });
-    buildFlies(); buildRing();
+    buildFlies(); buildStars(); buildRing();
     function fitScene() {
       var ph = root.querySelector('.kg-photo'); if (!ph) return;
       var portrait = root.clientHeight > root.clientWidth;
@@ -132,7 +139,7 @@
         ph.style.setProperty('--kgsy', '0px');
       }
     }
-    fitScene(); window.addEventListener('resize', fitScene);
+    fitScene(); window.addEventListener('resize', function () { fitScene(); dolly(prog); });
     root._fitScene = fitScene;
     if (!reduce) parallax();
   }
@@ -184,6 +191,21 @@
     });
   }
 
+  var prog = 0;
+  /* A pure zoom about the icon would leave the near candles off-screen, so the world
+     also pans up a little: the current night's candle stays in view until the last third. */
+  function dolly(p) {
+    prog = p;
+    if (!root) return;
+    var ph = root.querySelector('.kg-photo'); if (!ph) return;
+    var ch = root.clientHeight || 1;
+    ph.style.setProperty('--kgcx', '0px');
+    ph.style.setProperty('--kgcy', (-0.10 * ch * p).toFixed(1) + 'px');
+    ph.style.setProperty('--kgz', (1 + p * 0.9).toFixed(3));
+    var ni = ph.querySelector('.kg-niche');
+    if (ni) ni.style.setProperty('--kgzI', (1 + p * 2.05).toFixed(3));
+  }
+
   function paint() {
     if (!root) return;
     var oc = openCount(), done = 0;
@@ -204,6 +226,8 @@
     else { ton.style.display = 'none'; }
     var stars = root.querySelectorAll('#kgStars i');
     stars.forEach(function (s, i) { s.classList.toggle('on', i < oc); });
+    /* how far along the path she is: night 1 = start, the last night = the icon fills the view */
+    dolly(LAST > 1 ? Math.min(1, Math.max(0, (oc - 1) / (LAST - 1))) : 0);
     root.classList.toggle('kg-complete', oc >= LAST && done >= LAST);
   }
 
@@ -237,12 +261,24 @@
 
   /* ---------- open / close ---------- */
   function isOpen() { return root && root.classList.contains('on'); }
+  var introT = null;
+  function playIntro() {
+    if (!root) return;
+    root.classList.remove('kg-intro');
+    if (reduce) return;
+    void root.offsetWidth;
+    root.classList.add('kg-intro');
+    clearTimeout(introT);
+    introT = setTimeout(function () { root.classList.remove('kg-intro'); }, 3400);
+  }
   async function open() {
     build(); paint();
     root.classList.add('on');
     root.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     if (root._fitScene) root._fitScene();
+    dolly(prog);
+    playIntro();
     await loadRows(); paint();
     if (typeof user !== 'undefined' && !user) { /* guest: still enters, journal asks for sign-in */ }
   }
@@ -250,6 +286,8 @@
     if (!root) return;
     if (cur) { closeNight(); }
     root.classList.remove('on');
+    root.classList.remove('kg-intro');
+    clearTimeout(introT);
     root.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
   }
@@ -343,14 +381,18 @@
     var card = document.getElementById('kiahkCard');
     if (!card || card.dataset.kgDoor) return;
     card.dataset.kgDoor = '1';
-    card.classList.add('kg-door');
-    card.setAttribute('role', 'button');
-    card.setAttribute('tabindex', '0');
-    var cta = document.createElement('div');
-    cta.className = 'kg-door-cta';
-    cta.textContent = t('door');
-    card.appendChild(cta);
-    card.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    /* the tile takes the card's place; the countdown card itself stays in the page,
+       hidden, so the site's own countdown code keeps working */
+    var oc = openCount();
+    var row = document.createElement('div');
+    row.className = 'kg-tile-row';
+    row.innerHTML = '<button class="kg-tile" type="button" aria-label="' + t('enter') + '">' +
+      '<img src="icon-mosaic.jpg" alt="" decoding="async"><span class="kg-tile-w">كيهك</span></button>' +
+      '<div class="kg-tile-cap">' + t('season') + '<b>' +
+      (oc ? t('tonight') + ' ' + f(oc) + ' / ' + f(LAST) : esc(dateStr(unlockAt(1)))) + '</b></div>';
+    card.parentNode.insertBefore(row, card);
+    card.classList.add('kg-tilewrap');
+    row.querySelector('.kg-tile').addEventListener('click', function () { open(); });
   }
   function watch() {
     decorate();
