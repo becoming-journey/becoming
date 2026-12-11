@@ -27,14 +27,14 @@
       lockedMsg: 'الليلة دي تفتح', allDone: 'الدايرة كملت. ٢٩ كيهك، والسماء كلها نجوم.',
       signIn: 'سجّل دخولك الأول عشان إجابتك تتحفظ في يومياتك.', stars: 'نجومك',
       tilt: 'ميّل الموبايل', door: 'ادخل الليلة ←', before: 'لسه بدري',
-      heroEyebrow: 'إصدار خاص · كيهك ١٧٤٣', heroTitle: 'ادخل الليلة',
+      heroEyebrow: 'إصدار خاص\nكيهك ١٧٤٣', heroTitle: 'ادخل الليلة',
       heroSub: 'رحلة في ألحان كيهك وأسراره وجماله.',
       heroLine: 'الليلة مش حاجة بنحضرها. الليلة حاجة بندخلها.',
-      heroCta: 'ادخل التجربة', heroSmall: 'ليلة تسبيح. وقلب بيتجهّز.',
-      heroFoot: 'اسكن · اسمع · اكتشف · كُن',
-      lastKicker: 'الليلة التاسعة والعشرون · ٢٩ كيهك', lastTitle: 'آخر نور',
+      heroCta: 'ادخل الرحلة', heroSmall: 'ليلة تسبيح. وقلب بيتجهّز.',
+      heroFoot: 'اسكن. اسمع. اكتشف. كن.',
+      lastKicker: 'الليلة التاسعة والعشرون، ٢٩ كيهك', lastTitle: 'آخر نور',
       lastLine: 'جيت تدوّر على جمال الليلة. اطلع وإنت شايل نورها.',
-      lastBody: 'تسعة وعشرين ليلة وإنت بتسمع، وتسأل، وتسكت. النور اللي شفته مش حاجة جمعتها لنفسك، ده عطية. الكلمة اتولد في بيت لحم، واللي بيتولد ما بيمشيش. كيهك بيخلص، واللي اتولد جواك بيكمّل.',
+      lastBody: 'تسعة وعشرين ليلة وإنت بتسمع، وتسأل، وتسكت.\nالنور اللي شفته مش حاجة جمعتها لنفسك. ده عطية.\nالكلمة اتولد في بيت لحم، واللي بيتولد ما بيمشيش.\nكيهك بيخلص، واللي اتولد جواك بيكمّل.',
       lastFoot: 'النمو مش بيوقف عند آخر موسم. الرحلة اللي جواك لسه ماشية.',
       lastClose: 'اقفل', lastBtn: 'آخر نور', arrow: '←'
     },
@@ -50,14 +50,14 @@
       lockedMsg: 'This night opens', allDone: 'The ring is complete. 29 Kiahk, and the sky is full of stars.',
       signIn: 'Sign in first, so your answer can be saved in your journal.', stars: 'stars',
       tilt: 'Tilt to move', door: 'Enter the night →', before: 'Not yet',
-      heroEyebrow: 'Special edition · Kiahk 1743', heroTitle: 'Enter the Night',
+      heroEyebrow: 'Special edition\nKiahk 1743', heroTitle: 'Enter the Night',
       heroSub: 'A journey through the hymns, mysteries and beauty of Kiahk.',
       heroLine: 'The night is not just something we attend. It is something we enter.',
       heroCta: 'Enter the experience', heroSmall: 'A night of praise. A heart being prepared.',
-      heroFoot: 'Be still · Listen · Discover · Become',
-      lastKicker: 'The twenty-ninth night · 29 Kiahk', lastTitle: 'The Last Light',
+      heroFoot: 'Be still. Listen. Discover. Become.',
+      lastKicker: 'The twenty-ninth night, 29 Kiahk', lastTitle: 'The Last Light',
       lastLine: 'You came looking for the beauty of the night. May you leave carrying its light.',
-      lastBody: 'Twenty-nine nights of listening, asking and keeping silence. The light you saw is not something you gathered for yourself. It is a gift. The Word was born in Bethlehem, and what is born does not walk away. Kiahk ends; what is born in you goes on.',
+      lastBody: 'Twenty-nine nights of listening, asking and keeping silence.\nThe light you saw is not something you gathered for yourself. It is a gift.\nThe Word was born in Bethlehem, and what is born does not walk away.\nKiahk ends. What was born in you goes on.',
       lastFoot: 'Growth does not stop at the end of a season. The journey inside you is still moving.',
       lastClose: 'Close', lastBtn: 'The Last Light', arrow: '→'
     },
@@ -73,14 +73,14 @@
       lockedMsg: 'Cette nuit ouvre', allDone: "L'anneau est complet. 29 Kiahk, et le ciel est plein d'étoiles.",
       signIn: "Connecte-toi d'abord, pour que ta réponse soit enregistrée dans ton journal.", stars: 'étoiles',
       tilt: 'Incline pour bouger', door: 'Entrer dans la nuit →', before: 'Pas encore',
-      heroEyebrow: 'Édition spéciale · Kiahk 1743', heroTitle: 'Entrer dans la nuit',
+      heroEyebrow: 'Édition spéciale\nKiahk 1743', heroTitle: 'Entrer dans la nuit',
       heroSub: 'Un parcours à travers les hymnes, les mystères et la beauté de Kiahk.',
       heroLine: "La nuit n'est pas seulement une chose à laquelle on assiste. C'est une chose dans laquelle on entre.",
-      heroCta: "Entrer dans l'expérience", heroSmall: 'Une nuit de louange. Un cœur qui se prépare.',
-      heroFoot: 'Fais silence · Écoute · Découvre · Deviens',
-      lastKicker: 'La vingt-neuvième nuit · 29 Kiahk', lastTitle: 'La dernière lumière',
+      heroCta: 'Entrer dans le parcours', heroSmall: 'Une nuit de louange. Un cœur qui se prépare.',
+      heroFoot: 'Fais silence. Écoute. Découvre. Deviens.',
+      lastKicker: 'La vingt-neuvième nuit, 29 Kiahk', lastTitle: 'La dernière lumière',
       lastLine: 'Tu es venu chercher la beauté de la nuit. Puisses-tu partir en emportant sa lumière.',
-      lastBody: "Vingt-neuf nuits à écouter, à demander et à garder le silence. La lumière que tu as vue n'est pas une chose que tu as amassée pour toi. C'est un don. Le Verbe est né à Bethléem, et ce qui est né ne s'en va pas. Kiahk se termine ; ce qui est né en toi continue.",
+      lastBody: "Vingt-neuf nuits à écouter, à demander et à garder le silence.\nLa lumière que tu as vue n'est pas une chose que tu as amassée pour toi. C'est un don.\nLe Verbe est né à Bethléem, et ce qui est né ne s'en va pas.\nKiahk se termine. Ce qui est né en toi continue.",
       lastFoot: "La croissance ne s'arrête pas à la fin d'une saison. Le parcours en toi avance encore.",
       lastClose: 'Fermer', lastBtn: 'La dernière lumière', arrow: '→'
     }
@@ -165,7 +165,7 @@
       '<div class="kg-last-kicker">' + t('lastKicker') + '</div>' +
       '<h2 class="kg-last-title">' + t('lastTitle') + '</h2>' +
       '<p class="kg-last-line">' + t('lastLine') + '</p>' +
-      '<p class="kg-last-body">' + t('lastBody') + '</p>' +
+      '<div class="kg-last-body">' + t('lastBody').split('\n').map(function (ln) { return '<p>' + ln + '</p>'; }).join('') + '</div>' +
       '<p class="kg-last-foot">' + t('lastFoot') + '</p>' +
       '<button class="kg-last-close" id="kgLastClose" type="button">' + t('lastClose') + '</button>' +
       '</div></section>';
