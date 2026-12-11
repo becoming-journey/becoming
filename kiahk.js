@@ -91,9 +91,9 @@
       '<div class="kg-stars" id="kgStars"></div>' +
       '<div class="kg-niche" data-d="14"><span class="kg-glow"></span><img src="icon-mosaic.jpg" alt="" decoding="async"></div>' +
       '<div class="kg-candles" id="kgRing" data-d="18"></div>' +
-      '<div class="kg-lamp" style="left:15%;top:21%;width:24%;height:22%;animation-delay:.1s"></div>' +
-      '<div class="kg-lamp" style="left:35%;top:30%;width:16%;height:15%;animation-delay:.5s"></div>' +
-      '<div class="kg-lamp" style="left:28%;top:40%;width:13%;height:12%;animation-delay:.9s"></div>' +
+      '<div class="kg-lamp" style="left:15%;top:21%;width:24%;height:22%;animation-delay:.15s"></div>' +
+      '<div class="kg-lamp" style="left:35%;top:30%;width:16%;height:15%;animation-delay:.6s"></div>' +
+      '<div class="kg-lamp" style="left:28%;top:40%;width:13%;height:12%;animation-delay:1s"></div>' +
       '<div class="kg-moonglow"></div>' +
       '<div class="kg-pathlight"></div>' +
       '</div>' +
@@ -107,7 +107,10 @@
     root.id = 'kiahkOverlay';
     root.setAttribute('aria-hidden', 'true');
     root.innerHTML =
-      '<div class="kg-scene" id="kgScene">' + photoScene() + '</div>' +
+      '<div class="kg-scene" id="kgScene">' + photoScene() +
+        '<div class="kg-edge e1" style="animation-delay:.15s"></div>' +
+        '<div class="kg-edge e2" style="animation-delay:.95s"></div>' +
+      '</div>' +
       '<div class="kg-hud">' +
       '<button class="kg-close" id="kgClose" type="button" aria-label="' + t('close') + '">✕</button>' +
       '<div class="kg-brand">' + t('brand') + '</div>' +
@@ -198,9 +201,16 @@
     prog = p;
     if (!root) return;
     var ph = root.querySelector('.kg-photo'); if (!ph) return;
-    var ch = root.clientHeight || 1;
-    ph.style.setProperty('--kgcx', '0px');
-    ph.style.setProperty('--kgcy', (-0.10 * ch * p).toFixed(1) + 'px');
+    var cw = root.clientWidth || 1, ch = root.clientHeight || 1;
+    var W = ph.offsetWidth, H = ph.offsetHeight;
+    var sx = parseFloat(ph.style.getPropertyValue('--kgsx')) || 0;
+    var sy = parseFloat(ph.style.getPropertyValue('--kgsy')) || 0;
+    /* the icon sits at 65.5% / 45.5% of her photo; as the camera closes in, that point
+       drifts to the middle of the screen so the last night lands centred */
+    var ax = cw / 2 - W / 2 + sx + 0.655 * W;
+    var ay = ch / 2 - H / 2 + sy + 0.455 * H;
+    ph.style.setProperty('--kgcx', ((cw / 2 - ax) * p).toFixed(1) + 'px');
+    ph.style.setProperty('--kgcy', ((ch / 2 - ay) * p).toFixed(1) + 'px');
     ph.style.setProperty('--kgz', (1 + p * 0.9).toFixed(3));
     var ni = ph.querySelector('.kg-niche');
     if (ni) ni.style.setProperty('--kgzI', (1 + p * 2.05).toFixed(3));
@@ -396,10 +406,12 @@
   }
   function watch() {
     decorate();
-    var host = document.getElementById('dailyJourney');
-    if (host && window.MutationObserver) {
-      new MutationObserver(function () { decorate(); }).observe(host.parentNode, { childList: true, subtree: true });
+    /* the site builds its countdown card at different moments (first paint, after the
+       dashboard opens, after a repaint), so watch the whole document and re-check */
+    if (window.MutationObserver) {
+      new MutationObserver(function () { decorate(); }).observe(document.body, { childList: true, subtree: true });
     }
+    [400, 1200, 3000, 8000].forEach(function (ms) { setTimeout(decorate, ms); });
   }
   document.addEventListener('click', function (e) {
     var c = e.target.closest && e.target.closest('#kiahkCard');

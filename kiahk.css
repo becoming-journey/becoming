@@ -77,6 +77,12 @@ html[dir="ltr"] #kiahkOverlay{direction:ltr}
 @keyframes kglamp{0%{opacity:0}14%{opacity:.9}22%{opacity:.18}34%{opacity:1}46%{opacity:.32}60%{opacity:.96}100%{opacity:.9}}
 @keyframes kgfade{from{opacity:0}to{opacity:.85}}
 
+.kg-edge{position:absolute;pointer-events:none;z-index:7;opacity:.5;
+  background:radial-gradient(circle at 0% 50%,rgba(255,202,124,.55),rgba(255,182,92,.14) 42%,transparent 72%)}
+.kg-edge.e1{left:0;top:10%;width:36%;height:28%}
+.kg-edge.e2{left:0;top:34%;width:27%;height:21%}
+#kiahkOverlay.kg-intro .kg-edge{animation:kglamp .95s ease-out both}
+
 /* ---------- the tile that opens the season ---------- */
 #kiahkCard.kg-tilewrap{display:none!important}
 .kg-tile{position:relative;width:88px;height:88px;border-radius:22px;overflow:hidden;padding:0;display:block;flex:0 0 auto;
