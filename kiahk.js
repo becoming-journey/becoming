@@ -86,21 +86,27 @@
       '<path d="M0 172 C70 150 130 168 190 152 C250 137 320 160 400 146 L400 200 L0 200Z" fill="#0a1626"/></svg>';
   }
   function svgArch() {
-    var leaves = '';
-    for (var i = 0; i < 26; i++) {
-      var a = Math.PI * (0.06 + 0.88 * (i / 25));
-      var x = 200 - Math.cos(a) * 176, y = 196 - Math.sin(a) * 176;
-      leaves += '<ellipse cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="5.4" ry="3.1" transform="rotate(' + (a * 57.3 - 90).toFixed(0) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')" fill="#20402f" opacity="' + (0.55 + (i % 3) * 0.14).toFixed(2) + '"/>';
+    var leaves = '', vines = '';
+    for (var i = 0; i < 30; i++) {
+      var a = Math.PI * (0.02 + 0.96 * (i / 29));
+      var r = 168 + (i % 2 ? 9 : -6);
+      var x = 200 - Math.cos(a) * r, y = 208 - Math.sin(a) * r;
+      var tone = i % 3 === 0 ? '#3c5a3a' : (i % 3 === 1 ? '#2f4a30' : '#456439');
+      leaves += '<ellipse cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="7.5" ry="4.2" transform="rotate(' + (a * 57.3 - 90).toFixed(0) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')" fill="' + tone + '" opacity=".95"/>';
+      if (i % 5 === 0) vines += '<circle cx="' + (x + 3).toFixed(1) + '" cy="' + (y + 5).toFixed(1) + '" r="1.9" fill="#d9b35f" opacity=".75"/>';
     }
-    return '<svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMax meet" aria-hidden="true">' +
-      '<path d="M24 205 C24 90 100 16 200 16 C300 16 376 90 376 205" fill="none" stroke="#2b3a2c" stroke-width="9" stroke-linecap="round"/>' +
-      '<path d="M30 205 C30 96 104 22 200 22 C296 22 370 96 370 205" fill="none" stroke="#3a4d38" stroke-width="3" opacity=".7"/>' + leaves + '</svg>';
+    return '<svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true">' +
+      '<path d="M34 230 L34 96 C34 48 100 14 200 14 C300 14 366 48 366 96 L366 230" fill="none" stroke="#243043" stroke-width="17" stroke-linecap="round"/>' +
+      '<path d="M34 230 L34 96 C34 48 100 14 200 14 C300 14 366 48 366 96 L366 230" fill="none" stroke="#33445c" stroke-width="9" stroke-linecap="round"/>' +
+      '<path d="M34 230 L34 96 C34 48 100 14 200 14 C300 14 366 48 366 96 L366 230" fill="none" stroke="#41546e" stroke-width="2" stroke-linecap="round" opacity=".7"/>' +
+      leaves + vines + '</svg>';
   }
   function svgPath() {
-    var s = '<svg viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true">';
-    for (var i = 0; i < 9; i++) {
-      var w = 26 + i * 9, y = 150 - i * 15, x = 200 - w / 2 + (i % 2 ? 3 : -3);
-      s += '<path d="M' + x + ' ' + y + ' q' + (w / 2) + ' -8 ' + w + ' 0 l6 9 q' + (-w / 2) + ' 7 ' + (-w - 12) + ' 0 z" fill="#1a2434" opacity="' + (0.55 + i * 0.04).toFixed(2) + '"/>';
+    var s = '<svg viewBox="0 0 400 170" preserveAspectRatio="none" aria-hidden="true">';
+    s += '<path d="M150 170 L182 96 L218 96 L250 170 Z" fill="#1b2637" opacity=".85"/>';
+    for (var i = 0; i < 8; i++) {
+      var w = 30 + i * 12, y = 164 - i * 9, x = 200 - w / 2 + (i % 2 ? 5 : -5);
+      s += '<path d="M' + x + ' ' + y + ' q' + (w / 2) + ' -9 ' + w + ' 0 l7 11 q' + (-w / 2) + ' 8 ' + (-w - 14) + ' 0 z" fill="#2b3a4f" stroke="#3d5169" stroke-width="1.2" opacity="' + (0.9 - i * 0.05).toFixed(2) + '"/>';
     }
     return s + '</svg>';
   }
