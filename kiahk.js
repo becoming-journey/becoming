@@ -198,7 +198,8 @@
       cx += (tx - cx) * 0.12; cy += (ty - cy) * 0.12;
       layers.forEach(function (el) {
         var d = +el.getAttribute('data-d');
-        el.style.transform = 'translate3d(' + (cx * d).toFixed(2) + 'px,' + (cy * d).toFixed(2) + 'px,0)';
+        el.style.setProperty('--kgx', (cx * d).toFixed(2) + 'px');
+        el.style.setProperty('--kgy', (cy * d).toFixed(2) + 'px');
       });
       if (Math.abs(tx - cx) > 0.1 || Math.abs(ty - cy) > 0.1) raf = requestAnimationFrame(apply);
     }

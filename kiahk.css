@@ -8,7 +8,8 @@ html[dir="ltr"] #kiahkOverlay{direction:ltr}
 
 /* ---------- scene ---------- */
 .kg-scene{position:absolute;inset:-4%;overflow:hidden;will-change:transform}
-.kg-layer,.kg-niche,.kg-ring,.kg-flies,.kg-stars{position:absolute;inset:0;will-change:transform}
+.kg-layer,.kg-stars{position:absolute;inset:0;will-change:transform;transform:translate3d(var(--kgx,0),var(--kgy,0),0)}
+.kg-niche,.kg-ring,.kg-flies{position:absolute;will-change:transform}
 .kg-sky{background:
   radial-gradient(120% 80% at 50% 8%, #16304f 0%, #0d1e36 42%, #081527 72%, #050c18 100%);
 }
@@ -21,10 +22,10 @@ html[dir="ltr"] #kiahkOverlay{direction:ltr}
   box-shadow:0 0 40px 12px rgba(240,224,180,.28),0 0 120px 40px rgba(240,224,180,.10);opacity:.92}
 .kg-hills svg,.kg-arch svg,.kg-path svg{position:absolute;width:100%;display:block}
 .kg-hills{bottom:0;height:46%}.kg-hills svg{bottom:0;height:100%}
-.kg-arch{bottom:8%;height:66%;display:grid;place-items:end center}
-.kg-arch svg{position:relative;width:min(104%,760px);height:auto}
+.kg-arch{bottom:2%;height:74%}
+.kg-arch svg{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(118%,820px);height:auto}
 .kg-path{bottom:0;height:34%}.kg-path svg{bottom:0;height:100%}
-.kg-niche{left:50%;top:47%;width:min(33vw,150px);transform:translate(-50%,-50%);display:grid;place-items:center}
+.kg-niche{left:50%;top:46%;width:min(34vw,148px);transform:translate(-50%,-50%) translate3d(var(--kgx,0),var(--kgy,0),0);display:grid;place-items:center}
 .kg-niche img{position:relative;width:100%;display:block;border-radius:6px 6px 2px 2px;
   filter:sepia(.42) saturate(1.15) contrast(1.06) brightness(1.02);
   box-shadow:0 0 0 1px rgba(212,166,84,.55),0 0 0 7px rgba(20,32,26,.85),0 0 0 8px rgba(212,166,84,.30),0 18px 46px rgba(0,0,0,.6)}
@@ -35,7 +36,7 @@ html[dir="ltr"] #kiahkOverlay{direction:ltr}
 .kg-vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(75% 60% at 50% 45%,transparent 40%,rgba(3,7,14,.55) 82%,rgba(3,7,14,.85) 100%)}
 
 /* ---------- candles ---------- */
-.kg-ring{left:50%;top:52%;width:min(92vw,470px);aspect-ratio:1;transform:translate(-50%,-50%)}
+.kg-ring{left:50%;top:53%;width:min(92vw,470px);aspect-ratio:1;transform:translate(-50%,-50%) translate3d(var(--kgx,0),var(--kgy,0),0)}
 .kg-candle{position:absolute;width:15px;height:44px;margin:-40px 0 0 -7.5px;padding:0;display:block;transition:opacity .4s}
 .kg-candle .wax{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:9px;height:26px;border-radius:3px 3px 1px 1px;
   background:linear-gradient(180deg,#f3e6c8,#cbb488 62%,#9c8558);box-shadow:0 2px 5px rgba(0,0,0,.45)}
@@ -50,7 +51,7 @@ html[dir="ltr"] #kiahkOverlay{direction:ltr}
 .kg-candle:focus-visible{outline:2px solid #ffd479;outline-offset:3px;border-radius:6px}
 
 /* ---------- hud ---------- */
-.kg-hud{position:absolute;top:0;left:0;right:0;padding:18px 18px 0;text-align:center;pointer-events:none}
+.kg-hud{position:absolute;top:0;left:0;right:0;padding:16px 18px 26px;text-align:center;pointer-events:none;background:linear-gradient(180deg,rgba(4,9,17,.72),rgba(4,9,17,0))}
 .kg-brand{font-size:11px;letter-spacing:3px;color:#e8cf9a;opacity:.92}
 .kg-season{font-size:10px;letter-spacing:2px;color:#9fb0c4;margin-top:3px}
 .kg-progress{font-size:11px;color:#c9b892;margin-top:8px;letter-spacing:.5px}
