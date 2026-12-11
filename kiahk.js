@@ -165,13 +165,13 @@
   var PAIRS = 15;
   /* The candles follow the stone path: a curve from the bottom centre of the image,
      bending right and narrowing as it climbs to the arch. t=0 nearest, t=1 at the arch. */
-  var P0 = [60, 88], P1 = [60.5, 77], P2 = [64.5, 66];
+  var P0 = [63, 78], P1 = [63.5, 70], P2 = [65.5, 62];
   function pathPoint(t) {
     var u = 1 - t;
     return {
       cx: u * u * P0[0] + 2 * u * t * P1[0] + t * t * P2[0],
       cy: u * u * P0[1] + 2 * u * t * P1[1] + t * t * P2[1],
-      hw: 5.2 + (2.0 - 5.2) * t,
+      hw: 5.0 + (2.2 - 5.0) * t,
       sc: 1.0 + (0.52 - 1.0) * t
     };
   }
@@ -209,11 +209,11 @@
     var ax = cw / 2 - W / 2 + sx + 0.655 * W;
     var ay = ch / 2 - H / 2 + sy + 0.455 * H;
     ph.style.setProperty('--kgcx', ((cw / 2 - ax) * p).toFixed(1) + 'px');
-    ph.style.setProperty('--kgcy', ((ch * 0.62 - ay) * p).toFixed(1) + 'px');
+    ph.style.setProperty('--kgcy', ((ch * 0.62 - ay) * Math.pow(p, 2.2)).toFixed(1) + 'px');
     /* slow for the first half of the season, then it closes the last few nights:
        night 15 reads about half the screen, the icon only fills the frame at the end */
     var grow = 1 + Math.pow(p, 1.9) * 2.18;     /* icon, on screen, 1 -> 3.2 */
-    var world = 1 + p * 0.55;                    /* the garden itself, 1 -> 1.55 */
+    var world = 1 + p * 0.35;                    /* the garden itself, 1 -> 1.35 */
     ph.style.setProperty('--kgz', world.toFixed(3));
     var ni = ph.querySelector('.kg-niche');
     if (ni) ni.style.setProperty('--kgzI', (grow / world).toFixed(3));
