@@ -27,7 +27,6 @@ html[dir="ltr"] #kiahkOverlay{direction:ltr}
 .kg-vignette{position:absolute;inset:0;pointer-events:none;z-index:5;background:radial-gradient(78% 64% at 50% 46%,transparent 42%,rgba(3,7,14,.5) 84%,rgba(3,7,14,.82) 100%)}
 
 /* ---------- candles ---------- */
-.kg-ring{left:50%;top:53%;width:min(92vw,470px);aspect-ratio:1;transform:translate(-50%,-50%) translate3d(var(--kgx,0),var(--kgy,0),0)}
 .kg-candle{position:absolute;width:1.4em;height:3.6em;margin:-3.3em 0 0 -0.7em;padding:0;display:block;transition:opacity .4s,transform .4s;z-index:4}
 .kg-candle .wax{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:0.9em;height:2.2em;border-radius:3px 3px 1px 1px;
   background:linear-gradient(180deg,#f3e6c8,#cbb488 62%,#9c8558);box-shadow:0 2px 5px rgba(0,0,0,.45)}
